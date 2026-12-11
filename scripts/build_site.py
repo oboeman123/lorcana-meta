@@ -9,6 +9,31 @@ for q in ('bo1','bo3'):
         open(f'{site}/{dst}','w').write(h)
     shutil.copy(f'data_{q}.json',f'{site}/data/{q}.json')
 shutil.copy(web+'/style.css',site+'/style.css')
+for f in ('jszip.min.js',):shutil.copy(web+'/'+f,site+'/'+f)
+shutil.copy(os.path.join(web,'..','data','tournament_old.json'),site+'/data/tournament_old.json')
+import re
+txt=open('cards.js',encoding='utf8',errors='ignore').read()
+cards={}
+for m in re.finditer(r'\{"id":"(\d+-\d+)","fullId":"[^"]*","sortNumber":\d+,"name":"((?:[^"\\]|\\.)*)",(?:"title":"((?:[^"\\]|\\.)*)",)?"(?:fullName":"[^"]*","slug":"[^"]*",")?(?:slug":"[^"]*",")?type":"(\w+)","colors":\[[^\]]*\],"cost":(\d+),"inkable":(true|false)',txt):
+    nm=m.group(2).replace('\\"','"');t=(m.group(3) or '').replace('\\"','"')
+    cards[m.group(1)]=[nm+(' - '+t if t else ''),int(m.group(5)),m.group(4),1 if m.group(6)=='true' else 0]
+json.dump(cards,open(site+'/data/cards.json','w'),separators=(',',':'))
+arch=[]
+import glob
+for q in ('bo1','bo3'):pass
+m1=json.load(open('m_bo1.json'));slug2n={}
+dd=json.load(open('data_bo1.json'))
+for x in dd['decks']:slug2n[x['slug']]=x['n']
+byslug={}
+for pr in m1['profiles']:
+    sl=pr['archetypeSlug']
+    if sl not in byslug or pr['sampleCount']>byslug[sl]['sampleCount']:byslug[sl]=pr
+gm={}
+for pr in m1['profiles']:gm[pr['archetypeSlug']]=gm.get(pr['archetypeSlug'],0)+pr['gamesPlayed']
+for sl,_ in sorted(gm.items(),key=lambda t:-t[1])[:14]:
+    pr=byslug[sl];arch.append(dict(slug=sl,name=slug2n.get(sl,'/'.join(c.capitalize() for c in pr['colors'])+' '+str(pr.get('archetypeName') or '')),colors=pr['colors'],cards=pr['centroidCounts']))
+json.dump(arch,open(site+'/data/archetypes.json','w'),separators=(',',':'))
+print('cards',len(cards),'arch',len(arch))
 wj=json.load(open('weeks.json'))
 nav=open(web+'/nav.html').read()
 def page(title,body,fn):
@@ -22,6 +47,8 @@ page('Lorcana Core – Tournament Prep',idx,'index.html')
 page('Community trends',open(f'{site}/trends_body.html').read(),'trends.html')
 page('History',open(f'{site}/history_body.html').read(),'history.html')
 page('What changed',open(f'{site}/changes_body.html').read(),'changes.html')
+page('Matchup planner',open(web+'/planner_body.html').read(),'planner.html')
+page('Replay coach',open(web+'/replays_body.html').read(),'replays.html')
 page('Tournament mode',open(web+'/tournament_body.html').read(),'tournament.html')
 for f in ('trends_body.html','history_body.html','changes_body.html'):os.remove(f'{site}/{f}')
 open(site+'/.nojekyll','w').write('')

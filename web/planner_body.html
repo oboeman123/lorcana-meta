@@ -1,0 +1,56 @@
+<h1>Matchup planner</h1>
+<p class="m">Pick your deck and an opponent. Everything below recalculates from the latest nightly ladder data. Matchup numbers are ladder win rates (all ranks); the margin shows how much to trust them.</p>
+<p>Format <select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select>
+&nbsp; You play <select id="me"></select> &nbsp; vs <select id="opp"></select> <button id="swap">⇄ swap</button></p>
+<div id="head" class="cards"></div>
+<div class="cards" style="margin-top:14px"><div class="c"><h3>Your opening hands</h3><div id="hands"></div></div><div class="c"><h3>Better picks into this opponent</h3><div id="counter"></div></div></div>
+<div class="cards" style="margin-top:14px"><div class="c"><h3>Tech cards for your deck</h3><div id="tech"></div></div><div class="c"><h3>Game plan checklist</h3><div id="plan"></div></div></div>
+<h2>Your whole deck vs the field</h2><div id="field"></div>
+<h2>Tournament record forecast</h2>
+<p class="m">Uses the field you set on <a href="tournament.html">Tournament mode</a> (ladder share if you haven't set one).</p>
+<p>Rounds <input type="number" id="rounds" value="9" min="1" max="20"> &nbsp; Wins needed <input type="number" id="need" value="7" min="0" max="20"></p><div id="rec"></div>
+<h2>What has been placing at events <span class="tag">older snapshot</span></h2><div id="tour"></div>
+<script>
+const $=i=>document.getElementById(i);let D,Qs=$('q');
+const moe=(p,n)=>n?1.96*100*Math.sqrt(p*(1-p)/n):null;
+function field(){try{const f=JSON.parse(localStorage.getItem('field-'+Qs.value));if(f&&f.length===D.top12short.length)return f}catch(e){}return D.top12share}
+async function load(){D=await (await fetch('data/'+Qs.value+'.json')).json();
+$('me').innerHTML=D.decks.map((d,i)=>`<option value=${i}>${d.n}</option>`).join('');
+$('opp').innerHTML=D.top12.map((n,j)=>`<option value=${j}>${n}</option>`).join('');$('opp').value=D.top12.findIndex(n=>n!==D.decks[+$('me').value].n);draw()}
+function draw(){const i=+$('me').value,j=+$('opp').value,d=D.decks[i],on=D.top12[j];
+const m=d.mu.find(x=>x.name===on),mir=m&&m.mirror;
+const wr=m&&m.wr,n=m?m.n:0,e=wr!=null?moe(wr/100,n):null;
+const st=wr==null?'Not enough games':mir?'Mirror (50%)':wr>=54?'Favored':wr<=46?'Unfavored':'Close';
+const col=wr==null?'':wr>=54?'up':wr<=46?'dn':'';
+let pd='';if(m&&m.otp!=null&&m.otd!=null){const diff=m.otp-m.otd;pd=diff>=6?`Choose <b>play</b> (${m.otp.toFixed(0)}% vs ${m.otd.toFixed(0)}% on the draw)`:diff<=-3?`Choose <b>draw</b> (${m.otd.toFixed(0)}% vs ${m.otp.toFixed(0)}% on the play)`:`Play/draw barely matters here (${m.otp.toFixed(0)}% / ${m.otd.toFixed(0)}%)`}
+$('head').innerHTML=`<div class="c"><h3>${d.n} vs ${on}</h3><div style="font-size:38px;font-weight:800" class="${col}">${wr==null?'–':wr.toFixed(1)+'%'}</div><div>${st}${e!=null?` · ±${e.toFixed(1)} pts (${n.toLocaleString()} games)`:''}</div></div>
+<div class="c"><h3>Play / draw</h3><div>${pd||'No play/draw split available.'}</div><p class="m">On the play ${m&&m.otp!=null?m.otp.toFixed(1)+'%':'–'} · on the draw ${m&&m.otd!=null?m.otd.toFixed(1)+'%':'–'}. In BO3, games 2–3 are chosen by the loser, so use this for your own choice.</p></div>
+<div class="c"><h3>Your deck overall</h3><div>${d.ev.toFixed(1)}% vs the field · ${d.share.toFixed(1)}% of decks played</div><p class="m">Play ${d.otp.toFixed(0)}% / draw ${d.otd.toFixed(0)}% · swing ${d.swing.toFixed(0)} pts</p></div>`;
+$('hands').innerHTML=['play','draw'].map(k=>`<p><b>${k==='play'?'On the play':'On the draw'}:</b> ${d[k].hand.map(h=>h[0]+' ('+h[1]+')').join(' · ')}</p><p class="m">${d[k].why}</p>`).join('');
+const rows=D.decks.map((x,ii)=>({n:x.n,v:D.mat[ii][j],ev:x.ev,me:ii===i})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v);
+$('counter').innerHTML='<table><tr><th>Deck</th><th>WR vs '+on+'</th><th>Overall</th></tr>'+rows.map(r=>`<tr><td>${r.me?'<b>'+r.n+' (you)</b>':r.n}</td><td class="${r.v>=54?'up':r.v<=46?'dn':''}">${r.v.toFixed(0)}%</td><td>${r.ev.toFixed(1)}%</td></tr>`).join('')+'</table>';
+const t=d.tech.filter(x=>x.lift>=0.8).slice(0,6);
+$('tech').innerHTML=t.length?'<table><tr><th>Card</th><th>Cost</th><th>Lift</th></tr>'+t.map(x=>`<tr><td>${x.z>=2?'★ ':''}${x.name}</td><td>${x.cost}</td><td class="up">+${x.lift.toFixed(1)}</td></tr>`).join('')+'</table><p class="m">Lift = win rate with the card minus the deck average, across all opponents (no matchup-specific data exists).</p>':'<p class="m">No flex card clears +0.8; the list is mostly fixed.</p>';
+const pl=[];
+if(wr!=null){if(mir)pl.push('Mirror: the player with the better curve and fewer misplays wins. Practice lines, not matchup knowledge.');
+else if(wr<=46)pl.push('Unfavored: take the seat with the better win rate, mulligan for your best opener, and look for the single swing turn rather than playing a normal game.');
+else if(wr>=54)pl.push('Favored: keep hands simple, protect against your own variance, and avoid unnecessary risks.');
+else pl.push('Close matchup: small edges decide it. Ink drops, curve usage and play/draw choice matter most.')}
+if(m&&m.otp!=null&&m.otd!=null){pl.push(m.otp-m.otd>=6?'Take the play if you win the choice.':m.otd-m.otp>=3?'Take the draw if you win the choice.':'Play/draw choice is nearly free; pick what suits your hand.')}
+const ml=d.play.why.match(/Mulligan: ([^.]*)\./);if(ml)pl.push('Mulligan notes (on the play): '+ml[1]+'.');
+pl.push(`Your deck's swing is ${d.swing.toFixed(0)} pts: ${d.swing>=14?'it needs the play badly; mulligan harder for early plays on the draw.':'it is fairly seat-independent.'}`);
+$('plan').innerHTML='<ul>'+pl.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+// field table with personal log
+let L={};try{L=JSON.parse(localStorage.getItem('plog-'+Qs.value)||'{}')}catch(e){}
+$('field').innerHTML='<table><tr><th>Opponent</th><th>Share</th><th>Ladder WR</th><th>Play / draw</th><th>Your log</th><th>Practice priority</th></tr>'+d.mu.slice().sort((a,b)=>b.prac-a.prac).map(x=>{const l=L[d.slug+'|'+D.top12short[D.top12.indexOf(x.name)]]||[0,0],tt=l[0]+l[1];
+return `<tr><td>${x.name}</td><td>${x.share.toFixed(1)}%</td><td class="${x.wr==null?'':x.wr>=54?'up':x.wr<=46?'dn':''}">${x.wr==null?'–':x.wr.toFixed(0)+'%'}</td><td>${x.otp==null?'–':x.otp.toFixed(0)+' / '+x.otd.toFixed(0)}</td><td>${tt?l[0]+'-'+l[1]+' ('+Math.round(100*l[0]/tt)+'%)':'–'}</td><td>${x.prac.toFixed(0)}%</td></tr>`}).join('')+'</table>';
+// record forecast
+const f=field();let s=0,w=0;D.top12short.forEach((nm,jj)=>{const v=D.mat[i][jj];if(v==null)return;s+=f[jj]*v;w+=f[jj]});const p=w?s/w/100:.5;
+const R=Math.max(1,+$('rounds').value||9),N=+$('need').value||0;
+let pm=[1];for(let r=0;r<R;r++){const nx=Array(pm.length+1).fill(0);pm.forEach((q,k)=>{nx[k]+=q*(1-p);nx[k+1]+=q*p});pm=nx}
+const atL=pm.map((_,k)=>pm.slice(k).reduce((a,b)=>a+b,0));
+$('rec').innerHTML=`<p>${d.n} has an expected <b>${(p*100).toFixed(1)}%</b> per round against this field. Chance of at least <b>${N}</b> wins in ${R} rounds: <b>${(100*(atL[N]||0)).toFixed(0)}%</b>. Expected wins: <b>${(R*p).toFixed(1)}</b>.</p><table><tr><th>Wins</th>${pm.map((_,k)=>'<th>'+k+'</th>').join('')}</tr><tr><td>Exactly</td>${pm.map(q=>'<td>'+(100*q).toFixed(0)+'%</td>').join('')}</tr><tr><td>At least</td>${atL.map(q=>'<td>'+(100*q).toFixed(0)+'%</td>').join('')}</tr></table><p class="m">Assumes each round is independent against a random opponent from the field and ignores pairing effects.</p>`}
+['q'].forEach(k=>$(k).onchange=load);['opp','rounds','need'].forEach(k=>$(k).oninput=draw);$('me').oninput=()=>{if(D.top12[+$('opp').value]===D.decks[+$('me').value].n)$('opp').value=D.top12.findIndex(n=>n!==D.decks[+$('me').value].n);draw()};$('swap').onclick=()=>{const a=D.decks[+$('me').value],jn=D.top12.indexOf(a.n);const o=D.top12[+$('opp').value];const ni=D.decks.findIndex(x=>x.n===o);if(ni>=0&&jn>=0){$('me').value=ni;$('opp').value=jn;draw()}};
+(async()=>{await load();const T=await (await fetch('data/tournament_old.json')).json();
+$('tour').innerHTML=`<p class="m">${T.source}, ${T.window[0]} to ${T.window[1]} (${T.format}, ${T.entries} listed decks). Labels are inkdecks names, not duels.ink names. This is older than the ladder data and is not refreshed nightly.</p><table><tr><th>Deck (inkdecks label)</th><th>Listed placings</th><th>Top 8</th><th>Wins</th></tr>${T.rows.slice(0,14).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>`})();
+</script>

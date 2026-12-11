@@ -1,0 +1,206 @@
+{
+ "source": "inkdecks.com",
+ "window": [
+  "2026-10-20",
+  "2026-11-03"
+ ],
+ "format": "Set 14 Core",
+ "entries": 1380,
+ "rows": [
+  [
+   "Evasive",
+   302,
+   27,
+   6
+  ],
+  [
+   "Circle",
+   222,
+   29,
+   5
+  ],
+  [
+   "Detectives",
+   129,
+   15,
+   0
+  ],
+  [
+   "Midrange",
+   128,
+   8,
+   0
+  ],
+  [
+   "Aggro",
+   123,
+   7,
+   1
+  ],
+  [
+   "Actions",
+   89,
+   11,
+   0
+  ],
+  [
+   "Princesses",
+   78,
+   7,
+   0
+  ],
+  [
+   "Shere Khan",
+   62,
+   6,
+   2
+  ],
+  [
+   "Retro",
+   48,
+   8,
+   1
+  ],
+  [
+   "Merida",
+   45,
+   9,
+   2
+  ],
+  [
+   "Mickey & Minnie",
+   42,
+   0,
+   0
+  ],
+  [
+   "Lilo & Stitch",
+   24,
+   1,
+   0
+  ],
+  [
+   "Other",
+   16,
+   4,
+   0
+  ],
+  [
+   "Toys",
+   11,
+   0,
+   0
+  ],
+  [
+   "Pocahontas",
+   11,
+   1,
+   0
+  ],
+  [
+   "Steelsong",
+   9,
+   3,
+   1
+  ],
+  [
+   "Songs",
+   7,
+   0,
+   0
+  ],
+  [
+   "Bots",
+   6,
+   0,
+   0
+  ],
+  [
+   "Sulley & Boo",
+   6,
+   0,
+   0
+  ],
+  [
+   "Supers",
+   6,
+   0,
+   0
+  ],
+  [
+   "Locations",
+   5,
+   0,
+   0
+  ],
+  [
+   "Items",
+   4,
+   0,
+   0
+  ],
+  [
+   "Parr",
+   2,
+   0,
+   0
+  ],
+  [
+   "Ink Drops",
+   1,
+   0,
+   0
+  ],
+  [
+   "Evasives",
+   1,
+   0,
+   0
+  ],
+  [
+   "Elinor",
+   1,
+   0,
+   0
+  ],
+  [
+   "Burn",
+   1,
+   0,
+   0
+  ],
+  [
+   "Madrigal",
+   1,
+   0,
+   0
+  ]
+ ],
+ "events": [
+  {
+   "e": {
+    "event": "Grand Tournoi CCQ Lorca-Breizh - Final Standings",
+    "date": "2026-10-24",
+    "players": 144,
+    "country": "FR"
+   }
+  },
+  {
+   "e": {
+    "event": "Disney Lorcana Challenge Bangkok 2026 - DLC Thailand - Top 4 Standings",
+    "date": "2026-10-31",
+    "players": 778,
+    "country": "TH"
+   }
+  },
+  {
+   "e": {
+    "event": "Inkbound Invitational Qualifier 1",
+    "date": "2026-10-31",
+    "players": 138,
+    "country": "GB"
+   }
+  }
+ ],
+ "note": "Older snapshot (through 2026-11-03). Labels are inkdecks archetype names, not duels.ink names."
+}

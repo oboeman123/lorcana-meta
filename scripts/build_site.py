@@ -21,6 +21,7 @@ shutil.copy(os.path.join(web,'..','tools','download_my_games.py'),site+'/downloa
 shutil.copy(os.path.join(web,'..','data','tournament_old.json'),site+'/data/tournament_old.json')
 shutil.copy(os.path.join(web,'..','data','playbook.json'),site+'/data/playbook.json')
 shutil.copy(os.path.join(web,'coach-core.js'),site+'/coach-core.js')
+shutil.copy(os.path.join(web,'analyze.js'),site+'/analyze.js')
 shutil.copy(os.path.join(web,'..','data','inkdecks_tier.json'),site+'/data/inkdecks_tier.json')
 if os.path.exists('cardimg.json'):shutil.copy('cardimg.json',site+'/data/cardimg.json')
 import re

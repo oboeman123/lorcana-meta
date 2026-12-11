@@ -1,0 +1,5 @@
+# Optional: hosts only the small replay helper function (netlify/functions/replay.js).
+# The main site stays on GitHub Pages.
+[build]
+  publish = "netlify-public"
+  functions = "netlify/functions"

@@ -36,7 +36,7 @@ async function ingest(files){const out={csv:[],json:[],bad:[]};$('status').textC
   const base=name.split('/').pop().replace(/\.(json|gz|logs|replay)+$/i,'');
   let meta=byId[base]||byId[raw&&(raw.gameId||raw.game_id)]||null;
   const g=parseGame(raw,meta);if(!g){skipped++;continue}
-  if(!g.id)g.id=base;if(G[g.id]){continue}G[g.id]=g;added++}
+  if(!g.id)g.id=base;try{await LS.put(g.id,raw,meta||{},[base,meta&&meta.replay_id,meta&&meta.game_id,meta&&meta.gamelog_id])}catch(e){}if(G[g.id]){continue}G[g.id]=g;added++}
  save(G);$('status').innerHTML=`Added ${added} games (${Object.keys(G).length} stored).${skipped?` ${skipped} files had no game events.`:''}${replayOnly?` ${replayOnly} replay files were skipped; export <b>Game logs</b> instead.`:''}${out.bad.length?` Could not read: ${out.bad.slice(0,3).join(', ')}`:''}`;render()}
 const pct=(a,b)=>b?Math.round(100*a/b):null;
 const wrs=a=>{const k=a.filter(g=>g.win!=null);return{n:k.length,w:k.filter(g=>g.win).length,wr:k.length?100*k.filter(g=>g.win).length/k.length:null}};

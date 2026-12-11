@@ -3,13 +3,20 @@
 <div class="tabs" id="jt"><button class="on" data-s="s-duels">Review a duels game</button><button data-s="s-person">Log an in-person game</button><button data-s="s-log">Journal</button><button data-s="s-ins">Insights</button><button data-s="s-bk">Backup</button></div>
 
 <section id="s-duels" class="js">
-<div class="c"><h3>1. Find the game</h3>
-<p class="m">Paste a duels.ink replay link or a game id. If the game is already in your Replay coach, it loads right away. Otherwise open the link: replay links are public and download a small file, which you drop below.</p>
-<div class="ctl"><label style="flex:1;min-width:260px">Link or id<input id="url" placeholder="https://duels.ink/r/…" style="width:100%"></label><button class="btn pri" id="find">Find game</button></div>
+<div class="c"><h3>Paste a game link</h3>
+<p class="m">Paste a duels.ink replay link (or just the id). You get a full review: what went well, what went poorly and how to improve.</p>
+<div class="pl"><input id="url" placeholder="https://duels.ink/r/…" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="find">Review this game</button></div>
 <div id="found" class="m"></div>
-<div id="drop" class="drop" style="margin-top:12px"><p><b>Drop the replay or game log here</b> (.replay.gz, .logs.gz, .json or a ZIP)</p><input type="file" id="file" multiple accept=".gz,.json,.zip"></div>
-<p class="m" id="fstatus"></p></div>
-<div id="rev"></div>
+<details class="setup" id="setup"><summary>One-time setup: let this page fetch links by itself</summary>
+<ol class="m"><li>Open <a href="https://app.netlify.com/start" target="_blank" rel="noopener">app.netlify.com/start</a> and sign in with GitHub.</li>
+<li>Choose <b>Import an existing project</b>, then GitHub, then <b>oboeman123/lorcana-meta</b>. Leave the build command empty and click <b>Deploy</b>. (The repository already contains the settings.)</li>
+<li>Copy the address Netlify gives you (like <code>https://something.netlify.app</code>) and paste it here:</li></ol>
+<div class="pl"><input id="proxy" placeholder="https://something.netlify.app" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="proxysave">Save</button></div>
+<p class="m" id="proxymsg"></p>
+<p class="m">Without this, the page can still review any game from your Replay coach download, or any replay file you drop in below.</p></details>
+<details class="setup"><summary>Or add a replay file or your downloaded games</summary>
+<div id="drop" class="drop" style="margin-top:10px"><p><b>Drop a replay or game log</b><br>.replay.gz, .logs.gz, .json or a ZIP</p><input type="file" id="file" multiple accept=".gz,.json,.zip"></div><p class="m" id="fstatus"></p></details></div>
+<div id="pick"></div><div id="rev"></div>
 </section>
 
 <section id="s-person" class="js" style="display:none">
@@ -40,6 +47,14 @@
 <div class="c" style="margin-top:14px"><h3>Delete everything</h3><p class="m">Removes the journal from this browser. Export first.</p><button class="btn" id="wipe">Delete journal</button></div>
 </section>
 
+<style>.pl{display:flex;gap:8px;flex-wrap:wrap}.pl input{flex:1;min-width:0;width:100%;font-size:16px;padding:12px}.pl .btn{min-height:46px}.setup{margin-top:12px;background:#0d1431;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.setup summary{cursor:pointer;font-weight:600;min-height:32px}.setup ol{padding-left:20px;line-height:1.6}
+.rp{margin-top:16px}.rh{display:flex;gap:16px;align-items:center;background:#0d1431;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:14px 16px}.rh.w{border-left-color:var(--good,#44d19a)}.rh.l{border-left-color:var(--bad,#ff6f7a)}.rh .gr{display:flex;flex-direction:column;align-items:center;justify-content:center;width:70px;height:70px;border-radius:50%;background:#1a2350;flex:none;margin:0}.rh .gr b{font-size:30px;line-height:1}.rh .gr span{font-size:12px;color:var(--muted)}.wl{font-size:24px;font-weight:800}.quad{font-size:15.5px;margin:12px 0 4px}
+.fd{background:#0d1431;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 14px;margin:9px 0}.fd.good{border-left-color:var(--good,#44d19a)}.fd.bad{border-left-color:var(--bad,#ff6f7a)}.fd.warn{border-left-color:#f2c14e}.fd b{font-size:15.5px;line-height:1.35}.fd .tn{font-size:11.5px;color:var(--muted);margin-left:8px;white-space:nowrap}.fd .fx{margin:6px 0 2px;font-size:14.5px}.fd details{margin:4px 0}.fd summary{font-size:13px;color:var(--muted);cursor:pointer;min-height:28px}.fd details p{font-size:13.5px;color:var(--muted);margin:4px 0 0}.pbl{font-size:12.5px}
+.pl3{display:flex;gap:12px;margin:12px 0}.pl3 .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1200;font-weight:800;display:flex;align-items:center;justify-content:center}.pl3 p{margin:4px 0}.dr{background:#10193d;border-radius:8px;padding:7px 10px;font-size:13.5px}
+.chart{width:100%;height:auto;background:#0d1431;border:1px solid var(--line);border-radius:10px}.lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin:0 4px 2px 10px}
+.rd{background:#0d1431;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;margin:6px 0}.rd.own{border-left-color:#f2c14e}.rd.opp{border-left-color:#4a5a99;opacity:.92}.rd.bad{border-left-color:var(--bad,#ff6f7a)}.rd.good{border-left-color:var(--good,#44d19a)}.rd summary{display:flex;gap:8px;align-items:center;padding:10px 12px;cursor:pointer;min-height:44px;flex-wrap:wrap}.rd .lore{margin-left:auto;font-weight:700}.rd .ink{font-size:12px;color:var(--muted);width:100%}.rd ul{margin:0;padding:0 12px 10px 28px;font-size:14px}.rd li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:13px}.chip em{font-style:normal;background:var(--gold);color:#1a1200;border-radius:6px;font-size:11px;font-weight:800;padding:1px 6px;margin-left:4px}.pk{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+@media(max-width:640px){.wl{font-size:21px}.rh{padding:12px}.rh .gr{width:60px;height:60px}.rh .gr b{font-size:26px}.tabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%}.tabs button{white-space:nowrap}}</style>
 <style>.js{margin-top:16px}.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}.chk label{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13.5px}
 .ck{border-left:4px solid var(--line);padding:8px 12px;margin:8px 0;background:#0d1431;border-radius:8px}.ck.good{border-color:var(--good,#44d19a)}.ck.warn{border-color:#f2c14e}.ck.bad{border-color:var(--bad,#ff6f7a)}.ck.info{border-color:#74a8ff}.ck b{display:block}.ck span{font-size:13.5px;color:var(--muted)}.ck a{font-size:12px}
 .ent{background:#0d1431;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.ent h4{margin:0 0 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ent .tg{display:inline-block;background:#1a2350;border-radius:6px;padding:1px 8px;font-size:12px;margin:2px 3px 0 0}.ent textarea{width:100%;min-height:54px}
@@ -47,6 +62,7 @@ textarea,input,select{font:inherit}input:not([type=checkbox]):not([type=file]){b
 .gr{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}.tagpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tagpick label{background:#0d1431;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12.5px;cursor:pointer}.tagpick input{margin-right:5px}</style>
 <script src="jszip.min.js"></script>
 <script src="coach-core.js"></script>
+<script src="analyze.js"></script>
 <script>
 const $=i=>document.getElementById(i);let PB=[],LAD={},CUR=null;const JK='journal-v1',GK='games-v1';
 const jl=()=>{try{return JSON.parse(localStorage.getItem(JK)||'{}')}catch(e){return{}}};const js=E=>localStorage.setItem(JK,JSON.stringify(E));
@@ -60,40 +76,68 @@ const notesHtml=(n,pre)=>`<label class="blk"><span>What was the turning-point de
 const readNotes=pre=>({turning:$(pre+'t').value,unexpected:$(pre+'u').value,next:$(pre+'n').value,state:$(pre+'s').value});
 const pickedTags=root=>[...root.querySelectorAll('.tagpick input:checked')].map(x=>x.value);
 // ---- duels review
+const PROXY_K='replay-proxy';
 function archName(s){return(ARCH.find(a=>a.slug===s)||{}).name||''}
-function showReview(g,url){const R=reviewGame(g,{LAD});CUR={g,url,R};const fails=R.checks.filter(c=>c.status==='bad'||c.status==='warn').map(c=>c.strategy);
- const my=archName(g.myA),op=archName(g.opA);
- $('rev').innerHTML=`<div class="c" style="margin-top:14px"><h3>2. Review: ${g.win==null?'result unknown':g.win?'Win':'Loss'}${g.first!=null?' · on the '+(g.first?'play':'draw'):''} · ${g.nTurns} turns · ${esc(R.summary)}</h3>
- <p class="m">${esc(g.date?String(g.date).slice(0,10):'')} ${g.me?'· '+esc(g.me):''}${g.oppName?' vs '+esc(g.oppName):''}${g.reason?' · ended by '+esc(g.reason):''}</p>
- ${R.checks.map(c=>`<div class="ck ${c.status}"><b>${esc(c.title)}</b><span>${esc(c.detail)}</span> <a href="playbook.html#${c.strategy}">playbook</a></div>`).join('')}
- <h3 style="margin-top:16px">3. Your notes</h3>
- <div class="ctl"><label>My deck<input id="r-my" value="${esc(my)}" list="decks"></label><label>Opponent's deck<input id="r-opp" value="${esc(op)}" list="decks"></label><label>Rating of my play<select id="r-rate"><option value="">–</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label></div>
- ${notesHtml({turning:R.key?`Gap opened around my turn ${R.key}. `:''},'r-')}
- <p class="m">Leaks to track (the failing checks are pre-selected):</p><div id="r-tags">${tagPicker([...new Set(fails)])}</div>
- <p><label><input type="checkbox" id="r-coach" checked> Also add this game to the Replay coach</label></p>
+const pbOf=id=>PB.find(p=>p.id===id);
+const pad2=n=>String(n).padStart(2,'0');
+function chart(A){const S=A.series;if(S.length<3)return'';const W=320,H=150,P=22,mx=Math.max(20,...S.map(x=>Math.max(x.me,x.op))),gx=i=>P+(W-P-8)*i/Math.max(1,S.length-1),gy=v=>H-16-(H-30)*v/mx;
+ const line=k=>S.map((x,i)=>(i?'L':'M')+gx(i).toFixed(1)+' '+gy(x[k]).toFixed(1)).join('');
+ const grid=[0,5,10,15,20].filter(v=>v<=mx).map(v=>`<line x1="${P}" x2="${W-8}" y1="${gy(v)}" y2="${gy(v)}" stroke="#25305c" stroke-width=".6"/><text x="2" y="${gy(v)+3}" font-size="8" fill="#8892b8">${v}</text>`).join('');
+ return`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Lore over the game">${grid}<path d="${line('op')}" fill="none" stroke="#ff6f7a" stroke-width="2"/><path d="${line('me')}" fill="none" stroke="#f2c14e" stroke-width="2.4"/><text x="${P}" y="${H-3}" font-size="8" fill="#8892b8">start</text><text x="${W-30}" y="${H-3}" font-size="8" fill="#8892b8">end</text></svg><p class="m lg"><i style="background:#f2c14e"></i> You <i style="background:#ff6f7a"></i> Opponent</p>`}
+function fd(f,open){const p=pbOf(f.strategy);return`<div class="fd ${f.kind}"><b>${esc(f.title)}</b>${f.turn?`<span class="tn">turn ${f.turn}</span>`:''}${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}<details><summary>The evidence</summary><p>${esc(f.evidence)}</p></details>${p?`<a class="pbl" href="playbook.html#${p.id}">${esc(p.title)}</a>`:''}</div>`}
+function showReview(A,url){CUR={A,url};const m=A.meta,win=m.win;const wl=win==null?'Result unknown':win?'Win':'Loss';
+ const goodH=A.good.length?A.good.slice(0,6).map(f=>fd(f)).join(''):'<p class="m">Nothing stood out as clearly good in this game.</p>';
+ const poorH=A.poor.length?A.poor.slice(0,8).map(f=>fd(f)).join(''):'<p class="m">No clear mistakes found. That does not mean a perfect game, only that none of the checks fired.</p>';
+ const planH=A.plan.length?A.plan.map((x,i)=>{const p=pbOf(x.strategy);return`<div class="pl3"><span class="n">${i+1}</span><div><b>${esc(x.title)}</b><p>${esc(x.fix)}</p><p class="m">Ask yourself: ${esc(x.question)}</p>${p?`<p class="dr">Practice: ${esc(p.drill)}</p>`:''}</div></div>`}).join(''):'<p class="m">Keep playing the way you did and log more games to find patterns.</p>';
+ const rounds=A.rounds.map(r=>`<details class="rd ${r.own?'own':'opp'} ${r.flags}"><summary><b>${r.own?'You':'Opp'}</b> turn ${r.k}<span class="lore">${r.lore||''}</span><span class="ink">${r.avail||0} ink${r.own?', spent '+r.spent:''}</span></summary><ul>${r.lines.length?r.lines.map(l=>`<li>${esc(l)}</li>`).join(''):'<li class="m">No plays.</li>'}</ul></details>`).join('');
+ const opp=A.opp;const oppH=`<p>${opp.deck?`Looks like <b>${esc(opp.deck)}</b>.`:'Deck not identified (too few cards seen).'}${opp.name?` Player: ${esc(opp.name)}.`:''}${opp.mull!=null?` They put back ${opp.mull} card${opp.mull===1?'':'s'}.`:''}${A.ladWR!=null?` On the ladder this matchup is ${A.ladWR.toFixed(0)}% for your deck.`:''}</p>${opp.cards.length?`<div class="chips">${opp.cards.map(c=>`<span class="chip">T${c.turn} ${esc(c.name)} <em>${c.cost}</em></span>`).join('')}</div>`:''}`;
+ const mu=A.mull?`<p><b>Your seven:</b> ${A.initial.map(esc).join('; ')}</p>${A.mull.n?`<p><b>Put back ${A.mull.n}:</b> ${A.mull.toss.map(esc).join('; ')}</p><p><b>Drew:</b> ${A.mull.drawn.map(esc).join('; ')}</p>`:'<p>You kept all seven.</p>'}`:'<p class="m">Opening hand not in this log.</p>';
+ const fails=[...new Set(A.poor.map(f=>f.strategy).filter(Boolean))];
+ $('rev').innerHTML=`<div class="rp"><div class="rh ${win?'w':win===false?'l':''}"><div class="gr"><b>${A.grade}</b><span>${A.score}</span></div><div><div class="wl">${wl}</div><div class="m">${esc(archName(A.myDeck.slug)||A.myDeck.arch||'Your deck')} vs ${esc(opp.deck||'unknown deck')}</div><div class="m">${m.first==null?'':(m.first?'On the play':'On the draw')} · ${m.turns} turns · ${m.finalLore[0]} to ${m.finalLore[1]}${m.reason?' · '+esc(m.reason):''}</div></div></div>
+ <p class="quad">${esc(A.quad)}</p>
+ <p class="m">The grade scores your decisions from the log with the playbook's rules. It is a guide to what to look at, not a verdict on every play.</p>
+ <h2>What went well</h2>${goodH}
+ <h2>What went poorly</h2>${poorH}
+ <h2>How to improve</h2>${planH}
+ <h2>Lore race</h2>${chart(A)}
+ <h2>Opening hand</h2>${mu}
+ <h2>Opponent</h2>${oppH}
+ <h2>Turn by turn</h2><p class="m">Tap a turn to open it. Red edge: something to fix. Green: done well.</p><div class="rds">${rounds}</div>
+ <h2>Your notes</h2>
+ <div class="ctl"><label>My deck<input id="r-my" value="${esc(A.myDeck.arch||'')}" list="decks"></label><label>Opponent's deck<input id="r-opp" value="${esc(opp.deck||'')}" list="decks"></label><label>Rating of my play<select id="r-rate"><option value="">–</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label></div>
+ ${notesHtml({turning:A.poor[0]&&A.poor[0].turn?`Turn ${A.poor[0].turn}: ${A.poor[0].title}. `:''},'r-')}
+ <p class="m">Leaks to track (failing checks are pre-selected):</p><div id="r-tags">${tagPicker(fails)}</div>
  <p><button class="btn pri" id="r-save">Add to journal</button> <span id="r-msg" class="m"></span></p></div>`;
  $('r-save').onclick=saveReview;$('rev').scrollIntoView({behavior:'smooth'})}
-function saveReview(){const {g,url,R}=CUR;const E=jl();const id='d:'+(g.gid||g.id||('x'+Date.now()));const now=new Date().toISOString();const old=E[id];
- E[id]={id,kind:'duels',source:'replay-review',date:g.date||now,url:url||(g.rid?'https://duels.ink/r/'+g.rid:''),event:g.queue||'duels.ink',format:(g.queue||'').toLowerCase().includes('bo1')?'Best of 1':(g.queue||'').toLowerCase().includes('bo3')?'Best of 3':'duels.ink',
-  myDeck:$('r-my').value,oppDeck:$('r-opp').value,result:g.win==null?'':g.win?'W':'L',first:g.first,turns:g.nTurns,rating:$('r-rate').value,notes:readNotes('r-'),tags:pickedTags($('r-tags')),
-  checks:R.checks.map(c=>({id:c.id,strategy:c.strategy,status:c.status,title:c.title})),hand:g.mull?{put:g.mull.n}:null,lore:g.fl,createdAt:old?old.createdAt:now,updatedAt:now};
- js(E);if($('r-coach').checked){try{const G=JSON.parse(localStorage.getItem(GK)||'{}');const gid=g.id||g.gid;if(gid&&!G[gid]){G[gid]=g;localStorage.setItem(GK,JSON.stringify(G))}}catch(e){}}
- $('r-msg').textContent='Saved. '+Object.keys(E).length+' entries in your journal.'}
+function saveReview(){const {A,url}=CUR;const m=A.meta;const E=jl();const id='d:'+(m.id||('x'+Date.now()));const now=new Date().toISOString();const old=E[id];
+ E[id]={id,kind:'duels',source:'replay-review',date:m.date||now,url:url||(m.rid?'https://duels.ink/r/'+m.rid:''),event:m.queue||'duels.ink',format:(m.queue||'').toLowerCase().includes('bo1')?'Best of 1':(m.queue||'').toLowerCase().includes('bo3')?'Best of 3':'duels.ink',
+  myDeck:$('r-my').value,oppDeck:$('r-opp').value,result:m.win==null?'':m.win?'W':'L',first:m.first,turns:m.turns,rating:$('r-rate').value,notes:readNotes('r-'),tags:pickedTags($('r-tags')),
+  checks:A.findings.filter(f=>f.kind!=='info').map(f=>({id:f.area,strategy:f.strategy,status:f.kind,title:f.title})),lore:m.finalLore,
+  analysis:{grade:A.grade,score:A.score,quad:A.quad,good:A.good.slice(0,6).map(f=>({title:f.title,evidence:f.evidence})),poor:A.poor.slice(0,8).map(f=>({title:f.title,evidence:f.evidence,fix:f.fix,strategy:f.strategy})),plan:A.plan,series:A.series.map(x=>[x.me,x.op])},createdAt:old?old.createdAt:now,updatedAt:now};
+ js(E);$('r-msg').textContent='Saved. '+Object.keys(E).length+' entries in your journal.'}
 // find a game by link/id
-function idFrom(s){s=(s||'').trim();const m=s.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)||s.match(/([A-Za-z0-9_-]{6,})\/?(?:[?#].*)?$/);return m?(m[1]||m[0]):null}
-$('find').onclick=()=>{const raw=$('url').value.trim(),id=idFrom(raw);if(!id){$('found').textContent='Paste a replay link or a game id.';return}
- let G={};try{G=JSON.parse(localStorage.getItem(GK)||'{}')}catch(e){}
- const g=Object.values(G).find(x=>x.id===id||x.rid===id||x.gid===id);
- if(g){$('found').textContent='Found in your Replay coach data.';showReview(g,raw);return}
- const link=/duels\.ink\/(r|g)\//.test(raw)?raw:'https://duels.ink/r/'+id;
- $('found').innerHTML=`Not in your Replay coach yet. <a class="btn pri" href="${esc(link)}" target="_blank" rel="noopener">Open the replay link</a> (it downloads a file), then drop that file in the box below. If the link asks you to sign in, use the Replay coach downloader instead.`}
+function idFrom(s){s=(s||'').trim();const m=s.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);if(m)return m[0];const t=s.match(/([A-Za-z0-9_-]{6,})\/?(?:[?#].*)?$/);return t?t[1]:null}
+const getProxy=()=>(localStorage.getItem(PROXY_K)||'').replace(/\/+$/,'');
+function analyse(raw,meta,url){const A=analyzeGame(raw,meta||{},{LAD});if(!A){$('found').textContent='That file has no game events.';return null}showReview(A,url);return A}
 async function gunzip(buf){const s=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(s).arrayBuffer()}
+$('find').onclick=async()=>{const raw=$('url').value.trim(),id=idFrom(raw);if(!id){$('found').textContent='Paste a replay link or a game id.';return}
+ $('found').textContent='Looking…';$('rev').innerHTML='';
+ // 1. your downloaded games on this device
+ try{const hit=await LS.get(id);if(hit){$('found').textContent='Found in your downloaded games.';analyse(hit.raw,hit.meta,raw);return}}catch(e){}
+ // 2. the replay helper
+ const px=getProxy();
+ if(px&&/^[0-9a-f-]{36}$/i.test(id)){try{const r=await fetch(px+'/.netlify/functions/replay?id='+id);if(!r.ok)throw new Error('status '+r.status);let b=await r.arrayBuffer();const u=new Uint8Array(b);if(u[0]===0x1f&&u[1]===0x8b)b=await gunzip(b);const o=JSON.parse(new TextDecoder().decode(b));$('found').textContent='Fetched from duels.ink.';analyse(o,{replay_id:id},raw);return}catch(e){$('found').innerHTML='The replay helper could not fetch this game ('+esc(e.message)+'). The game may be private, or the helper address may be wrong.';return}}
+ const link=/duels\.ink\/(r|g)\//.test(raw)?raw:'https://duels.ink/r/'+id;
+ $('found').innerHTML=`This game is not on this device yet. <b>Easiest fix:</b> do the one-time setup below and you can paste links directly. For now, <a class="btn" href="${esc(link)}" target="_blank" rel="noopener">open the replay link</a> (it downloads a file) and add the file under "Or add a replay file".`;$('setup').open=true};
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter')$('find').click()});
+$('proxy').value=localStorage.getItem(PROXY_K)||'';
+$('proxysave').onclick=()=>{let v=$('proxy').value.trim();if(v&&!/^https:\/\//.test(v)){$('proxymsg').textContent='The address must start with https://';return}localStorage.setItem(PROXY_K,v);$('proxymsg').textContent=v?'Saved. Paste a link above to try it.':'Cleared.'};
 async function docs(name,buf,out){const u=new Uint8Array(buf);if(u[0]===0x50&&u[1]===0x4b){const z=await JSZip.loadAsync(buf);for(const [n,f] of Object.entries(z.files)){if(!f.dir)await docs(n,await f.async('arraybuffer'),out)}return}
  if(u[0]===0x1f&&u[1]===0x8b)return docs(name,await gunzip(buf),out);try{out.push([name,JSON.parse(new TextDecoder().decode(buf))])}catch(e){}}
 async function takeFiles(files){$('fstatus').textContent='Reading…';const out=[];for(const f of files){try{await docs(f.name,await f.arrayBuffer(),out)}catch(e){}}
- const games=[];for(const [n,raw] of out){const g=parseGame(raw,{});if(g){if(!g.id)g.id=n.replace(/\.(json|gz|logs|replay)+$/i,'').replace(/_p\d$/,'');games.push(g)}}
- if(!games.length){$('fstatus').textContent='No game events found in that file.';return}
- $('fstatus').textContent=games.length===1?'Loaded 1 game.':`Loaded ${games.length} games; reviewing the first.`;showReview(games[0],$('url').value.trim())}
+ const games=out.filter(([n,raw])=>raw&&(Array.isArray(raw)||raw.logs||raw.format));if(!games.length){$('fstatus').textContent='No game events found in that file.';return}
+ if(games.length===1){$('fstatus').textContent='Loaded 1 game.';analyse(games[0][1],{},$('url').value.trim());return}
+ $('fstatus').textContent=`Loaded ${games.length} games. Pick one:`;window.__g=games;$('pick').innerHTML='<div class="pk">'+games.slice(0,60).map(([n,raw],i)=>`<button class="btn" data-i="${i}">${esc(n.split('/').pop().replace(/\.(json|gz|logs|replay)+$/g,'').slice(0,13))}</button>`).join('')+'</div>';document.querySelectorAll('.pk [data-i]').forEach(b=>b.onclick=()=>analyse(window.__g[+b.dataset.i][1],{},''))}
 $('file').onchange=e=>takeFiles(e.target.files);const dz=$('drop');dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();takeFiles(e.dataTransfer.files)};
 // ---- in person
 let PG=[];function pgames(){$('p-games').innerHTML=PG.map((g,i)=>`<div class="gr"><b>Game ${i+1}</b><select data-i="${i}" data-k="seat"><option value="">seat?</option><option ${g.seat==='play'?'selected':''}>play</option><option ${g.seat==='draw'?'selected':''}>draw</option></select><select data-i="${i}" data-k="res"><option value="">result?</option><option ${g.res==='W'?'selected':''}>W</option><option ${g.res==='L'?'selected':''}>L</option></select><input data-i="${i}" data-k="my" type="number" min="0" max="25" placeholder="my lore" style="width:90px" value="${g.my??''}"><input data-i="${i}" data-k="op" type="number" min="0" max="25" placeholder="opp lore" style="width:90px" value="${g.op??''}"><input data-i="${i}" data-k="put" type="number" min="0" max="7" placeholder="put back" style="width:90px" value="${g.put??''}"></div>`).join('');
@@ -117,6 +161,7 @@ function list(){const E=Object.values(jl()).sort((a,b)=>String(b.date).localeCom
   const n=e.notes||{};return`<div class="ent"><h4>${e.result==='W'?'<span class="up">W</span>':e.result==='L'?'<span class="dn">L</span>':'·'} ${esc(e.myDeck||'?')} vs ${esc(e.oppDeck||'?')} <span class="m">${esc(String(e.date).slice(0,10))} · ${esc(e.kind)} · ${esc(e.event||'')}${e.score?' · '+esc(e.score):''}${e.rating?' · play '+esc(e.rating)+'/5':''}</span></h4>
   <div>${(e.tags||[]).map(t=>`<span class="tg">${esc(pb[t]||t)}</span>`).join('')}</div>
   ${e.url?`<p class="m"><a href="${esc(e.url)}" target="_blank" rel="noopener">game link</a></p>`:''}
+  ${e.analysis?`<details class="setup"><summary>Saved review: grade ${esc(e.analysis.grade)} (${esc(e.analysis.score)})</summary><p>${esc(e.analysis.quad)}</p>${(e.analysis.good||[]).map(f=>`<div class="fd good"><b>${esc(f.title)}</b></div>`).join('')}${(e.analysis.poor||[]).map(f=>`<div class="fd bad"><b>${esc(f.title)}</b><p class="fx">${esc(f.fix)}</p></div>`).join('')}</details>`:''}
   <label class="blk"><span>Turning point</span><textarea data-e="${esc(e.id)}" data-f="turning">${esc(n.turning||'')}</textarea></label>
   <label class="blk"><span>Unexpected</span><textarea data-e="${esc(e.id)}" data-f="unexpected">${esc(n.unexpected||'')}</textarea></label>
   <label class="blk"><span>Try next</span><textarea data-e="${esc(e.id)}" data-f="next">${esc(n.next||'')}</textarea></label>

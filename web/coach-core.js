@@ -89,4 +89,14 @@ function reviewGame(g,opt){opt=opt||{};const LADs=opt.LAD||{};const arch=s=>(ARC
  if(g.myA&&g.opA){const q2=(g.queue||'').toLowerCase().includes('bo1')?'bo1':'bo3';const L=LADs[q2]||LADs.bo3;if(L){const i=L.decks.findIndex(d=>d.slug===g.myA),j=L.top12.findIndex(n=>arch(g.opA)===n);if(i>=0&&j>=0&&L.mat[i][j]!=null){const w=L.mat[i][j];add('mu','mull-seat','info',`Matchup: ${arch(g.myA)} vs ${arch(g.opA)} is ${w.toFixed(0)}% on the ladder`,w<45?'An unfavourable matchup, so a loss is expected more often than not; focus on process.':w>55?'A favourable matchup, so a loss here is worth a closer look.':'A close matchup, so small decisions matter.')}}}
  const bad=C.filter(c=>c.status==='bad').length,warn=C.filter(c=>c.status==='warn').length;
  return{checks:C,key,score:{bad,warn},summary:`${bad} to fix, ${warn} to watch`}}
+
+/* ===== Raw log store (IndexedDB): keeps compressed game logs on this device for detailed reviews ===== */
+var LS=(function(){let db=null;const open=()=>db?Promise.resolve(db):new Promise((res,rej)=>{const r=indexedDB.open('lorcana-logs',1);r.onupgradeneeded=()=>r.result.createObjectStore('g');r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error)});
+ const tx=(m,f)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction('g',m),s=t.objectStore('g');const r=f(s);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}));
+ const gz=async s=>new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+ const un=async b=>new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ return{async put(id,raw,meta,aliases){const b=await gz(JSON.stringify(raw));const m={};['result','queue_id','queue_name','started_at','ended_at','replay_id','game_id','gamelog_id','your_player','your_decklist','opp_display_name','went_first','end_reason'].forEach(k=>{if(meta&&meta[k]!=null)m[k]=meta[k]});
+   await tx('readwrite',s=>{s.put({b,meta:m},id);(aliases||[]).filter(a=>a&&a!==id).forEach(a=>s.put({alias:id},a))})},
+  async get(id){let v=await tx('readonly',s=>s.get(id));if(v&&v.alias)v=await tx('readonly',s=>s.get(v.alias));if(!v||!v.b)return null;return{raw:JSON.parse(await un(v.b)),meta:v.meta||{}}},
+  async count(){return tx('readonly',s=>s.count())}}})();
 if(typeof module!=='undefined')module.exports={canon,info,findLogs,classify,parseGame,reviewGame,setData:(c,a)=>{CARDS=c;ARCH=a;NAME2ID={};for(const [id,v] of Object.entries(c))NAME2ID[v[0].toLowerCase()]=id}};

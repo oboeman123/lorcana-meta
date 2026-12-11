@@ -1,0 +1,44 @@
+<h1>Mulligan trainer</h1>
+<p class="lead">You are dealt a real opening hand from a ladder deck. Choose which cards to put back, then see how your choice compares with the best one.</p>
+<div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Deck<select id="dk"></select></label><button class="btn pri" id="deal">Deal a hand</button></div>
+<div id="stage"></div>
+<h2>Your training record</h2><div id="rec"></div>
+<div class="c" style="margin-top:18px"><h3>How the score works</h3><p class="m">Each possible choice is scored by the <b>expected quality of your final seven cards</b> after the redraw, averaged over 200 random redraws from the rest of the deck. Quality rewards inkable cards (up to 4), cheap plays (a one- or two-drop matters most), cards on the deck's best-opening list from duels.ink, and penalises extra expensive cards. It is a rule-based coach that follows the ladder's keep patterns, <b>not</b> a measured win rate for each exact hand. Where duels.ink has measured a card as better tossed than kept, that is shown after you lock in.</p></div>
+<style>.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:14px 0}.hc{position:relative;cursor:pointer;border-radius:10px;transition:transform .12s,opacity .15s;border:2px solid transparent;background:#0d1431;min-height:182px;overflow:hidden}.hc:hover{transform:translateY(-3px)}.hc img{width:100%;display:block;aspect-ratio:5/7;object-fit:cover}.hc .ph{padding:10px;font-size:13px;min-height:182px}.hc.out{opacity:.35;border-color:var(--bad,#ff6f7a)}.hc.best{border-color:var(--good,#44d19a)}.hc .tg{position:absolute;left:6px;top:6px;background:#0a0f1fcc;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}.hc .tg2{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px;background:var(--good,#44d19a);color:#04170e}.hc .tg3{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px;background:var(--bad,#ff6f7a);color:#2b0509}</style>
+<script>
+const $=i=>document.getElementById(i);let D={},CARDS={},IMG={},CUR=null;
+const RK='mull-v1',rec=()=>{try{return JSON.parse(localStorage.getItem(RK)||'{}')}catch(e){return{}}};
+function pool(d){const p=[];d.dl.forEach(r=>{const c=CARDS[r.id]||[r.name,r.cost,r.type,1];for(let k=0;k<r.cnt;k++)p.push({id:r.id,name:c[0],cost:r.cost,ink:!!c[3],type:r.type})});return p}
+function val(h,key){const ink=h.filter(c=>c.ink).length,cheap=h.filter(c=>c.cost>=1&&c.cost<=3).length,two=h.some(c=>c.cost<=2)?1:0,k=h.filter(c=>key.has(c.name)).length,ex=h.filter(c=>c.cost>=5).length;
+ return 7*Math.min(ink,4)-3*Math.max(0,ink-5)+5*Math.min(cheap,4)+6*two+3*Math.min(k,3)-4*Math.max(0,ex-1)}
+function ev(hand,mask,rest,key,N=200){const keep=hand.filter((_,i)=>!(mask>>i&1)),n=7-keep.length;if(!n)return val(keep,key);let s=0;for(let t=0;t<N;t++){const idx=new Set();while(idx.size<n)idx.add(Math.floor(Math.random()*rest.length));s+=val(keep.concat([...idx].map(i=>rest[i])),key)}return s/N}
+function deal(){const d=D[$('q').value].decks[+$('dk').value],p=pool(d);const first=Math.random()<0.5;const idx=new Set();while(idx.size<7)idx.add(Math.floor(Math.random()*p.length));
+ const hand=[...idx].map(i=>p[i]),rest=p.filter((_,i)=>!idx.has(i));const key=new Set((first?d.play:d.draw).hand.map(x=>x[0]));
+ CUR={d,hand,rest,key,first,mask:0,done:false};draw()}
+function tile(c,i,o={}){const im=IMG[c.id];const ink=c.ink?'':' · no ink';return`<div class="hc ${o.cls||''}" data-i="${i}">${im?`<img loading="lazy" src="${im[1]}" alt="${c.name}">`:`<div class="ph"><b>${c.name}</b><br>cost ${c.cost}${ink}</div>`}<span class="tg">${c.cost}${c.ink?'':' ✕ink'}</span>${o.tag||''}</div>`}
+function draw(){const S=CUR;if(!S){$('stage').innerHTML='<p class="m">Pick a deck and press <b>Deal a hand</b>.</p>';return}
+ const n=S.hand.length;let h=`<p class="m">${S.first?'On the play':'On the draw'} · ${S.d.n} · tap the cards you want to <b>put back</b>. Cards marked “no ink” cannot be put in the inkwell.</p><div class="hand">`;
+ S.hand.forEach((c,i)=>{const out=S.mask>>i&1;let tag='';if(S.done){const b=S.best>>i&1;tag=b?'<span class="tg3">best: put back</span>':'<span class="tg2">best: keep</span>'}h+=tile(c,i,{cls:(out?'out ':'')+(S.done&&!(S.best>>i&1)?'best':''),tag})});
+ h+='</div>';
+ if(!S.done)h+=`<p>Putting back <b>${bits(S.mask)}</b> card${bits(S.mask)===1?'':'s'}. <button class="btn pri" id="lock">Lock in</button></p>`;
+ else{const r=S.res;h+=`<div class="stats"><div class="stat"><b>${r.grade}</b><span>Grade</span></div><div class="stat"><b>${bits(S.mask)}</b><span>You put back</span></div><div class="stat"><b>${bits(S.best)}</b><span>Best choice puts back</span></div><div class="stat"><b>${r.regret.toFixed(1)}</b><span>Points lost vs best</span></div></div>`;
+  h+=`<div class="insight"><div class="i">✓</div><p>${r.why}</p></div>`;
+  if(r.lad.length)h+=`<div class="insight"><div class="i">📊</div><p>${r.lad.join(' ')}</p></div>`;
+  h+='<p><button class="btn pri" id="next">Next hand</button></p>'}
+ $('stage').innerHTML=h;document.querySelectorAll('.hc').forEach(e=>e.onclick=()=>{if(S.done)return;S.mask^=1<<(+e.dataset.i);draw()});if($('lock'))$('lock').onclick=lock;if($('next'))$('next').onclick=deal}
+const bits=m=>m.toString(2).split('1').length-1;
+function lock(){const S=CUR;let best=0,bv=-1e9,vs=[];for(let m=0;m<128;m++){const v=ev(S.hand,m,S.rest,S.key);vs[m]=v;if(v>bv){bv=v;best=m}}
+ const mine=vs[S.mask],regret=Math.max(0,bv-mine);const grade=regret<=1.5?'A':regret<=4?'B':regret<=8?'C':'D';
+ const reasons=[];S.hand.forEach((c,i)=>{if(best>>i&1){reasons.push(`<b>${c.name}</b> (cost ${c.cost}${c.ink?'':', cannot be inked'})`)}});
+ const keepInk=S.hand.filter((c,i)=>!(best>>i&1)&&c.ink).length,keepCheap=S.hand.filter((c,i)=>!(best>>i&1)&&c.cost<=3&&c.cost>=1).length;
+ let why=(best?`Best: put back ${reasons.join(', ')}.`:'Best: keep all seven.')+` That leaves ${keepInk} inkable card${keepInk===1?'':'s'} and ${keepCheap} play${keepCheap===1?'':'s'} costing 3 or less. `+(regret<=1.5?'Your choice is as good as the best, within noise.':`Your choice scored about ${regret.toFixed(1)} points lower on average.`);
+ const lad=[],txt=((S.first?S.d.play:S.d.draw).why||''),seg=txt.split('Mulligan:')[1]||'';
+ S.hand.forEach(c=>{const m=seg.match(new RegExp(c.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+' \\((\\d+)% kept vs (\\d+)% tossed\\)'));if(m)lad.push(`${c.name}: players who kept it won ${m[1]}% vs ${m[2]}% when they put it back.`)});
+ S.best=best;S.done=true;S.res={grade,regret,why,lad};
+ const R=rec();R.n=(R.n||0)+1;R.reg=(R.reg||0)+regret;R.put=(R.put||0)+bits(S.mask);R.bput=(R.bput||0)+bits(best);R.a=(R.a||0)+(grade==='A'?1:0);localStorage.setItem(RK,JSON.stringify(R));draw();showRec()}
+function showRec(){const R=rec();let mine='';try{const G=Object.values(JSON.parse(localStorage.getItem('games-v1')||'{}')).filter(g=>g.mull&&g.mull.n!=null);if(G.length>=15)mine=` In your real games you average <b>${(G.reduce((a,g)=>a+g.mull.n,0)/G.length).toFixed(1)}</b> cards put back.`}catch(e){}
+ $('rec').innerHTML=R.n?`<div class="stats"><div class="stat"><b>${R.n}</b><span>Hands</span></div><div class="stat"><b>${Math.round(100*R.a/R.n)}%</b><span>Graded A</span></div><div class="stat"><b>${(R.put/R.n).toFixed(1)}</b><span>You put back (avg)</span></div><div class="stat"><b>${(R.bput/R.n).toFixed(1)}</b><span>Best would put back (avg)</span></div></div><p class="m">The ladder average is about 3.9 cards put back.${mine} <button class="btn" id="rs">Reset record</button></p>`:'<p class="m">Deal a few hands to build your record.</p>';if($('rs'))$('rs').onclick=()=>{localStorage.removeItem(RK);showRec()}}
+function fill(){const d=D[$('q').value].decks;$('dk').innerHTML=d.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('')}
+$('q').onchange=()=>{fill();CUR=null;draw()};$('dk').onchange=()=>{CUR=null;draw()};$('deal').onclick=deal;
+(async()=>{for(const q of['bo1','bo3'])D[q]=await (await fetch('data/'+q+'.json')).json();CARDS=await (await fetch('data/cards.json')).json();try{IMG=await (await fetch('data/cardimg.json')).json()}catch(e){}fill();showRec();draw()})();
+</script>

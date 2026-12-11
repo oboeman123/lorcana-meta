@@ -1,0 +1,28 @@
+<h1>Match-day card</h1>
+<p class="lead">One printable page: decklist, play or draw choice for every matchup, mulligan rules and the tech to watch.</p>
+<div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Deck<select id="dk"></select></label><button class="btn pri" onclick="print()">Print / Save as PDF</button></div>
+<div id="sheet" class="sheet"></div>
+<style>.sheet{background:#0d1431;border:1px solid var(--line);border-radius:14px;padding:22px}.sheet h2{margin-top:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.sheet table{font-size:13.5px}.sheet ul{margin:6px 0 0 18px;padding:0}.sheet li{margin:3px 0}@media(max-width:800px){.two{grid-template-columns:1fr}}
+@media print{.top,footer,.ctl,h1,.lead{display:none!important}body,.page,.w,main{background:#fff!important}.sheet{background:#fff!important;border:0!important;padding:0!important}.sheet *{color:#000!important;background:transparent!important;border-color:#888!important;box-shadow:none!important}.sheet .dots i{border:1px solid #000}.sheet .tw{overflow:visible!important}@page{margin:10mm}.sheet{font-size:10.5px!important}.sheet td,.sheet th{padding:2px 6px!important}.sheet h2{font-size:16px}.sheet h3{font-size:12px;margin:8px 0 4px}.sheet p,.sheet li{margin:2px 0}}</style>
+<script>
+const $=i=>document.getElementById(i);let D={};
+function fill(){$('dk').innerHTML=D[$('q').value].decks.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('')}
+function draw(){const L=D[$('q').value],i=+$('dk').value,d=L.decks[i],q=$('q').value.toUpperCase();
+ const mu=d.mu.filter(m=>!m.mirror).sort((a,b)=>b.share-a.share).slice(0,12);
+ const rows=mu.map(m=>{const p=m.otp,dr=m.otd;let pick='–';if(p!=null&&dr!=null)pick=dr>p+2?'Choose <b>DRAW</b>':'Choose <b>PLAY</b>';else pick=d.otp>=d.otd?'Choose <b>PLAY</b>':'Choose <b>DRAW</b>';
+  const w=m.wr,tag=w>=54?'favoured':w>=47?'even':'tough';return`<tr><td>${m.name}</td><td>${m.share.toFixed(0)}%</td><td><b>${w.toFixed(0)}%</b></td><td>${p==null?'–':p.toFixed(0)}/${dr==null?'–':dr.toFixed(0)}</td><td>${pick}</td><td>${tag}</td></tr>`}).join('');
+ const dl=d.dl.slice().sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name));const half=Math.ceil(dl.length/2);
+ const col=a=>'<table><tr><th>#</th><th>Card</th><th>Cost</th></tr>'+a.map(r=>`<tr><td>${r.cnt}</td><td>${r.name}${r.t?' – '+r.t:''}</td><td>${r.cost}</td></tr>`).join('')+'</table>';
+ const kp=d.play.hand.map(x=>x[0]),kd=d.draw.hand.map(x=>x[0]);
+ const tough=mu.filter(m=>m.wr<47).map(m=>m.name),good=mu.filter(m=>m.wr>=54).map(m=>m.name);
+ $('sheet').innerHTML=`<h2>${window.dots?dots(d.colors):''} ${d.n} <span class="m">${q} · duels.ink ${new Date().toISOString().slice(0,10)}</span></h2>
+ <p><b>${d.wr.toFixed(1)}%</b> overall · <b>${d.otp.toFixed(0)}%</b> on the play · <b>${d.otd.toFixed(0)}%</b> on the draw · expected vs field <b>${d.ev.toFixed(1)}%</b>. ${tough.length?'Tough: '+tough.join(', ')+'. ':''}${good.length?'Favoured: '+good.join(', ')+'.':''}</p>
+ <div class="two"><div>${col(dl.slice(0,half))}</div><div>${col(dl.slice(half))}</div></div>
+ <h3>Matchups (opponent · field share · your win rate · win rate play/draw)</h3><table><tr><th>Opponent</th><th>Share</th><th>Win rate</th><th>Play/draw WR</th><th>If you win the roll</th><th>Read</th></tr>${rows}</table>
+ <div class="two"><div><h3>Mulligan rules</h3><ul><li>Keep up to <b>3 inkable cards</b>, never fewer than 2.</li><li>Keep at least one 1 or 2 cost play.</li><li>Put back extra cards costing 5 or more, and cards you cannot ink if you are short on ink.</li><li>The ladder average is about 3.9 cards put back; keep strong curves.</li></ul></div>
+ <div><h3>Best opening cards</h3><p><b>On the play:</b> ${kp.join(', ')}</p><p><b>On the draw:</b> ${kd.join(', ')}</p></div></div>
+ <div class="two"><div><h3>Plan on the play</h3><p class="m">${d.play.why}</p></div><div><h3>Plan on the draw</h3><p class="m">${d.draw.why}</p></div></div>
+ <h3>Tech worth watching</h3><p>${d.tech.slice(0,6).map(t=>`${t.name} (+${t.lift.toFixed(1)})`).join(', ')}</p>`}
+$('q').onchange=()=>{fill();draw()};$('dk').onchange=draw;
+(async()=>{for(const q of['bo1','bo3'])D[q]=await (await fetch('data/'+q+'.json')).json();fill();draw()})();
+</script>

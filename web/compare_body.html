@@ -1,0 +1,25 @@
+<h1>Compare decks</h1>
+<p class="lead">Two decks side by side: results, head to head, every matchup, and how the lists differ.</p>
+<div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Deck A<select id="a"></select></label><label>Deck B<select id="b"></select></label></div>
+<div id="out"></div>
+<script>
+const $=i=>document.getElementById(i);let D={};
+const f=(x,n=1)=>x==null?'–':x.toFixed(n);
+function fill(){const o=D[$('q').value].decks.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');$('a').innerHTML=o;$('b').innerHTML=o;$('a').value=0;$('b').value=1}
+function row(l,x,y,hi=1,u=''){const a=x==null?null:+x,b=y==null?null:+y;const ca=a!=null&&b!=null&&Math.abs(a-b)>0.05?((a>b)===(hi>0)?'up':'dn'):'',cb=ca===''?'':ca==='up'?'dn':'up';return`<tr><td>${l}</td><td class="${ca}">${f(a)}${u}</td><td class="${cb}">${f(b)}${u}</td></tr>`}
+function draw(){const L=D[$('q').value],A=L.decks[+$('a').value],B=L.decks[+$('b').value];if(A===B){$('out').innerHTML='<p class="m">Choose two different decks.</p>';return}
+ const h2h=A.mu.find(m=>m.o===B.slug),h2hb=B.mu.find(m=>m.o===A.slug);
+ const T=`<table><tr><th></th><th>${dots(A.colors)} ${A.n}</th><th>${dots(B.colors)} ${B.n}</th></tr><tr><td>Field share %</td><td>${f(A.share)}</td><td>${f(B.share)}</td></tr>${row('Win rate %',A.wr,B.wr)}${row('Win rate on the play %',A.otp,B.otp)}${row('Win rate on the draw %',A.otd,B.otd)}${row('Expected win rate vs field %',A.ev,B.ev)}${row('Average card cost',A.avgc,B.avgc,-1)}${row('Play/draw swing (points)',A.swing,B.swing,-1)}</table>`;
+ const ids=[...new Set([...A.mu,...B.mu].map(m=>m.o))];const ma=Object.fromEntries(A.mu.map(m=>[m.o,m])),mb=Object.fromEntries(B.mu.map(m=>[m.o,m]));
+ let aw=0,bw=0,sa=0,sb=0;const rows=ids.map(o=>{const x=ma[o],y=mb[o],nm=(x||y).name,sh=(x||y).share;const xa=x&&!x.mirror?x.wr:null,yb=y&&!y.mirror?y.wr:null;if(xa!=null&&yb!=null){if(xa>yb)aw++;else if(yb>xa)bw++;sa+=sh*xa;sb+=sh*yb}return{nm,sh,xa,yb}}).sort((p,q)=>q.sh-p.sh);
+ const M=`<table><tr><th>Opponent</th><th>Share %</th><th>${A.n}</th><th>${B.n}</th><th>Better</th></tr>${rows.map(r=>`<tr><td>${r.nm}</td><td>${f(r.sh,0)}</td><td class="${r.xa!=null&&r.yb!=null&&r.xa>r.yb+1?'up':''}">${f(r.xa,0)}</td><td class="${r.xa!=null&&r.yb!=null&&r.yb>r.xa+1?'up':''}">${f(r.yb,0)}</td><td>${r.xa==null||r.yb==null?'':Math.abs(r.xa-r.yb)<=1?'even':r.xa>r.yb?A.n:B.n}</td></tr>`).join('')}</table>`;
+ const nm={};[...A.dl,...B.dl].forEach(r=>nm[r.id]=r.name+(r.t?' – '+r.t:''));const ca=Object.fromEntries(A.dl.map(r=>[r.id,r.cnt])),cb=Object.fromEntries(B.dl.map(r=>[r.id,r.cnt]));
+ const shared=Object.keys(ca).filter(k=>cb[k]),onlyA=Object.keys(ca).filter(k=>!cb[k]),onlyB=Object.keys(cb).filter(k=>!ca[k]);
+ const sum=[];const better=A.ev>B.ev?A:B;sum.push(`<b>${better.n}</b> has the higher expected win rate against the field (${f(Math.max(A.ev,B.ev))}% vs ${f(Math.min(A.ev,B.ev))}%).`);
+ if(h2h&&h2h.wr!=null)sum.push(`Head to head, <b>${A.n}</b> wins ${f(h2h.wr,0)}% against ${B.n}${h2hb?` (${B.n} wins ${f(h2hb.wr,0)}% the other way)`:''}.`);
+ sum.push(`Across shared opponents, ${A.n} is better in ${aw} matchups and ${B.n} in ${bw}.`);
+ sum.push(`The lists share ${shared.length} cards; ${onlyA.length} are only in ${A.n} and ${onlyB.length} only in ${B.n}.`);
+ $('out').innerHTML=sum.map((t,i)=>`<div class="insight"><div class="i">${i+1}</div><p>${t}</p></div>`).join('')+'<h2>Results</h2>'+T+'<h2>Matchups (win rate %)</h2>'+M+`<h2>List differences</h2><div class="cards"><div class="c"><h3>Only ${A.n}</h3><p class="m">${onlyA.map(k=>ca[k]+'× '+nm[k]).join(', ')||'–'}</p></div><div class="c"><h3>Only ${B.n}</h3><p class="m">${onlyB.map(k=>cb[k]+'× '+nm[k]).join(', ')||'–'}</p></div></div><p class="m">Shared: ${shared.map(k=>nm[k]+' ('+ca[k]+' vs '+cb[k]+')').join(', ')}</p>`}
+$('q').onchange=()=>{fill();draw()};$('a').onchange=draw;$('b').onchange=draw;
+(async()=>{for(const q of['bo1','bo3'])D[q]=await (await fetch('data/'+q+'.json')).json();fill();draw()})();
+</script>

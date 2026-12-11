@@ -7,6 +7,23 @@
 <div><div class="tabs" id="tabs"><button class="on" data-t="r3">Best of 3</button><button data-t="r1">Best of 1</button></div>
 <div class="rank" id="r3">{{RANK3}}</div><div class="rank" id="r1" style="display:none">{{RANK1}}</div>
 <p class="m" style="margin-top:12px">Expected win rate vs the top-12 field. Within ~1.5 points = tie.</p></div></section>
+<section id="mine" style="display:none"><h2>Your games, all decks</h2><div id="mine-body"></div></section>
+<script>(()=>{let G;try{G=Object.values(JSON.parse(localStorage.getItem('games-v1')||'{}'))}catch(e){return}
+G=G.filter(g=>/^core-/.test(g.queue||'')&&g.win!=null&&g.nTurns>=2);const el=document.getElementById('mine');if(!G.length)return;el.style.display='';
+const wr=a=>a.length?100*a.filter(g=>g.win).length/a.length:null,f=(a)=>a.length?wr(a).toFixed(0)+'% ('+a.filter(g=>g.win).length+'-'+a.filter(g=>!g.win).length+')':'–';
+const op=G.filter(g=>g.first),od=G.filter(g=>!g.first);
+const early=G.filter(g=>g.t[4]),beh=early.filter(g=>g.t[4].lo<g.t[4].ol),lev=early.filter(g=>g.t[4].lo>=g.t[4].ol);
+const mu=G.filter(g=>g.mull&&g.mull.n!=null),pb=mu.length?mu.reduce((a,g)=>a+g.mull.n,0)/mu.length:null;
+const skip=G.filter(g=>g.t.slice(0,5).some(t=>t.ink===0&&t.av<8)),conc=G.filter(g=>g.conceded==='me');
+const tips=[];
+if(early.length>=15&&beh.length>=6&&lev.length>=6)tips.push('After your fifth turn you trail on lore in '+Math.round(100*beh.length/early.length)+'% of games and win '+f(beh)+', vs '+f(lev)+' when level or ahead.');
+if(skip.length>=6)tips.push('You skip an ink drop in the first five turns in '+Math.round(100*skip.length/G.length)+'% of games ('+f(skip)+' when you do).');
+if(pb!=null&&mu.length>=15)tips.push('You put back '+pb.toFixed(1)+' cards of 7 on average (ladder about 3.9).');
+if(conc.length>=3)tips.push('You conceded '+conc.length+' games ('+Math.round(100*conc.length/G.length)+'%).');
+const by={};G.forEach(g=>{const k='c:'+String(g.deck&&g.deck.col||'').replace(/[\[\]"' ]/g,'')+'|'+(g.myA||'');(by[k]=by[k]||[]).push(g)});
+const chips=Object.entries(by).sort((a,b)=>b[1].length-a[1].length).slice(0,8).map(([k,v])=>{const col=(v.find(g=>g.deck&&g.deck.col)||{deck:{}}).deck.col;return'<a class="chip" href="replays.html#deck='+encodeURIComponent(k)+'">'+(col?String(col).replace(/[\[\]"']/g,'').replace(/[,\/]+/g,'/'):(v[0].myA||'deck'))+' <em>'+f(v).split(' ')[0]+'</em> <span class="m">'+v.length+' games</span></a>'}).join('');
+document.getElementById('mine-body').innerHTML='<div class="stats"><div class="stat"><b>'+f(G).split(' ')[0]+'</b><span>Core record '+f(G).replace(/^\S+ /,'')+'</span></div><div class="stat"><b>'+(op.length?wr(op).toFixed(0)+'%':'–')+'</b><span>On the play ('+op.length+')</span></div><div class="stat"><b>'+(od.length?wr(od).toFixed(0)+'%':'–')+'</b><span>On the draw ('+od.length+')</span></div></div>'+(tips.length?tips.map((t,i)=>'<div class="insight"><div class="i">'+(i+1)+'</div><p>'+t+'</p></div>').join(''):'')+'<p class="m" style="margin-top:12px">Open a deck for its own report:</p><div class="chips">'+chips+'</div><p><a class="btn" href="replays.html">Open the Replay coach</a></p>'})()</script>
+<style>.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.chip{background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:13.5px;display:inline-flex;gap:8px;align-items:center;color:var(--text,#e8ecff)}.chip em{font-style:normal;background:var(--gold);color:#1a1200;border-radius:6px;font-size:11.5px;font-weight:800;padding:1px 6px}</style>
 <h2>Tools</h2>
 <div class="cards">
 <a class="c tool" href="planner.html" style="--accent:#74a8ff"><h3><span class="ic">🎯</span>Matchup planner</h3><p class="m">Pick your deck and an opponent: win rate, play or draw, openers, better picks, record forecast.</p><span class="go">Open →</span></a>

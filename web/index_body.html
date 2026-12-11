@@ -1,12 +1,25 @@
-<h1>Lorcana Core – Tournament Prep</h1>
-<p class="m">Refreshed every night from duels.ink ({{DATE}}). Ladder window: weeks of {{W1}} and {{W2}}, all ranks, plus public community decklists.</p>
+<section class="hero">
+<div><div class="kicker">Core Set 14 · refreshed nightly</div>
+<h1>What should you play?</h1>
+<p class="lead" style="font-size:16px">Decks ranked by expected win rate against the field, weighted by how often each opponent is played. The top group is a statistical tie, so pick by matchup profile and what you can pilot best.</p>
+<p style="margin-top:18px"><a class="btn pri" href="planner.html">Open matchup planner</a> &nbsp; <a class="btn" href="tournament.html">Tournament mode</a></p>
+<p class="m" style="margin-top:14px">Data: duels.ink weeks of {{W1}} and {{W2}} · all ranks · {{DATE}}</p></div>
+<div><div class="tabs" id="tabs"><button class="on" data-t="r3">Best of 3</button><button data-t="r1">Best of 1</button></div>
+<div class="rank" id="r3">{{RANK3}}</div><div class="rank" id="r1" style="display:none">{{RANK1}}</div>
+<p class="m" style="margin-top:12px">Expected win rate vs the top-12 field. Within ~1.5 points = tie.</p></div></section>
+<h2>Tools</h2>
 <div class="cards">
-<div class="c"><h3>Best of 1</h3><p class="m">By expected win rate vs the field:</p><p>{{TOP1}}</p><a href="overview-bo1.html">Overview</a> · <a href="notes-bo1.html">Notes &amp; decklists</a> · <a href="pdf/core-bo1-notes.pdf">PDF</a></div>
-<div class="c"><h3>Best of 3</h3><p class="m">By expected win rate vs the field:</p><p>{{TOP3}}</p><a href="overview-bo3.html">Overview</a> · <a href="notes-bo3.html">Notes &amp; decklists</a> · <a href="pdf/core-bo3-notes.pdf">PDF</a></div>
-<div class="c"><h3>Matchup planner</h3><p class="m">Pick your deck and an opponent: win rate, play/draw choice, openers, better picks, record forecast.</p><a href="planner.html">Open</a></div>
-<div class="c"><h3>Replay coach</h3><p class="m">Drop your duels.ink game-log export; get a private breakdown of your play patterns and matchups.</p><a href="replays.html">Open</a></div>
-<div class="c"><h3>Tournament mode</h3><p class="m">Enter the field you expect and get a re-ranked deck pick and a practice log.</p><a href="tournament.html">Open</a></div>
-<div class="c"><h3>What changed</h3><p class="m">Day-over-day and week-over-week movers, flipped matchups, tech changes.</p><a href="changes.html">Open</a> · <a href="history.html">History</a></div>
-<div class="c"><h3>Community trends</h3><p class="m">Rising cards and surprise tech from public decks, joke decks filtered out.</p><a href="trends.html">Open</a></div>
+<a class="c tool" href="planner.html" style="--accent:#74a8ff"><h3><span class="ic">🎯</span>Matchup planner</h3><p class="m">Pick your deck and an opponent: win rate, play or draw, openers, better picks, record forecast.</p><span class="go">Open →</span></a>
+<a class="c tool" href="replays.html" style="--accent:#44d19a"><h3><span class="ic">🎞</span>Replay coach</h3><p class="m">Drop your duels.ink game logs for a private breakdown of how you play and where you lose.</p><span class="go">Open →</span></a>
+<a class="c tool" href="tournament.html" style="--accent:#f2c14e"><h3><span class="ic">🏆</span>Tournament mode</h3><p class="m">Enter the field you expect. Decks re-rank for it. Includes a practice log.</p><span class="go">Open →</span></a>
+<a class="c tool" href="changes.html" style="--accent:#ff9d4d"><h3><span class="ic">🔔</span>What changed</h3><p class="m">Movers since yesterday and last week, flipped matchups, tech changes.</p><span class="go">Open →</span></a>
+<a class="c tool" href="trends.html" style="--accent:#b58cff"><h3><span class="ic">🧪</span>Community trends</h3><p class="m">Rising cards and surprise tech from public decklists, joke decks filtered out.</p><span class="go">Open →</span></a>
+<a class="c tool" href="history.html" style="--accent:#ff6f7a"><h3><span class="ic">📈</span>History</h3><p class="m">Daily trend lines for every deck as the nightly snapshots build up.</p><span class="go">Open →</span></a>
 </div>
-<h2>Infographics</h2><p><a href="img/core-bo1-infographic.png"><img src="img/core-bo1-infographic.png" alt="BO1"></a></p><p><a href="img/core-bo3-infographic.png"><img src="img/core-bo3-infographic.png" alt="BO3"></a></p>
+<h2>Reports</h2>
+<div class="cards">
+<div class="c"><h3>Best of 1</h3><p><a href="overview-bo1.html">Overview</a> · <a href="notes-bo1.html">Notes &amp; decklists</a> · <a href="pdf/core-bo1-notes.pdf">PDF</a></p></div>
+<div class="c"><h3>Best of 3</h3><p><a href="overview-bo3.html">Overview</a> · <a href="notes-bo3.html">Notes &amp; decklists</a> · <a href="pdf/core-bo3-notes.pdf">PDF</a></p></div></div>
+<h2>Infographics</h2>
+<div class="cards"><a href="img/core-bo3-infographic.png"><img src="img/core-bo3-infographic.png" alt="BO3 infographic" loading="lazy"></a><a href="img/core-bo1-infographic.png"><img src="img/core-bo1-infographic.png" alt="BO1 infographic" loading="lazy"></a></div>
+<script>document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['r1','r3'].forEach(i=>document.getElementById(i).style.display=i===b.dataset.t?'grid':'none')})</script>

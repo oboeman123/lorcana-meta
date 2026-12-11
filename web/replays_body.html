@@ -1,14 +1,14 @@
 <h1>Replay coach</h1>
-<p class="m"><b>Private:</b> your files are read in this browser tab and never uploaded. Only small per-game summaries (no raw logs) are kept in this browser's storage so you can add more games later.</p>
+<p class="lead"><span class="pill good">Private</span> Your files are read in this browser tab and never uploaded. Only small per-game summaries (no raw logs) are kept in this browser so you can add more games later.</p>
 <div class="c"><h3>1. Get your games from duels.ink</h3>
 <p><b>Option A: automatic download (best, and the same command works every week)</b></p>
 <ol><li>Open <a href="https://duels.ink/account" target="_blank" rel="noopener">duels.ink/account</a> → <b>API Tokens</b> → create a token (read-only). Copy it; the site shows it once. <b>Never paste it into a chat or commit it to GitHub.</b></li>
 <li>Download <a href="download_my_games.py" download>download_my_games.py</a> and run it in a terminal (needs Python 3 and curl):<br><code>python3 download_my_games.py --days 90</code><br>It asks for your token (hidden), downloads your history and game logs, and creates <code>my-games/game-logs.zip</code>. Add <code>--all</code> for everything. Re-running fetches only new games.</li></ol>
 <p><b>Option B: manual export</b> at <a href="https://duels.ink/match-history" target="_blank" rel="noopener">duels.ink/match-history</a> → <b>Export</b> → <b>Game logs</b> (ZIP) plus the match history CSV.</p>
 <p>2. Drop the ZIP (and CSV) below. You can add files later; games are de-duplicated.</p>
-<div id="drop" style="border:2px dashed #2a3050;border-radius:12px;padding:30px;text-align:center;margin-top:10px">Drop files here or <input type="file" id="file" multiple accept=".zip,.json,.csv,.gz"> <div id="status" class="m" style="margin-top:8px"></div></div></div>
+<div id="drop" class="drop" style="margin-top:14px"><div style="font-size:34px">📥</div><p><b>Drop your game-logs ZIP here</b></p>Drop files here or <input type="file" id="file" multiple accept=".zip,.json,.csv,.gz"> <div id="status" class="m" style="margin-top:8px"></div></div></div>
 <div id="out"></div>
-<p><button id="exp">Download my summary (JSON)</button> <button id="wipe">Delete stored games</button> <span class="m">The summary file contains no raw logs; send it to Claude for deeper coaching.</span></p>
+<p style="margin-top:28px"><button id="exp">Download my summary (JSON)</button> <button id="wipe">Delete stored games</button> <span class="m">The summary file contains no raw logs; send it to Claude for deeper coaching.</span></p>
 <script src="jszip.min.js"></script>
 <script>
 const $=i=>document.getElementById(i);let CARDS,NAME2ID={},ARCH,LAD={};
@@ -96,7 +96,7 @@ function render(){const G=Object.values(load()).filter(g=>g.win!=null||true);con
  const insights=[];
  const split=(arr,pred)=>{const y=arr.filter(pred),n=arr.filter(g=>!pred(g));return{y:wrs(y),n:wrs(n),ny:y.length,nn:n.length}};
  const add=(sev,txt)=>insights.push([sev,txt]);
- const gap=(s)=>s.y.n>=6&&s.n.n>=6?s.n.wr-s.y.wr:null;
+ const gap=(s)=>s.y.n>=6&&s.n.n>=6?(s.n.wr-s.y.wr)*Math.min(1,Math.sqrt(Math.min(s.y.n,s.n.n)/30)):null;
  // ink drops: turns 1-5 with no ink
  const missInk=g=>g.t.slice(0,5).some(t=>t.ink===0&&t.av<8);
  let s=split(A,missInk);if(s.ny>=6){const f=Math.round(100*s.ny/A.length);add(gap(s)||0,`You skipped an ink drop in your first five turns in ${f}% of games (${s.ny}). Win rate with a skipped drop ${fmt(s.y)} vs ${fmt(s.n)} without. A skipped drop is sometimes forced (no inkable card), so check whether your keeps and mulligans leave you short of inkable cards.`)}
@@ -142,11 +142,9 @@ function render(){const G=Object.values(load()).filter(g=>g.win!=null||true);con
  // efficiency table
  const ET=[];for(let i=0;i<8;i++){const ts=A.map(g=>g.t[i]).filter(Boolean);if(ts.length<5)break;ET.push(`<tr><td>${i+1}</td><td>${(ts.reduce((a,t)=>a+t.av,0)/ts.length).toFixed(1)}</td><td>${(ts.reduce((a,t)=>a+t.sp,0)/ts.length).toFixed(1)}</td><td>${(100*ts.reduce((a,t)=>a+t.ink,0)/ts.length).toFixed(0)}%</td><td>${(ts.reduce((a,t)=>a+t.lo,0)/ts.length).toFixed(1)}</td><td>${(ts.reduce((a,t)=>a+t.ol,0)/ts.length).toFixed(1)}</td></tr>`)}
  const rows=A.slice(0,60).map((g,ix)=>`<tr><td>${g.date?String(g.date).slice(0,10):''}</td><td>${arch(g.opA)}</td><td class="${g.win?'up':g.win===false?'dn':''}">${g.win==null?'?':g.win?'W':'L'}</td><td>${g.first?'play':'draw'}</td><td>${g.nTurns}</td><td>${g.mull&&g.mull.n?'mull '+g.mull.n:''}</td><td><details><summary>turns</summary>${g.t.map(t=>`<div class="m">T${t.k}: ${t.ink?'inked, ':'no ink, '}${t.pl.map(p=>info(p[0])[0].split(' - ')[0]+'('+p[1]+(p[3]?',sung':'')+')').join(', ')||'no plays'} · ${t.q}q ${t.a}a · lore ${t.lo}-${t.ol}</div>`).join('')}</details></td></tr>`).join('');
- el.innerHTML=`<p>Period <select id="pf">${['30','60','90','all'].map(x=>`<option value="${x}" ${x===per0?'selected':''}>${x==='all'?'All time':'Last '+x+' days'}</option>`).join('')}</select> &nbsp; Queue <select id="qf"><option value="all">All queues</option><option value="core" ${filt==='core'?'selected':''}>All Core (BO1+BO3)</option>${qs.map(q=>`<option ${q===filt?'selected':''}>${q}</option>`).join('')}</select> &nbsp;<span class="m">${A.length} games analysed</span></p>
- <div class="cards"><div class="c"><h3>Record</h3><div style="font-size:30px;font-weight:800">${all.n?all.wr.toFixed(0)+'%':'–'}</div><div class="m">${all.w}-${all.n-all.w}</div></div>
- <div class="c"><h3>On the play</h3><div style="font-size:30px;font-weight:800">${otp.n?otp.wr.toFixed(0)+'%':'–'}</div><div class="m">${fmt(otp)}</div></div>
- <div class="c"><h3>On the draw</h3><div style="font-size:30px;font-weight:800">${otd.n?otd.wr.toFixed(0)+'%':'–'}</div><div class="m">${fmt(otd)}</div></div></div>
- <h2>What to work on</h2>${insights.length?'<ul>'+insights.map(i=>'<li>'+i[1]+'</li>').join('')+'</ul>':'<p class="m">Add at least 10–15 games to see patterns.</p>'}<p class="m">These are patterns in your own games, not proof. Differences under ~15 points on fewer than 30 games are often noise.</p>
+ el.innerHTML=`<div class="ctl"><label>Period<select id="pf">${['30','60','90','all'].map(x=>`<option value="${x}" ${x===per0?'selected':''}>${x==='all'?'All time':'Last '+x+' days'}</option>`).join('')}</select></label><label>Queue<select id="qf"><option value="all">All queues</option><option value="core" ${filt==='core'?'selected':''}>All Core (BO1+BO3)</option>${qs.map(q=>`<option ${q===filt?'selected':''}>${q}</option>`).join('')}</select></label></div>
+ <div class="stats"><div class="stat"><b>${all.n?all.wr.toFixed(0)+'%':'–'}</b><span>Record ${all.w}-${all.n-all.w}</span></div><div class="stat"><b class="up">${otp.n?otp.wr.toFixed(0)+'%':'–'}</b><span>On the play ${otp.w}-${otp.n-otp.w}</span></div><div class="stat"><b>${otd.n?otd.wr.toFixed(0)+'%':'–'}</b><span>On the draw ${otd.w}-${otd.n-otd.w}</span></div><div class="stat"><b>${A.length}</b><span>Games analysed</span></div></div>
+ <h2>What to work on</h2>${insights.length?insights.map((i,k)=>'<div class="insight"><div class="i">'+(k+1)+'</div><p>'+i[1]+'</p></div>').join(''):'<p class="m">Add at least 10–15 games to see patterns.</p>'}<p class="m">These are patterns in your own games, not proof. Differences under ~15 points on fewer than 30 games are often noise.</p>
  <h2>Your matchups vs the ladder</h2><p class="m">Opponent deck is guessed from the cards they showed; “Unknown” means too few cards were seen.</p><table><tr><th>Opponent</th><th>Games</th><th>W-L</th><th>Your WR</th><th>Ladder WR for your deck</th><th>Gap</th></tr>${mrows}</table>
  <h2>Turn by turn (averages across your games)</h2><table><tr><th>Your turn</th><th>Ink available</th><th>Ink spent</th><th>Inked a card</th><th>Your lore</th><th>Opp lore</th></tr>${ET.join('')}</table>
  <h2>Opening hand cards</h2><div class="cards"><div class="c"><h3>Best (kept, 6+ games)</h3><table><tr><th>Card</th><th>Games</th><th>WR</th></tr>${hrows.slice(0,6).map(hcell).join('')}</table></div><div class="c"><h3>Worst</h3><table><tr><th>Card</th><th>Games</th><th>WR</th></tr>${hrows.slice(-6).reverse().map(hcell).join('')}</table></div></div>

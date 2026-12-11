@@ -1,14 +1,14 @@
 <h1>Matchup planner</h1>
-<p class="m">Pick your deck and an opponent. Everything below recalculates from the latest nightly ladder data. Matchup numbers are ladder win rates (all ranks); the margin shows how much to trust them.</p>
-<p>Format <select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select>
-&nbsp; You play <select id="me"></select> &nbsp; vs <select id="opp"></select> <button id="swap">⇄ swap</button></p>
-<div id="head" class="cards"></div>
+<p class="lead">Pick your deck and an opponent. Everything recalculates from the latest nightly ladder data (all ranks); the margin shows how much to trust each number.</p>
+<div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label>
+<label>You play<select id="me"></select></label><button id="swap" title="Swap decks" style="align-self:flex-end">⇄</button><label>Opponent<select id="opp"></select></label></div>
+<div id="head" class="cards" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"></div>
 <div class="cards" style="margin-top:14px"><div class="c"><h3>Your opening hands</h3><div id="hands"></div></div><div class="c"><h3>Better picks into this opponent</h3><div id="counter"></div></div></div>
 <div class="cards" style="margin-top:14px"><div class="c"><h3>Tech cards for your deck</h3><div id="tech"></div></div><div class="c"><h3>Game plan checklist</h3><div id="plan"></div></div></div>
-<h2>Your whole deck vs the field</h2><div id="field"></div>
+<h2>Your deck against the whole field</h2><div id="field"></div>
 <h2>Tournament record forecast</h2>
 <p class="m">Uses the field you set on <a href="tournament.html">Tournament mode</a> (ladder share if you haven't set one).</p>
-<p>Rounds <input type="number" id="rounds" value="9" min="1" max="20"> &nbsp; Wins needed <input type="number" id="need" value="7" min="0" max="20"></p><div id="rec"></div>
+<div class="ctl"><label>Rounds<input type="number" id="rounds" value="9" min="1" max="20"></label><label>Wins needed<input type="number" id="need" value="7" min="0" max="20"></label></div><div id="rec"></div>
 <h2>What has been placing at events <span class="tag">older snapshot</span></h2><div id="tour"></div>
 <script>
 const $=i=>document.getElementById(i);let D,Qs=$('q');
@@ -23,12 +23,15 @@ const wr=m&&m.wr,n=m?m.n:0,e=wr!=null?moe(wr/100,n):null;
 const st=wr==null?'Not enough games':mir?'Mirror (50%)':wr>=54?'Favored':wr<=46?'Unfavored':'Close';
 const col=wr==null?'':wr>=54?'up':wr<=46?'dn':'';
 let pd='';if(m&&m.otp!=null&&m.otd!=null){const diff=m.otp-m.otd;pd=diff>=6?`Choose <b>play</b> (${m.otp.toFixed(0)}% vs ${m.otd.toFixed(0)}% on the draw)`:diff<=-3?`Choose <b>draw</b> (${m.otd.toFixed(0)}% vs ${m.otp.toFixed(0)}% on the play)`:`Play/draw barely matters here (${m.otp.toFixed(0)}% / ${m.otd.toFixed(0)}%)`}
-$('head').innerHTML=`<div class="c"><h3>${d.n} vs ${on}</h3><div style="font-size:38px;font-weight:800" class="${col}">${wr==null?'–':wr.toFixed(1)+'%'}</div><div>${st}${e!=null?` · ±${e.toFixed(1)} pts (${n.toLocaleString()} games)`:''}</div></div>
-<div class="c"><h3>Play / draw</h3><div>${pd||'No play/draw split available.'}</div><p class="m">On the play ${m&&m.otp!=null?m.otp.toFixed(1)+'%':'–'} · on the draw ${m&&m.otd!=null?m.otd.toFixed(1)+'%':'–'}. In BO3, games 2–3 are chosen by the loser, so use this for your own choice.</p></div>
-<div class="c"><h3>Your deck overall</h3><div>${d.ev.toFixed(1)}% vs the field · ${d.share.toFixed(1)}% of decks played</div><p class="m">Play ${d.otp.toFixed(0)}% / draw ${d.otd.toFixed(0)}% · swing ${d.swing.toFixed(0)} pts</p></div>`;
-$('hands').innerHTML=['play','draw'].map(k=>`<p><b>${k==='play'?'On the play':'On the draw'}:</b> ${d[k].hand.map(h=>h[0]+' ('+h[1]+')').join(' · ')}</p><p class="m">${d[k].why}</p>`).join('');
+const pos=wr==null?50:Math.max(2,Math.min(98,(wr-30)/40*100));
+$('head').innerHTML=`<div class="c" style="grid-column:span 2;min-width:0"><h3>${dots(d.colors)} ${d.n} <span class="m" style="text-transform:none;letter-spacing:0">vs</span> ${dots(D.decks.find(x=>x.n===on)?.colors||[])} ${on}</h3>
+<div style="display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap"><div class="bigwr ${col}">${wr==null?'–':wr.toFixed(1)+'<span style="font-size:.45em">%</span>'}</div><div style="padding-bottom:8px"><span class="pill ${wr==null?'':wr>=54?'good':wr<=46?'bad':'gold'}">${st}</span>${e!=null?`<div class="m" style="margin-top:6px">±${e.toFixed(1)} pts · ${n.toLocaleString()} games</div>`:''}</div></div>
+<div class="gauge"><i style="left:${pos}%"></i><span style="left:2%">30%</span><span style="left:50%">50%</span><span style="left:98%">70%</span></div>
+<div class="stats" style="margin-top:34px"><div class="stat"><b>${d.ev.toFixed(1)}%</b><span>${d.n.replace(" Midrange","")} vs the field</span></div><div class="stat"><b>${d.share.toFixed(1)}%</b><span>of decks played</span></div><div class="stat"><b>${d.swing.toFixed(0)}</b><span>play/draw swing (pts)</span></div></div></div>
+<div class="c"><h3>Play or draw</h3><div style="font-size:18px;line-height:1.4">${pd||'No split available.'}</div><div class="stats" style="margin-top:12px;grid-template-columns:1fr 1fr"><div class="stat"><b class="up">${m&&m.otp!=null?m.otp.toFixed(0)+'%':'–'}</b><span>on the play</span></div><div class="stat"><b>${m&&m.otd!=null?m.otd.toFixed(0)+'%':'–'}</b><span>on the draw</span></div></div><p class="m">In BO3, games 2–3 are chosen by the loser; use this for your own choice.</p></div>`;
+$('hands').innerHTML=['play','draw'].map(k=>`<p style="margin-top:${k==='draw'?16:0}px"><span class="pill ${k==='play'?'good':'gold'}">${k==='play'?'On the play':'On the draw'}</span></p><div class="chips">${d[k].hand.map(h=>`<span class="chip">${h[0].split(' - ')[0]}<em>${h[1]}</em></span>`).join('')}</div><details><summary class="m">Why these cards</summary><p class="m">${d[k].why}</p></details>`).join('');
 const rows=D.decks.map((x,ii)=>({n:x.n,v:D.mat[ii][j],ev:x.ev,me:ii===i})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v);
-$('counter').innerHTML='<table><tr><th>Deck</th><th>WR vs '+on+'</th><th>Overall</th></tr>'+rows.map(r=>`<tr><td>${r.me?'<b>'+r.n+' (you)</b>':r.n}</td><td class="${r.v>=54?'up':r.v<=46?'dn':''}">${r.v.toFixed(0)}%</td><td>${r.ev.toFixed(1)}%</td></tr>`).join('')+'</table>';
+$('counter').innerHTML='<table class="nw"><tr><th>Deck</th><th>WR vs '+on+'</th><th>Overall</th></tr>'+rows.map(r=>`<tr><td>${r.me?'<b>'+r.n+' (you)</b>':r.n}</td><td class="${r.v>=54?'up':r.v<=46?'dn':''}"><div class="tbarw"><span class="tb" style="width:${Math.max(3,(r.v-25)*1.6)}px"></span><b>${r.v.toFixed(0)}%</b></div></td><td>${r.ev.toFixed(1)}%</td></tr>`).join('')+'</table>';
 const t=d.tech.filter(x=>x.lift>=0.8).slice(0,6);
 $('tech').innerHTML=t.length?'<table><tr><th>Card</th><th>Cost</th><th>Lift</th></tr>'+t.map(x=>`<tr><td>${x.z>=2?'★ ':''}${x.name}</td><td>${x.cost}</td><td class="up">+${x.lift.toFixed(1)}</td></tr>`).join('')+'</table><p class="m">Lift = win rate with the card minus the deck average, across all opponents (no matchup-specific data exists).</p>':'<p class="m">No flex card clears +0.8; the list is mostly fixed.</p>';
 const pl=[];
@@ -54,3 +57,4 @@ $('rec').innerHTML=`<p>${d.n} has an expected <b>${(p*100).toFixed(1)}%</b> per 
 (async()=>{await load();const T=await (await fetch('data/tournament_old.json')).json();
 $('tour').innerHTML=`<p class="m">${T.source}, ${T.window[0]} to ${T.window[1]} (${T.format}, ${T.entries} listed decks). Labels are inkdecks names, not duels.ink names. This is older than the ladder data and is not refreshed nightly.</p><table><tr><th>Deck (inkdecks label)</th><th>Listed placings</th><th>Top 8</th><th>Wins</th></tr>${T.rows.slice(0,14).map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table>`})();
 </script>
+<style>.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.chip{background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:13.5px;display:inline-flex;gap:8px;align-items:center}.chip em{font-style:normal;background:var(--gold);color:#1a1200;border-radius:6px;font-size:11.5px;font-weight:800;padding:1px 6px}</style>

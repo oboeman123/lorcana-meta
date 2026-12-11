@@ -5,11 +5,16 @@ os.makedirs(site+'/img',exist_ok=True);os.makedirs(site+'/pdf',exist_ok=True);os
 for q in ('bo1','bo3'):
     for src,dst in ((f'info_{q}.html',f'overview-{q}.html'),(f'notes_{q}.html',f'notes-{q}.html')):
         h=open(src).read()
-        h=h.replace('<body>','<body><div style="position:fixed;top:6px;left:6px;z-index:9;font:13px system-ui"><a href="index.html" style="background:#0b0e1a;color:#f5c451;padding:4px 10px;border-radius:6px;text-decoration:none">← Home</a></div>',1)
+        bar='<div id="rbar" style="position:fixed;top:0;left:0;right:0;z-index:99;display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;align-items:center;background:#0a0f1f;border-bottom:1px solid #25305c;padding:8px 14px;font:600 14px -apple-system,Segoe UI,sans-serif;white-space:nowrap"><a href="index.html" style="color:#f2c14e;text-decoration:none;font-weight:800;margin-right:10px">◆ Lorcana Prep</a><a href="planner.html" style="color:#98a2c8;text-decoration:none;padding:5px 9px">Planner</a><a href="replays.html" style="color:#98a2c8;text-decoration:none;padding:5px 9px">Replay coach</a><a href="overview-bo1.html" style="color:#98a2c8;text-decoration:none;padding:5px 9px">BO1</a><a href="overview-bo3.html" style="color:#98a2c8;text-decoration:none;padding:5px 9px">BO3</a><a href="notes-bo1.html" style="color:#98a2c8;text-decoration:none;padding:5px 9px">BO1 notes</a><a href="notes-bo3.html" style="color:#98a2c8;text-decoration:none;padding:5px 9px">BO3 notes</a><a href="pdf/core-%s-notes.pdf" style="margin-left:auto;color:#1a1200;background:#f2c14e;text-decoration:none;padding:5px 12px;border-radius:8px">PDF</a></div>'%q
+        if dst.startswith('notes'):h=h.replace('</head>','<style>@media screen{body{max-width:980px;margin:0 auto!important;padding:20px 26px 60px!important}section{margin-bottom:40px}}</style></head>',1)
+        h=h.replace('</head>','<style>@media print{#rbar,#rsp{display:none!important}}</style></head>',1)
+        h=h.replace('<body>','<body>'+bar+'<div id="rsp" style="height:46px"></div>',1)
+        if dst.startswith('overview'):
+            h=h.replace('</body>','<script>(function(){var w=document.documentElement.clientWidth,t=1580;if(w<t){var z=document.createElement("div");z.style.zoom=(w/t).toFixed(3);z.style.width="1500px";z.style.padding="36px 40px";document.body.style.width="auto";document.body.style.padding="0";document.body.style.overflowX="hidden";var sp=document.getElementById("rsp");while(sp.nextSibling)z.appendChild(sp.nextSibling);document.body.appendChild(z)}})()</script></body>')
         open(f'{site}/{dst}','w').write(h)
     shutil.copy(f'data_{q}.json',f'{site}/data/{q}.json')
 shutil.copy(web+'/style.css',site+'/style.css')
-for f in ('jszip.min.js',):shutil.copy(web+'/'+f,site+'/'+f)
+for f in ('jszip.min.js','ui.js'):shutil.copy(web+'/'+f,site+'/'+f)
 shutil.copy(os.path.join(web,'..','tools','download_my_games.py'),site+'/download_my_games.py')
 shutil.copy(os.path.join(web,'..','data','tournament_old.json'),site+'/data/tournament_old.json')
 import re
@@ -38,16 +43,24 @@ print('cards',len(cards),'arch',len(arch))
 wj=json.load(open('weeks.json'))
 nav=open(web+'/nav.html').read()
 def page(title,body,fn):
-    open(f'{site}/{fn}','w').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="stylesheet" href="style.css"></head><body>{nav}<div class="w">{body}<p class="m" style="margin-top:40px">Updated {wj["fetched"]} (nightly). Data: duels.ink, weeks {wj["pair"][0]} and {wj["pair"][1]}.</p></div></body></html>')
+    open(f'{site}/{fn}','w').write(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0f1f"><title>{title} · Lorcana Prep</title><link rel="stylesheet" href="style.css"></head><body>{nav}<main class="w page">{body}</main><footer class="f w">Updated {wj["fetched"]} (nightly) · Data: duels.ink, weeks {wj["pair"][0]} and {wj["pair"][1]} · All ranks</footer><script src="ui.js"></script></body></html>')
 idx=open(web+'/index_body.html').read().replace('{{DATE}}',wj['fetched']).replace('{{W1}}',wj['pair'][0]).replace('{{W2}}',wj['pair'][1])
 d=json.load(open('data_bo1.json'));d3=json.load(open('data_bo3.json'))
 def top(dd):
     R=sorted(dd['decks'],key=lambda x:-x['ev']);return ' &gt; '.join(f'{x["n"]} ({x["ev"]:.1f})' for x in R[:4])
-idx=idx.replace('{{TOP1}}',top(d)).replace('{{TOP3}}',top(d3))
+def rk(dd):
+    R=sorted(dd['decks'],key=lambda x:-x['ev'])[:6];lo=min(x['ev'] for x in R)-1.5;hi=max(x['ev'] for x in R)
+    INK={'amber':'#f2b134','amethyst':'#9b6bd1','emerald':'#2fa86a','ruby':'#d8434f','sapphire':'#3f86d6','steel':'#8a96a3'}
+    h=''
+    for i,x in enumerate(R,1):
+        dots=''.join(f'<i style="background:{INK.get(c,"#888")}"></i>' for c in x['colors'])
+        h+=f'<div class="n">{i}</div><div class="nm"><span class="dots">{dots}</span><b>{x["n"]}</b></div><div class="v">{x["ev"]:.1f}%</div><span></span><div class="bar2"><i style="width:{100*(x["ev"]-lo)/(hi-lo):.0f}%"></i></div><span></span>'
+    return h
+idx=idx.replace('{{RANK1}}',rk(d)).replace('{{RANK3}}',rk(d3)).replace('{{TOP1N}}',sorted(d['decks'],key=lambda x:-x['ev'])[0]['n']).replace('{{TOP3N}}',sorted(d3['decks'],key=lambda x:-x['ev'])[0]['n'])
 page('Lorcana Core – Tournament Prep',idx,'index.html')
 page('Community trends',open(f'{site}/trends_body.html').read(),'trends.html')
-page('History',open(f'{site}/history_body.html').read(),'history.html')
-page('What changed',open(f'{site}/changes_body.html').read(),'changes.html')
+page('History','<h1>History</h1><p class="lead">Daily snapshots of each deck\'s expected win rate and share. Lines fill in as nights accumulate.</p>'+open(f'{site}/history_body.html').read(),'history.html')
+page('What changed','<h1>What changed</h1><p class="lead">Movers since yesterday and since last week.</p>'+open(f'{site}/changes_body.html').read(),'changes.html')
 page('Matchup planner',open(web+'/planner_body.html').read(),'planner.html')
 page('Replay coach',open(web+'/replays_body.html').read(),'replays.html')
 page('Tournament mode',open(web+'/tournament_body.html').read(),'tournament.html')

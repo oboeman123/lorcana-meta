@@ -1,0 +1,273 @@
+{
+ "source": "inkdecks.com/meta/tier-list (screenshot from user, 2026-12-11)",
+ "window": "3-star+ tournaments, last 30 days (as requested; filter not visible in screenshot)",
+ "note": "Composite is inkdecks' multiplier vs. the average deck. Rows 15+ were cut off. Colors read from ink icons.",
+ "rows": [
+  {
+   "rank": 1,
+   "name": "Retro",
+   "colors": [
+    "amethyst",
+    "emerald"
+   ],
+   "tournaments": 24,
+   "tier": "S",
+   "top50": 1.15,
+   "top25": 1.46,
+   "top10": 1.75,
+   "winners": 5.47,
+   "composite": 1.25,
+   "raw": 1.92,
+   "decks": 114,
+   "confidence": "Medium",
+   "ladder": "Retro Device"
+  },
+  {
+   "rank": 2,
+   "name": "Circle",
+   "colors": [
+    "amber",
+    "emerald"
+   ],
+   "tournaments": 26,
+   "tier": "A",
+   "top50": 1.23,
+   "top25": 1.36,
+   "top10": 1.69,
+   "winners": 2.24,
+   "composite": 1.13,
+   "raw": 1.55,
+   "decks": 371,
+   "confidence": "Medium",
+   "ladder": "Circle of Life"
+  },
+  {
+   "rank": 3,
+   "name": "Detectives",
+   "colors": [
+    "amber",
+    "sapphire"
+   ],
+   "tournaments": 28,
+   "tier": "A",
+   "top50": 1.13,
+   "top25": 1.47,
+   "top10": 1.74,
+   "winners": 1.26,
+   "composite": 1.11,
+   "raw": 1.49,
+   "decks": 330,
+   "confidence": "Medium",
+   "ladder": "Detectives"
+  },
+  {
+   "rank": 4,
+   "name": "Midrange",
+   "colors": [
+    "amber",
+    "amethyst"
+   ],
+   "tournaments": 23,
+   "tier": "A",
+   "top50": 1.03,
+   "top25": 1.26,
+   "top10": 1.48,
+   "winners": 3.38,
+   "composite": 1.1,
+   "raw": 1.51,
+   "decks": 123,
+   "confidence": "Medium",
+   "ladder": "Amber/Amethyst"
+  },
+  {
+   "rank": 5,
+   "name": "Midrange",
+   "colors": [
+    "amethyst",
+    "steel"
+   ],
+   "tournaments": 20,
+   "tier": "A",
+   "top50": 1.2,
+   "top25": 1.08,
+   "top10": 1.84,
+   "winners": 2.47,
+   "composite": 1.09,
+   "raw": 1.55,
+   "decks": 84,
+   "confidence": "Medium",
+   "ladder": "Amethyst/Steel"
+  },
+  {
+   "rank": 6,
+   "name": "Actions",
+   "colors": [
+    "emerald",
+    "ruby"
+   ],
+   "tournaments": 23,
+   "tier": "A",
+   "top50": 1.08,
+   "top25": 1.28,
+   "top10": 1.73,
+   "winners": 1.72,
+   "composite": 1.08,
+   "raw": 1.46,
+   "decks": 121,
+   "confidence": "Medium",
+   "ladder": "Action Retro"
+  },
+  {
+   "rank": 7,
+   "name": "Evasive",
+   "colors": [
+    "emerald",
+    "steel"
+   ],
+   "tournaments": 26,
+   "tier": "A",
+   "top50": 1.09,
+   "top25": 1.32,
+   "top10": 1.48,
+   "winners": 1.86,
+   "composite": 1.07,
+   "raw": 1.39,
+   "decks": 448,
+   "confidence": "Medium",
+   "ladder": "Emerald/Steel"
+  },
+  {
+   "rank": 8,
+   "name": "Songs",
+   "colors": [
+    "amber",
+    "emerald"
+   ],
+   "tournaments": 14,
+   "tier": "A",
+   "top50": 0.71,
+   "top25": 0.82,
+   "top10": 0.79,
+   "winners": 9.04,
+   "composite": 1.05,
+   "raw": 1.61,
+   "decks": 23,
+   "confidence": "Low",
+   "ladder": "Aggro Songs"
+  },
+  {
+   "rank": 9,
+   "name": "Merida",
+   "colors": [
+    "amber",
+    "amethyst"
+   ],
+   "tournaments": 17,
+   "tier": "B",
+   "top50": 1.08,
+   "top25": 1.16,
+   "top10": 1.17,
+   "winners": 2.66,
+   "composite": 0.99,
+   "raw": 1.3,
+   "decks": 78,
+   "confidence": "Low",
+   "ladder": null
+  },
+  {
+   "rank": 10,
+   "name": "Aggro",
+   "colors": [
+    "amber",
+    "emerald"
+   ],
+   "tournaments": 25,
+   "tier": "B",
+   "top50": 0.84,
+   "top25": 1.01,
+   "top10": 1.35,
+   "winners": 1.54,
+   "composite": 0.97,
+   "raw": 1.16,
+   "decks": 135,
+   "confidence": "Medium",
+   "ladder": "Princess"
+  },
+  {
+   "rank": 11,
+   "name": "Midrange",
+   "colors": [
+    "amethyst",
+    "ruby"
+   ],
+   "tournaments": 23,
+   "tier": "B",
+   "top50": 1.06,
+   "top25": 1.1,
+   "top10": 1.2,
+   "winners": null,
+   "composite": 0.91,
+   "raw": 1.02,
+   "decks": 114,
+   "confidence": "Medium",
+   "ladder": "Amethyst/Ruby"
+  },
+  {
+   "rank": 12,
+   "name": "Ink Drops",
+   "colors": [
+    "amber",
+    "amethyst"
+   ],
+   "tournaments": 10,
+   "tier": "B",
+   "top50": 1.2,
+   "top25": 1.89,
+   "top10": 0.76,
+   "winners": null,
+   "composite": 0.91,
+   "raw": 1.11,
+   "decks": 12,
+   "confidence": "Low",
+   "ladder": null
+  },
+  {
+   "rank": 13,
+   "name": "Actions",
+   "colors": [
+    "amber",
+    "ruby"
+   ],
+   "tournaments": 15,
+   "tier": "B",
+   "top50": 0.81,
+   "top25": 1.23,
+   "top10": 1.27,
+   "winners": null,
+   "composite": 0.9,
+   "raw": 1.04,
+   "decks": 43,
+   "confidence": "Low",
+   "ladder": null
+  },
+  {
+   "rank": 14,
+   "name": "Aggro",
+   "colors": [
+    "amber",
+    "steel"
+   ],
+   "tournaments": 19,
+   "tier": "B",
+   "top50": 0.81,
+   "top25": 0.75,
+   "top10": 0.9,
+   "winners": 2.28,
+   "composite": 0.89,
+   "raw": 0.97,
+   "decks": 91,
+   "confidence": "Low",
+   "ladder": "Rockstar"
+  }
+ ]
+}

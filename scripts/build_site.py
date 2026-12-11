@@ -19,6 +19,7 @@ shutil.copy(web+'/style.css',site+'/style.css')
 for f in ('jszip.min.js','ui.js'):shutil.copy(web+'/'+f,site+'/'+f)
 shutil.copy(os.path.join(web,'..','tools','download_my_games.py'),site+'/download_my_games.py')
 shutil.copy(os.path.join(web,'..','data','tournament_old.json'),site+'/data/tournament_old.json')
+shutil.copy(os.path.join(web,'..','data','inkdecks_tier.json'),site+'/data/inkdecks_tier.json')
 if os.path.exists('cardimg.json'):shutil.copy('cardimg.json',site+'/data/cardimg.json')
 import re
 txt=open('cards.js',encoding='utf8',errors='ignore').read()

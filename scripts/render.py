@@ -2,6 +2,8 @@ import json,sys,html,collections
 e=html.escape
 Q=sys.argv[1];FMT={'bo1':'BO1','bo3':'BO3'}[Q]
 S=json.load(open(f'data_{Q}.json'));D=S['decks'];F=S['field']
+import os
+IMG=json.load(open('cardimg.json')) if os.path.exists('cardimg.json') else {}
 INK={'amber':'#f2b134','amethyst':'#9b6bd1','emerald':'#2fa86a','ruby':'#d8434f','sapphire':'#3f86d6','steel':'#8a96a3'}
 def dots(c):return ''.join(f'<i class="dot" style="background:{INK[x]}"></i>' for x in c)
 def heat(v):
@@ -111,6 +113,11 @@ table.hmt{{border-collapse:separate;border-spacing:2px;width:100%}}.hmt th{{heig
 open(f'info_{Q}.html','w').write(INFO)
 # ================= PDF
 PCSS=CSS+"""
+.vis{display:none}
+@media screen{body.vm .vis{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}body.vm .dl table{display:none}body.vm .dgrid{grid-template-columns:1fr!important}
+.vis a{position:relative;display:block}.vis img{width:100%;aspect-ratio:5/7;border-radius:7px;display:block;background:#e5e0d3}.vis .ph{aspect-ratio:5/7;background:#e5e0d3;border-radius:7px;font:11px sans-serif;padding:6px;color:#333}.vis .cn{position:absolute;right:4px;bottom:4px;background:#1d2a44;color:#fff;font:700 12px sans-serif;padding:2px 7px;border-radius:10px}}
+@media print{.vis{display:none!important}}
+
 @page{size:Letter;margin:0.55in}body{background:#fff;font-size:10.5pt;line-height:1.35}h1{font-size:20pt;margin-bottom:3pt}.sub{color:#5a6475;margin-bottom:10pt;font-size:9.5pt}
 h2{font-size:15pt;margin:0 0 7pt;display:flex;align-items:center;gap:6pt;border-bottom:2px solid #1d2a44;padding-bottom:4pt}h3{font-size:9.5pt;text-transform:uppercase;letter-spacing:.5px;color:#1d2a44;margin:8pt 0 3pt}section{page-break-before:always}.first{page-break-before:auto}
 table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:3pt 0}th{text-align:left;font-size:8.5pt;color:#5a6475;border-bottom:1px solid #ccc;padding:2.5pt}td{padding:2.5pt;border-bottom:1px solid #eee}
@@ -165,13 +172,15 @@ for x in R:
 blocks=[]
 for x in R:
     rowsd=''.join(f'<tr><td class="q">{r["n"]}</td><td class="c">{r["cost"] if r["cost"]<99 else "?"}</td><td>{e(r["n"] if False else r.get("n_name",""))}</td></tr>' for r in [])
-    body=''
+    body='';vis=''
     byt=collections.Counter()
     for r in x['dl']:
         byt[r['type']]+=r['cnt']
+        im=IMG.get(r['id'])
+        vis+=(f'<a href="{im[1]}" target="_blank" title="{e(r["name"])}"><img loading="lazy" src="{im[0]}" alt="{e(r["name"])}"><span class="cn">×{r["cnt"]}</span></a>' if im else f'<a class="ph"><span>{e(r["name"])}</span><span class="cn">×{r["cnt"]}</span></a>')
         body+=f'<tr><td class="q">{r["cnt"]}</td><td class="c">{r["cost"] if r["cost"]<99 else "?"}</td><td>{e(r["name"])}{(" – <span class=t>"+e(r["t"])+"</span>") if r["t"] else ""}</td><td class="ty">{ABBR.get(r["type"],r["type"])}</td></tr>'
     summ=' · '.join(f'{v} {k}s' for k,v in byt.most_common() if k!='?')
-    blocks.append(f'<div class="dl"><h3>{dots(x["colors"])}{e(x["n"])}</h3><div class="meta">{sum(r["cnt"] for r in x["dl"])} cards · {len(x["dl"])} different · {summ}<br>Most common list: {x["main"]["n"]:,} of {x["main"]["tot"]:,} sampled lists ({100*x["main"]["n"]/x["main"]["tot"]:.0f}%)</div><table><tr><th>#</th><th>Cost</th><th>Card</th><th>Type</th></tr>{body}</table></div>')
+    blocks.append(f'<div class="dl"><h3>{dots(x["colors"])}{e(x["n"])}</h3><div class="meta">{sum(r["cnt"] for r in x["dl"])} cards · {len(x["dl"])} different · {summ}<br>Most common list: {x["main"]["n"]:,} of {x["main"]["tot"]:,} sampled lists ({100*x["main"]["n"]/x["main"]["tot"]:.0f}%)</div><table><tr><th>#</th><th>Cost</th><th>Card</th><th>Type</th></tr>{body}</table><div class="vis">{vis}</div></div>')
 dk=''
 for k in range(0,len(blocks),4):dk+='<section class="decks"><h2 class="dh">Core decklists</h2><div class="dgrid">'+''.join(blocks[k:k+4])+'</div></section>'
 open(f'notes_{Q}.html','w').write(f'<html><head><meta charset=utf-8><style>{PCSS}</style></head><body>{pages}{dk}</body></html>')

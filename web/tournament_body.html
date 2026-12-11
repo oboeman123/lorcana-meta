@@ -1,0 +1,24 @@
+<h1>Tournament mode</h1>
+<p class="m">Type the share of each deck you expect at your event (defaults = current ladder share). Decks re-rank by expected win rate against that field, using ladder matchup data. Matchups with too few games are skipped.</p>
+<p>Format <select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select>
+&nbsp;<label><input type="checkbox" id="mir" checked> include mirror (counts as 50%)</label> &nbsp;<button id="reset">Reset to ladder</button></p>
+<div class="cards"><div class="c"><h3>Expected field</h3><div id="field"></div></div><div class="c"><h3>Best deck for that field</h3><div id="rank"></div></div></div>
+<h2>Practice log</h2>
+<p class="m">Pick the deck you will play, log your practice games. Saved in this browser only. Compare your win rate to the ladder number to see where you are behind.</p>
+<p>Deck <select id="mydeck"></select> &nbsp;<button id="clear">Clear log</button></p><div id="plog"></div>
+<script>
+let D,share=[];const $=i=>document.getElementById(i);
+async function load(){D=await (await fetch('data/'+$('q').value+'.json')).json();share=D.top12share.slice();
+$('field').innerHTML=D.top12short.map((n,j)=>`<div><input type=number step=0.5 min=0 max=100 value="${share[j].toFixed(1)}" data-j=${j}> % ${n}</div>`).join('');
+document.querySelectorAll('#field input').forEach(el=>el.oninput=()=>{share[+el.dataset.j]=+el.value||0;calc()});
+$('mydeck').innerHTML=D.decks.map((d,i)=>`<option value=${i}>${d.n}</option>`).join('');calc();log()}
+function calc(){const inc=$('mir').checked;
+const r=D.decks.map((d,i)=>{let s=0,w=0;D.top12short.forEach((n,j)=>{const v=D.mat[i][j];if(v==null)return;if(d.short===n&&!inc)return;s+=share[j]*v;w+=share[j]});return{n:d.n,ev:w?s/w:0}}).sort((a,b)=>b.ev-a.ev);
+$('rank').innerHTML=r.map((x,k)=>`<div>${k+1}. <b>${x.ev.toFixed(1)}%</b> ${x.n}<div class=bar style="width:${Math.max(2,(x.ev-44)*9)}px"></div></div>`).join('')}
+function key(){return 'plog-'+$('q').value}
+function log(){const L=JSON.parse(localStorage.getItem(key())||'{}');const i=+$('mydeck').value,d=D.decks[i];
+$('plog').innerHTML='<table><tr><th>Opponent</th><th>Ladder WR</th><th>Your W-L</th><th>Your WR</th><th></th></tr>'+D.top12short.map((n,j)=>{const k=d.slug+'|'+n,l=L[k]||[0,0],t=l[0]+l[1];const v=D.mat[i][j];
+return `<tr><td>${n}</td><td>${v==null?'–':v.toFixed(0)+'%'}</td><td>${l[0]}-${l[1]}</td><td>${t?Math.round(100*l[0]/t)+'%':'–'}</td><td><button onclick="bump('${k}',0)">+W</button> <button onclick="bump('${k}',1)">+L</button></td></tr>`}).join('')+'</table>'}
+function bump(k,x){const L=JSON.parse(localStorage.getItem(key())||'{}');L[k]=L[k]||[0,0];L[k][x]++;localStorage.setItem(key(),JSON.stringify(L));log()}
+$('q').onchange=load;$('mir').onchange=calc;$('mydeck').onchange=log;$('reset').onclick=load;$('clear').onclick=()=>{localStorage.removeItem(key());log()};load();
+</script>

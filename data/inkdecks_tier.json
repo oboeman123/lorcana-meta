@@ -269,5 +269,133 @@
    "confidence": "Low",
    "ladder": "Rockstar"
   }
+ ],
+ "winners": [
+  {
+   "date": "2026-12-05",
+   "event": "CCQ Barcelona 2026",
+   "players": 170,
+   "deck": "Everyone has a plan\u2026",
+   "pilot": "Jan S",
+   "archetype": "Actions",
+   "colors": [
+    "ruby",
+    "emerald"
+   ],
+   "record": "10-2-1",
+   "note": null
+  },
+  {
+   "date": "2026-11-29",
+   "event": "CCQ M\u00e9xico 2026",
+   "players": 226,
+   "deck": "Steel Amber",
+   "pilot": "Zakmas",
+   "archetype": "Aggro",
+   "colors": [
+    "steel",
+    "amber"
+   ],
+   "record": "11-1-1",
+   "note": null
+  },
+  {
+   "date": "2026-11-21",
+   "event": "Once Upon a CCQ at Last Stand",
+   "players": 134,
+   "deck": "Strength of a Raging\u2026",
+   "pilot": "J-Learned",
+   "archetype": "Midrange",
+   "colors": [
+    "steel",
+    "amethyst"
+   ],
+   "record": "10-2-0",
+   "note": "Top cut winner"
+  },
+  {
+   "date": "2026-11-15",
+   "event": "Villain Challenge: Ursula (Sunday)",
+   "players": 348,
+   "deck": "GS Sharks",
+   "pilot": "MrEnchantedYT",
+   "archetype": "Evasive",
+   "colors": [
+    "steel",
+    "emerald"
+   ],
+   "record": "6-0-0",
+   "note": null
+  },
+  {
+   "date": "2026-11-15",
+   "event": "DLC London Main Event 1 Final",
+   "players": 1633,
+   "deck": "Amber Sapphire",
+   "pilot": "KurtSpice",
+   "archetype": "Detectives",
+   "colors": [
+    "sapphire",
+    "amber"
+   ],
+   "record": "16-2-1",
+   "note": "Top cut winner"
+  },
+  {
+   "date": "2026-11-14",
+   "event": "DLC London Main Event 2 Final",
+   "players": 345,
+   "deck": "Amber Emerald",
+   "pilot": "TT_LeXtreme",
+   "archetype": "Circle",
+   "colors": [
+    "amber",
+    "emerald"
+   ],
+   "record": "10-0-1",
+   "note": "Top cut winner"
+  },
+  {
+   "date": "2026-11-13",
+   "event": "Season of Villainy: Brisbane CC",
+   "players": 166,
+   "deck": "Emerald Steel",
+   "pilot": "cone",
+   "archetype": "Evasive",
+   "colors": [
+    "steel",
+    "emerald"
+   ],
+   "record": "7-1-0",
+   "note": "Top cut winner"
+  },
+  {
+   "date": "2026-11-07",
+   "event": "Ch'Nordcana Days 4",
+   "players": 128,
+   "deck": "Ruby Emerald",
+   "pilot": "[IKL] MisterZa",
+   "archetype": "Actions",
+   "colors": [
+    "ruby",
+    "emerald"
+   ],
+   "record": "9-1-1",
+   "note": null
+  },
+  {
+   "date": "2026-11-07",
+   "event": "DOS CardCon CCQ",
+   "players": 219,
+   "deck": "One more time",
+   "pilot": "DKP",
+   "archetype": "Midrange",
+   "colors": [
+    "amber",
+    "amethyst"
+   ],
+   "record": "10-0-2",
+   "note": null
+  }
  ]
 }

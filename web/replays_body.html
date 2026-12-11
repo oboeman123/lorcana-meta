@@ -11,59 +11,12 @@
 <p style="margin-top:28px"><button id="exp">Download my summary (JSON)</button> <button id="wipe">Delete stored games</button> <span class="m">The summary file contains no raw logs; send it to Claude for deeper coaching.</span></p>
 <style>.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}.vgrid a{position:relative;display:block;transition:transform .12s}.vgrid a:hover{transform:translateY(-4px) scale(1.03);z-index:2}.vgrid img{width:100%;aspect-ratio:5/7;border-radius:9px;display:block;background:#0d1431;box-shadow:0 6px 14px rgba(0,0,0,.4)}.vgrid .ph{aspect-ratio:5/7;background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:12px;color:var(--muted)}.vgrid .cn{position:absolute;right:6px;bottom:6px;background:var(--gold);color:#1a1200;font-weight:800;font-size:13px;padding:2px 9px;border-radius:12px}</style>
 <script src="jszip.min.js"></script>
+<script src="coach-core.js"></script>
 <script>
-const $=i=>document.getElementById(i);let CARDS,NAME2ID={},ARCH,LAD={},IMG={},DECK=(decodeURIComponent((location.hash.match(/deck=([^&]*)/)||[])[1]||'')||'x');
+const $=i=>document.getElementById(i);let LAD={},IMG={},DECK=(decodeURIComponent((location.hash.match(/deck=([^&]*)/)||[])[1]||'')||'x');
 const KEY='games-v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
 const save=G=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){$('status').textContent='Storage full: oldest games were not saved. Download your summary instead.'}};
-function canon(id,name){if(id&&CARDS[id])return id;if(id){const m=String(id).match(/^(\d+)-(?:[A-Za-z0-9]+-)?(\d+)$/);if(m&&CARDS[m[1]+'-'+m[2]])return m[1]+'-'+m[2]}
-if(name){const k=NAME2ID[String(name).toLowerCase()];if(k)return k}return id||null}
-const info=id=>CARDS[id]||[String(id),0,'?',0];
-function findLogs(o,d=0){if(!o||d>6)return null;if(Array.isArray(o)){if(o.length>5&&o.some(e=>e&&typeof e==='object'&&/^(TURN_START|CARD_PLAYED|CARD_INKED)$/.test(e.type||'')))return o;for(const x of o){const r=findLogs(x,d+1);if(r)return r}return null}
-if(typeof o==='object'){for(const k of Object.keys(o)){const r=findLogs(o[k],d+1);if(r)return r}}return null}
-function classify(seen){let best=null,bs=0;const ids=[...seen];if(ids.length<3)return null;
-for(const a of ARCH){let s=0;ids.forEach(id=>{if(a.cards[id])s+=1});const sc=s/ids.length;if(s>=3&&sc>bs){bs=sc;best=a}}
-return best&&bs>=0.4?best.slug:null}
-function parseGame(raw,meta){
- let logs=Array.isArray(raw)?raw:(raw.logs||raw.entries||raw.events||findLogs(raw));
- if(!logs||!logs.some(e=>e&&e.type))return null;
- meta=meta||{};
- const g={id:meta.gamelog_id||meta.game_id||raw.gameId||raw.game_id||raw.id||null,date:meta.started_at||raw.startedAt||raw.started_at||(logs[0]&&logs[0].timestamp)||null,queue:meta.queue_id||meta.queue_name||meta.queue||raw.queue||null,
-  you:+(raw.viewingAs||meta.your_player||0)||null,hand:{1:[],2:[]},mull:{},seen:{1:new Set(),2:new Set()},ink:{1:0,2:0},lore:{1:0,2:0},winner:null,first:null,turns:[],conceded:null};
- if(raw.result&&raw.result.winner)g.winner=raw.result.winner;
- const ref=(e,k=0)=>{const r=e.cardRefs&&e.cardRefs[k];if(r)return canon(r.id||r.cardId,r.name);const d=e.data||{};if(k===0&&d.cardId)return canon(d.cardId,d.cardName);return null};
- const refList=a=>(a||[]).map(r=>r&&canon(r.id||r.cardId,r.name)).filter(Boolean);
- const hasTS=logs.some(e=>e&&e.type==='TURN_START');let cur=null,tn=0;
- const closeTurn=()=>{if(cur){cur.lore=g.lore[cur.p];cur.oLore=g.lore[cur.p===1?2:1];cur.avail=g.ink[cur.p];}};
- const startTurn=(p,ts)=>{closeTurn();tn++;cur={n:tn,p,ts0:ts||0,dur:0,inked:0,played:[],spent:0,q:0,a:0,avail:0,lore:0,oLore:0};g.turns.push(cur);if(g.first==null)g.first=p};
- for(const e of logs){if(!e||!e.type||e.undone)continue;const p=e.player,d=e.data||{};
-  switch(e.type){
-   case 'INITIAL_HAND':if(p){const h=e.cardRefs&&e.cardRefs.length?e.cardRefs.map((_,k)=>ref(e,k)).filter(Boolean):refList(d.initialHandCards);if(h.length)g.hand[p]=h}break;
-   case 'MULLIGAN':if(p){const n=d.mulliganCount||0;let t=[];if(d.mulliganedCards)t=refList(d.mulliganedCards);else t=(e.cardRefs||[]).slice(0,n).map(r=>canon(r.id||r.cardId,r.name)).filter(Boolean);g.mull[p]={n,tossed:t}}break;
-   case 'TURN_START':if(p)startTurn(p,e.timestamp);break;
-   case 'TURN_END':if(cur&&cur.ts0&&e.timestamp)cur.dur=Math.round((e.timestamp-cur.ts0)/1000);break;
-   case 'TURN_DRAW':if(!hasTS&&p&&(!cur||cur.p!==p||g.turns.length===0))startTurn(p,e.timestamp);break;
-   case 'CARD_INKED':case 'CARD_PUT_INTO_INKWELL':if(p){g.ink[p]++;if(cur&&cur.p===p&&e.type==='CARD_INKED')cur.inked=1;const id=ref(e);if(id)g.seen[p].add(id)}break;
-   case 'CARD_PLAYED':if(p){const id=ref(e);if(id)g.seen[p].add(id);if(cur&&cur.p===p&&id){const cost=d.cardCost!=null?d.cardCost:info(id)[1];const sung=!!(d.isSung||d.singerCardId);const paid=d.inkPaid!=null?d.inkPaid:(d.usedShift&&d.shiftCost!=null?d.shiftCost:cost);cur.played.push([id,cost,paid,sung?1:0]);if(!sung)cur.spent+=paid}}break;
-   case 'CARD_QUEST':if(p){const id=ref(e);if(id)g.seen[p].add(id);if(cur&&cur.p===p)cur.q++;if(d.newLoreTotal!=null)g.lore[p]=d.newLoreTotal}break;
-   case 'CARD_ATTACK':if(p){const id=ref(e);if(id)g.seen[p].add(id);if(cur&&cur.p===p)cur.a++}break;
-   case 'LORE_GAINED':case 'LORE_LOST':if(p&&d.newLoreTotal!=null)g.lore[p]=d.newLoreTotal;break;
-   case 'ABILITY_TRIGGERED':case 'ABILITY_ACTIVATED':if(p&&d.abilitySourceCardId){const id=canon(d.abilitySourceCardId,d.abilitySourceCardName);if(id)g.seen[p].add(id)}break;
-   case 'GAME_CONCEDED':g.conceded=p||null;g.winner=d.winner||(p?(p===1?2:1):g.winner);break;
-   case 'GAME_END':if(d.winner)g.winner=d.winner;break;
-  }}
- closeTurn();
- if(!g.you){const a=g.hand[1].length,b=g.hand[2].length;g.you=a&&!b?1:b&&!a?2:1}
- const me=g.you,op=me===1?2:1;
- let win=null;if(meta.result){const r=String(meta.result).toLowerCase();win=/^w|win|won/.test(r)?true:/^l|loss|lost/.test(r)?false:null}
- if(win==null&&g.winner)win=g.winner===me;
- let myDeck=null,deckList=null;try{let dl=meta.your_decklist;if(typeof dl==='string')dl=JSON.parse(dl.replace(/'/g,'"').replace(/\bTrue\b/g,'true').replace(/\bFalse\b/g,'false').replace(/\bNone\b/g,'null'));if(Array.isArray(dl)){myDeck=new Set(dl.map(x=>canon(x.cardId,null)).filter(Boolean));deckList={};dl.forEach(x=>{const c=canon(x.cardId,null);if(c)deckList[c]=(deckList[c]||0)+(+x.count||1)})}}catch(e){}
- const mt=g.turns.filter(t=>t.p===me);
- return{id:g.id,date:g.date,queue:g.queue,opp:meta.opp_display_name||null,first:g.first===me,win,conceded:g.conceded===me?'me':g.conceded?'opp':null,fl:[g.lore[me],g.lore[op]],
-  hand:g.hand[me],mull:g.mull[me]||null,
-  deck:{id:meta.your_deck_id||null,col:meta.your_deck_colors||null,list:deckList},myA:classify(myDeck||g.seen[me]),opA:classify(g.seen[op]),nTurns:mt.length,
-  t:mt.slice(0,14).map(t=>({d:t.dur,k:t.n,ink:t.inked,av:t.avail,sp:t.spent,pl:t.played,q:t.q,a:t.a,lo:t.lore,ol:t.oLore})),
-  seen:[...g.seen[me]],oseen:[...g.seen[op]]}}
 function parseCSV(text){const rows=[];let i=0,f='',r=[],q=false;while(i<text.length){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c;i++}
 if(f.length||r.length){r.push(f);rows.push(r)}if(!rows.length)return[];const h=rows[0];return rows.slice(1).filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((x,k)=>[x,r[k]])))}
 async function gunzip(buf){if(typeof DecompressionStream==='undefined')throw new Error('gzip not supported in this browser');const s=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(s).arrayBuffer()}

@@ -1,9 +1,11 @@
 <h1>Replay coach</h1>
 <p class="m"><b>Private:</b> your files are read in this browser tab and never uploaded. Only small per-game summaries (no raw logs) are kept in this browser's storage so you can add more games later.</p>
-<div class="c"><h3>1. Export your games from duels.ink (30 seconds)</h3>
-<ol><li>Sign in at <a href="https://duels.ink/match-history" target="_blank" rel="noopener">duels.ink/match-history</a>.</li>
-<li>Use the site's <b>Export</b> option (Account / match history) and choose <b>Game logs</b> (a ZIP), plus the <b>match history CSV</b> if offered. Choose a date range or all games.</li>
-<li>Drop the downloaded ZIP / CSV files below. You can add several files and come back later; games are de-duplicated.</li></ol>
+<div class="c"><h3>1. Get your games from duels.ink</h3>
+<p><b>Option A: automatic download (best, and the same command works every week)</b></p>
+<ol><li>Open <a href="https://duels.ink/account" target="_blank" rel="noopener">duels.ink/account</a> → <b>API Tokens</b> → create a token (read-only). Copy it; the site shows it once. <b>Never paste it into a chat or commit it to GitHub.</b></li>
+<li>Download <a href="download_my_games.py" download>download_my_games.py</a> and run it in a terminal (needs Python 3 and curl):<br><code>python3 download_my_games.py --days 90</code><br>It asks for your token (hidden), downloads your history and game logs, and creates <code>my-games/game-logs.zip</code>. Add <code>--all</code> for everything. Re-running fetches only new games.</li></ol>
+<p><b>Option B: manual export</b> at <a href="https://duels.ink/match-history" target="_blank" rel="noopener">duels.ink/match-history</a> → <b>Export</b> → <b>Game logs</b> (ZIP) plus the match history CSV.</p>
+<p>2. Drop the ZIP (and CSV) below. You can add files later; games are de-duplicated.</p>
 <div id="drop" style="border:2px dashed #2a3050;border-radius:12px;padding:30px;text-align:center;margin-top:10px">Drop files here or <input type="file" id="file" multiple accept=".zip,.json,.csv,.gz"> <div id="status" class="m" style="margin-top:8px"></div></div></div>
 <div id="out"></div>
 <p><button id="exp">Download my summary (JSON)</button> <button id="wipe">Delete stored games</button> <span class="m">The summary file contains no raw logs; send it to Claude for deeper coaching.</span></p>
@@ -25,7 +27,7 @@ function parseGame(raw,meta){
  let logs=Array.isArray(raw)?raw:(raw.logs||raw.entries||raw.events||findLogs(raw));
  if(!logs||!logs.some(e=>e&&e.type))return null;
  meta=meta||{};
- const g={id:meta.gamelog_id||meta.game_id||raw.gameId||raw.game_id||raw.id||null,date:meta.started_at||raw.startedAt||raw.started_at||(logs[0]&&logs[0].timestamp)||null,queue:meta.queue_name||meta.queue_id||meta.queue||raw.queue||null,
+ const g={id:meta.gamelog_id||meta.game_id||raw.gameId||raw.game_id||raw.id||null,date:meta.started_at||raw.startedAt||raw.started_at||(logs[0]&&logs[0].timestamp)||null,queue:meta.queue_id||meta.queue_name||meta.queue||raw.queue||null,
   you:+(raw.viewingAs||meta.your_player||0)||null,hand:{1:[],2:[]},mull:{},seen:{1:new Set(),2:new Set()},ink:{1:0,2:0},lore:{1:0,2:0},winner:null,first:null,turns:[],conceded:null};
  if(raw.result&&raw.result.winner)g.winner=raw.result.winner;
  const ref=(e,k=0)=>{const r=e.cardRefs&&e.cardRefs[k];if(r)return canon(r.id||r.cardId,r.name);const d=e.data||{};if(k===0&&d.cardId)return canon(d.cardId,d.cardName);return null};
@@ -75,7 +77,7 @@ async function ingest(files){const out={csv:[],json:[],bad:[]};$('status').textC
  for(const [name,raw] of out.json){
   if(raw&&typeof raw==='object'&&!Array.isArray(raw)){const vs=Object.values(raw);if(vs.length&&vs[0]&&typeof vs[0]==='object'&&'nTurns' in vs[0]&&'t' in vs[0]){vs.forEach(r=>{const k=r.id||Math.random();if(!G[k]){G[k]=r;added++}});continue}}
   if(raw&&raw.format&&/replay/.test(raw.format)&&!findLogs(raw)){replayOnly++;continue}
-  const base=name.split('/').pop().replace(/\.(json|gz)+$/i,'');
+  const base=name.split('/').pop().replace(/\.(json|gz|logs|replay)+$/i,'');
   let meta=byId[base]||byId[raw&&(raw.gameId||raw.game_id)]||null;
   const g=parseGame(raw,meta);if(!g){skipped++;continue}
   if(!g.id)g.id=base;if(G[g.id]){continue}G[g.id]=g;added++}
@@ -141,7 +143,7 @@ function render(){const G=Object.values(load()).filter(g=>g.win!=null||true);con
  <h2>Opening hand cards</h2><div class="cards"><div class="c"><h3>Best (kept, 6+ games)</h3><table><tr><th>Card</th><th>Games</th><th>WR</th></tr>${hrows.slice(0,6).map(hcell).join('')}</table></div><div class="c"><h3>Worst</h3><table><tr><th>Card</th><th>Games</th><th>WR</th></tr>${hrows.slice(-6).reverse().map(hcell).join('')}</table></div></div>
  <h2>Recent games</h2><table><tr><th>Date</th><th>Opponent</th><th></th><th>Seat</th><th>Turns</th><th></th><th></th></tr>${rows}</table>`;
  $('qf').onchange=render}
-function ladderWR(v,oppSlug){const q=(v[0].queue||'').includes('bo1')?'bo1':'bo3';const L=LAD[q]||LAD.bo3;if(!L)return null;const me={};v.forEach(g=>{if(g.myA)me[g.myA]=(me[g.myA]||0)+1});const ms=Object.entries(me).sort((a,b)=>b[1]-a[1])[0];if(!ms)return null;
+function ladderWR(v,oppSlug){const q=(v[0].queue||'').toLowerCase().includes('bo1')?'bo1':'bo3';const L=LAD[q]||LAD.bo3;if(!L)return null;const me={};v.forEach(g=>{if(g.myA)me[g.myA]=(me[g.myA]||0)+1});const ms=Object.entries(me).sort((a,b)=>b[1]-a[1])[0];if(!ms)return null;
  const i=L.decks.findIndex(d=>d.slug===ms[0]);const j=L.top12.findIndex(n=>(ARCH.find(a=>a.slug===oppSlug)||{}).name===n);if(i<0||j<0)return null;return L.mat[i][j]}
 $('file').onchange=e=>ingest(e.target.files);const dz=$('drop');dz.ondragover=e=>{e.preventDefault()};dz.ondrop=e=>{e.preventDefault();ingest(e.dataTransfer.files)};
 $('exp').onclick=()=>{const b=new Blob([JSON.stringify(load())],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-lorcana-games-summary.json';a.click()};

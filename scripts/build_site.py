@@ -10,6 +10,7 @@ for q in ('bo1','bo3'):
     shutil.copy(f'data_{q}.json',f'{site}/data/{q}.json')
 shutil.copy(web+'/style.css',site+'/style.css')
 for f in ('jszip.min.js',):shutil.copy(web+'/'+f,site+'/'+f)
+shutil.copy(os.path.join(web,'..','tools','download_my_games.py'),site+'/download_my_games.py')
 shutil.copy(os.path.join(web,'..','data','tournament_old.json'),site+'/data/tournament_old.json')
 import re
 txt=open('cards.js',encoding='utf8',errors='ignore').read()

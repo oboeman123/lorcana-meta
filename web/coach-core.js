@@ -98,5 +98,6 @@ var LS=(function(){let db=null;const open=()=>db?Promise.resolve(db):new Promise
  return{async put(id,raw,meta,aliases){const b=await gz(JSON.stringify(raw));const m={};['result','queue_id','queue_name','started_at','ended_at','replay_id','game_id','gamelog_id','your_player','your_decklist','opp_display_name','went_first','end_reason'].forEach(k=>{if(meta&&meta[k]!=null)m[k]=meta[k]});
    await tx('readwrite',s=>{s.put({b,meta:m},id);(aliases||[]).filter(a=>a&&a!==id).forEach(a=>s.put({alias:id},a))})},
   async get(id){let v=await tx('readonly',s=>s.get(id));if(v&&v.alias)v=await tx('readonly',s=>s.get(v.alias));if(!v||!v.b)return null;return{raw:JSON.parse(await un(v.b)),meta:v.meta||{}}},
+  async del(id){await tx('readwrite',s=>{s.delete(id)})},
   async count(){return tx('readonly',s=>s.count())}}})();
 if(typeof module!=='undefined')module.exports={canon,info,findLogs,classify,parseGame,reviewGame,setData:(c,a)=>{CARDS=c;ARCH=a;NAME2ID={};for(const [id,v] of Object.entries(c))NAME2ID[v[0].toLowerCase()]=id}};

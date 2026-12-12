@@ -37,7 +37,7 @@
 
 <details class="acc dt" style="margin-top:26px"><summary>Backup</summary><div class="ab">
 <p><button class="btn" id="ex-j">Download journal</button> <label class="btn" style="cursor:pointer">Import journal<input type="file" id="im" accept=".json" hidden></label> <span id="im-msg" class="m"></span></p>
-<p><button class="btn" id="wipe">Delete everything</button></p></div></details>
+<p><button class="btn" id="wipe">Delete everything</button> <button class="btn" id="undel" hidden></button></p></div></details>
 
 <style>
 .jhd{display:flex;align-items:center;justify-content:space-between;gap:12px}.jhd h1{margin:0}
@@ -93,6 +93,7 @@ const $=i=>document.getElementById(i);const esc=s=>String(s==null?'':s).replace(
 const GK='games-v1',JK='journal-v1';let LAD={},PB=[],ORG=localStorage.getItem('j-org')||'arch';
 const loadG=()=>{try{return JSON.parse(localStorage.getItem(GK)||'{}')}catch(e){return{}}};
 const saveG=G=>{try{localStorage.setItem(GK,JSON.stringify(G));return true}catch(e){$('status').textContent='Browser storage is full; some games were not saved.';return false}};
+const DK='games-del-v1';const loadD=()=>{try{return new Set(JSON.parse(localStorage.getItem(DK)||'[]'))}catch(e){return new Set()}};const saveD=D=>localStorage.setItem(DK,JSON.stringify([...D]));
 const jl=()=>{try{return JSON.parse(localStorage.getItem(JK)||'{}')}catch(e){return{}}};const js=E=>localStorage.setItem(JK,JSON.stringify(E));
 const INKS=['amber','amethyst','emerald','ruby','sapphire','steel'],INKC={amber:'#e8a317',amethyst:'#8247c9',emerald:'#2a9356',ruby:'#c8283b',sapphire:'#2a7fc4',steel:'#8b96a3'};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -131,17 +132,18 @@ function addGame(G,raw,meta,base){const g=parseGame(raw,meta);if(!g)return null;
 async function ingest(files){const out={csv:[],json:[],bad:[]};const st=$('status');st.textContent='Reading files…';
  for(const f of files){try{await walk(f.name,await f.arrayBuffer(),out)}catch(e){out.bad.push(f.name)}}
  const byId={};out.csv.forEach(r=>{[r.gamelog_id,r.game_id,r.replay_id].filter(Boolean).forEach(k=>byId[k]=r)});
- const G=loadG();let added=0,upd=0,skipped=0,i=0;
+ const G=loadG(),DEL=loadD();let added=0,upd=0,skipped=0,gone=0,i=0;
  for(const [name,raw] of out.json){i++;if(i%25===0){st.textContent=`Grading games… ${i}/${out.json.length}`;await new Promise(r=>setTimeout(r))}
   const base=name.split('/').pop().replace(/\.(json|gz|logs|replay)+$/i,'');
   const meta=byId[base]||byId[raw&&(raw.gameId||raw.game_id)]||null;
   const g=addGame(G,raw,meta,base);if(!g){skipped++;continue}
+  if(DEL.has(g.id)){gone++;continue}
   try{await LS.put(g.id,raw,meta||{},[base,meta&&meta.replay_id,meta&&meta.game_id,meta&&meta.gamelog_id])}catch(e){}
   if(G[g.id]){if(!G[g.id].gr||(!G[g.id].oc&&g.oc)){G[g.id]=Object.assign(G[g.id],{gr:g.gr,oc:g.oc||G[g.id].oc});upd++}continue}
   G[g.id]=g;added++}
  // CSV only: fill opponent colours for games already stored
  out.csv.forEach(r=>{const k=r.gamelog_id||r.game_id;if(k&&G[k]&&!G[k].oc&&r.opp_deck_colors){G[k].oc=r.opp_deck_colors;upd++}});
- saveG(G);if(added||upd)showAdd(false);$('bgst').innerHTML=`Added ${added} game${added===1?'':'s'}${upd?`, updated ${upd}`:''}. ${Object.keys(G).length} in your journal.${skipped?` ${skipped} files had no game events (use the <b>Game logs</b> export).`:''}`;
+ saveG(G);if(added||upd)showAdd(false);$('bgst').innerHTML=`Added ${added} game${added===1?'':'s'}${upd?`, updated ${upd}`:''}. ${Object.keys(G).length} in your journal.${gone?` Left out ${gone} game${gone===1?'':'s'} you deleted.`:''}${skipped?` ${skipped} files had no game events (use the <b>Game logs</b> export).`:''}`;
  route()}
 
 /* ---------- one game from a link ---------- */
@@ -151,7 +153,7 @@ async function byLink(){const raw=$('url').value.trim(),id=idFrom(raw),st=$('sta
  st.textContent='Looking…';const G=loadG();
  const have=Object.values(G).find(g=>g.id===id||g.rid===id||g.gid===id);if(have){location.hash='#/g/'+encodeURIComponent(have.id);st.textContent='Already in your journal.';return}
  try{const hit=await LS.get(id);let o,meta={replay_id:id};if(hit){o=hit.raw;meta=Object.assign(meta,hit.meta)}else{const r=await fetch(HELPER+'/.netlify/functions/replay?id='+id);if(!r.ok)throw new Error('status '+r.status);let b=await r.arrayBuffer();const u=new Uint8Array(b);if(u[0]===0x1f&&u[1]===0x8b)b=await gunzip(b);o=JSON.parse(new TextDecoder().decode(b))}
-  const g=addGame(G,o,meta,id);if(!g)throw new Error('no game events');g.rid=g.rid||id;try{await LS.put(g.id,o,meta,[id])}catch(e){}G[g.id]=g;saveG(G);st.textContent='Added and graded.';$('url').value='';location.hash='#/g/'+encodeURIComponent(g.id)}
+  const g=addGame(G,o,meta,id);if(!g)throw new Error('no game events');g.rid=g.rid||id;try{await LS.put(g.id,o,meta,[id])}catch(e){}G[g.id]=g;saveG(G);{const D=loadD();if(D.delete(g.id))saveD(D)}st.textContent='Added and graded.';$('url').value='';location.hash='#/g/'+encodeURIComponent(g.id)}
  catch(e){st.textContent='Could not fetch that game ('+e.message+'). It may be private; use Upload files instead.'}}
 
 /* ---------- backfill grades for games stored before grading existed ---------- */
@@ -310,14 +312,14 @@ async function page(R,id){const bk=$('bk');const r=R.find(x=>x.id===id);const ct
  <span class="lbl">How well did I play?</span><div class="stars" id="stars">${[1,2,3,4,5].map(k=>`<button data-r="${k}" class="${+e.rating>=k?'on':''}" aria-label="${k} of 5">★</button>`).join('')}</div>
  <span class="lbl">How I felt</span><select id="n-s">${['','calm','focused','tired','rushed','tilted'].map(s=>`<option ${s===(n.state||'')?'selected':''}>${s}</option>`).join('')}</select>
  <span class="lbl">Leaks</span><div class="tagpick" id="n-tags">${PB.map(p=>`<label><input type="checkbox" value="${p.id}" ${tags.includes(p.id)?'checked':''}>${esc(p.title)}</label>`).join('')}</div>
- ${r.src!=='duels'?`<p style="margin-top:16px"><button class="btn" id="del">Delete this page</button></p>`:''}`;
+ <p style="margin-top:16px"><button class="btn" id="del">${r.src==='duels'?'Delete this game':'Delete this page'}</button></p>`;
  const save=(patch)=>{const J=jl();const base=J[jid]||{id:jid,kind:'duels',source:'journal',gid:r.id,date:r.date,myDeck:r.my,oppDeck:r.opp,result:r.win==null?'':r.win?'W':'L',first:r.first,createdAt:new Date().toISOString()};
   base.notes=Object.assign(base.notes||{},patch.notes||{});if(patch.rating!=null)base.rating=patch.rating;base.tags=patch.tags||base.tags||[...bk.querySelectorAll('#n-tags input:checked')].map(x=>x.value);base.updatedAt=new Date().toISOString();J[jid]=base;js(J);$('svd').textContent='Saved'};
  $('n-t').onchange=()=>save({notes:{turning:$('n-t').value}});$('n-n').onchange=()=>save({notes:{next:$('n-n').value}});$('n-o').onchange=()=>save({notes:{opp:$('n-o').value}});$('n-role').onchange=()=>save({notes:{role:$('n-role').value}});
  bk.querySelectorAll('#n-mt button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');const mt=[...bk.querySelectorAll('#n-mt button.on')].map(x=>x.dataset.k);MT.forEach(m=>{if(m[2]){const box=bk.querySelector(`#n-tags input[value="${m[2]}"]`);if(box&&mt.includes(m[0]))box.checked=true}});save({notes:{mt},tags:[...bk.querySelectorAll('#n-tags input:checked')].map(x=>x.value)})});$('n-s').onchange=()=>save({notes:{state:$('n-s').value}});
  bk.querySelectorAll('#n-tags input').forEach(x=>x.onchange=()=>save({tags:[...bk.querySelectorAll('#n-tags input:checked')].map(y=>y.value)}));
  bk.querySelectorAll('#stars button').forEach(b=>b.onclick=()=>{bk.querySelectorAll('#stars button').forEach(x=>x.classList.toggle('on',+x.dataset.r<=+b.dataset.r));save({rating:b.dataset.r})});
- if($('del'))$('del').onclick=()=>{if(confirm('Delete this page?')){const J=jl();delete J[jid];js(J);location.hash=back}};
+ if($('del'))$('del').onclick=async()=>{if(r.src==='duels'){if(!confirm('Delete this game and its notes? Uploading the same file again will not bring it back.'))return;const G=loadG();delete G[r.id];saveG(G);const D=loadD();D.add(r.id);saveD(D);try{await LS.del(r.id)}catch(err){}}else if(!confirm('Delete this page?'))return;const J=jl();delete J[jid];js(J);location.hash=back};
  window.scrollTo({top:$('bk').offsetTop-70})}
 function lore(S){if(!S||S.length<3)return'<p class="m">Not enough turns.</p>';const W=320,H=150,P=20,mx=Math.max(20,...S.map(x=>Math.max(x.me,x.op))),x=i=>P+(W-P-8)*i/(S.length-1),y=v=>H-14-(H-26)*v/mx;
  const ln=k=>S.map((s,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(s[k]).toFixed(1)).join('');
@@ -343,8 +345,10 @@ $('p-save').onclick=()=>{const w=PG.filter(g=>g.res==='W').length,l=PG.filter(g=
 function dl(t,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click()}
 $('ex-j').onclick=()=>dl(JSON.stringify({format:'lorcana-journal-v2',exportedAt:new Date().toISOString(),entries:Object.values(jl()),games:loadG()}),'lorcana-journal.json');
 $('im').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());const arr=Array.isArray(d)?d:d.entries||[];const E=jl();let a=0;arr.forEach(x=>{if(x&&x.id&&(!E[x.id]||String(x.updatedAt||'')>String(E[x.id].updatedAt||''))){E[x.id]=x;a++}});js(E);
- let ga=0;if(d.games){const G=loadG();Object.entries(d.games).forEach(([k,v])=>{if(!G[k]){G[k]=v;ga++}});saveG(G)}$('im-msg').textContent=`Imported ${a} notes${ga?` and ${ga} games`:''}.`;route()}catch(err){$('im-msg').textContent='That is not a journal file.'}};
-$('wipe').onclick=()=>{if(confirm('Delete all games and notes from this browser?')){localStorage.removeItem(JK);localStorage.removeItem(GK);route()}};
+ let ga=0;if(d.games){const G=loadG();const D=loadD();Object.entries(d.games).forEach(([k,v])=>{if(!G[k]&&!D.has(k)){G[k]=v;ga++}});saveG(G)}$('im-msg').textContent=`Imported ${a} notes${ga?` and ${ga} games`:''}.`;route()}catch(err){$('im-msg').textContent='That is not a journal file.'}};
+const undelBtn=()=>{const n=loadD().size,b=$('undel');b.hidden=!n;b.textContent=`Allow ${n} deleted game${n===1?'':'s'} back`};undelBtn();window.addEventListener('hashchange',undelBtn);
+$('undel').onclick=()=>{if(confirm('Deleted games will come back the next time you upload them.')){localStorage.removeItem(DK);undelBtn()}};
+$('wipe').onclick=()=>{if(confirm('Delete all games and notes from this browser?')){localStorage.removeItem(JK);localStorage.removeItem(GK);localStorage.removeItem(DK);route()}};
 /* ---------- wiring ---------- */
 document.querySelectorAll('#org button').forEach(b=>b.onclick=()=>{setOrg(b.dataset.o);CF={res:'',seat:'',opp:''};if(location.hash&&location.hash!=='#')location.hash='#';else route()});
 ['ff','pf'].forEach(k=>{const v=localStorage.getItem('j-'+k);if(v)$(k).value=v;$(k).onchange=()=>{localStorage.setItem('j-'+k,$(k).value);route()}});

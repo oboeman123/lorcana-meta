@@ -1,184 +1,336 @@
-<h1>Game journal</h1>
-<div class="tabs" id="jt"><button class="on" data-s="s-duels">Review a duels game</button><button data-s="s-person">Log an in-person game</button><button data-s="s-log">Journal</button><button data-s="s-ins">Insights</button><button data-s="s-bk">Backup</button></div>
+<div class="jhd"><h1>Journal</h1><button class="btn pri" id="addb">+ Add games</button></div>
 
-<section id="s-duels" class="js">
-<div class="c"><h3>Paste a game link</h3>
-<div class="pl"><input id="url" placeholder="https://duels.ink/r/…" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="find">Review this game</button></div>
-<div id="found" class="m"></div>
-
-<details class="setup"><summary>Game is private or the link failed? Add the replay file instead</summary>
-<div id="drop" class="drop" style="margin-top:10px"><p><b>Drop a replay or game log</b><br>.replay.gz, .logs.gz, .json or a ZIP</p><input type="file" id="file" multiple accept=".gz,.json,.zip"></div><p class="m" id="fstatus"></p></details></div>
-<div id="pick"></div><div id="rev"></div>
+<div id="add" class="addp" hidden>
+<div class="tabs" id="at"><button class="on" data-a="a-up">Upload files</button><button data-a="a-link">Game link</button><button data-a="a-ip">In person</button></div>
+<section id="a-up" class="ap">
+<div id="drop" class="drop"><div style="font-size:30px">📥</div><p><b>Drop your duels.ink game-logs ZIP and match-history CSV</b></p><input type="file" id="file" multiple accept=".zip,.json,.csv,.gz"><p class="m">Every game is added to your journal and graded. Files you add again are skipped.</p></div>
+<details class="setup"><summary>How to get the files</summary><ol>
+<li><b>Automatic:</b> at <a href="https://duels.ink/account" target="_blank" rel="noopener">duels.ink/account</a> create a read-only API token, download <a href="download_my_games.py" download>download_my_games.py</a> and run <code>python3 download_my_games.py --days 90</code>. It asks for the token (hidden) and makes <code>my-games/game-logs.zip</code>. Never paste the token into a chat.</li>
+<li><b>Manual:</b> <a href="https://duels.ink/match-history" target="_blank" rel="noopener">duels.ink/match-history</a> → Export → <b>Game logs</b> (ZIP) and the match history CSV.</li></ol></details>
 </section>
-
-<section id="s-person" class="js" style="display:none">
-<div class="c"><h3>Log an in-person game</h3>
-<div class="ctl"><label>Date<input type="date" id="p-date"></label><label>Event or place<input id="p-event" placeholder="Local store, regional, practice with a friend"></label><label>Format<select id="p-fmt"><option>Best of 3</option><option>Best of 1</option><option>Casual</option></select></label></div>
-<div class="ctl"><label>My deck<input id="p-my" list="decks" placeholder="e.g. Amethyst/Steel"></label><label>Opponent's deck<input id="p-opp" list="decks" placeholder="e.g. Circle"></label></div>
+<section id="a-link" class="ap" hidden>
+<div class="pl"><input id="url" placeholder="https://duels.ink/r/…" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="find">Add game</button></div>
+</section>
+<section id="a-ip" class="ap" hidden>
+<div class="ctl"><label>Date<input type="date" id="p-date"></label><label>Event<input id="p-event" placeholder="Store, regional, practice"></label><label>Format<select id="p-fmt"><option>Best of 3</option><option>Best of 1</option><option>Casual</option></select></label></div>
+<div class="ctl"><label>My deck<input id="p-my" list="decks" placeholder="e.g. Amethyst/Steel Midrange"></label><label>Opponent's deck<input id="p-opp" list="decks" placeholder="e.g. Circle of Life"></label></div>
 <datalist id="decks"></datalist>
-<h3 style="margin-top:14px">Games</h3>
-<div id="p-games"></div><p><button class="btn" id="p-addg">+ Add a game</button></p>
-<h3>Quick self-check <span class="m">(answer honestly; "No" adds that leak to your insights)</span></h3>
+<div id="p-games"></div><p><button class="btn" id="p-addg">+ Game</button></p>
 <div id="p-self" class="chk"></div>
-<div id="p-common"></div>
-<p><button class="btn pri" id="p-save">Add to journal</button> <span id="p-msg" class="m"></span></p></div>
+<p><button class="btn pri" id="p-save">Add to journal</button></p>
 </section>
+<p id="status" class="m"></p>
+</div>
 
-<section id="s-log" class="js" style="display:none">
-<div class="ctl"><label>Show<select id="f-kind"><option value="">Everything</option><option value="duels">Duels games</option><option value="in-person">In person</option><option value="research">Research notes</option></select></label><label>Result<select id="f-res"><option value="">Any</option><option>W</option><option>L</option></select></label><label style="flex:1;min-width:200px">Search<input id="f-q" placeholder="deck, event, notes" style="width:100%"></label></div>
-<div id="list"></div>
-</section>
+<div class="jbar">
+<div class="seg" id="org" role="group" aria-label="Organize by"><button data-o="ink">Ink</button><button data-o="arch">Deck</button><button data-o="list">My lists</button><button data-o="opp">Opponent</button></div>
+<div class="jf"><select id="ff" aria-label="Format"><option value="all">All formats</option><option value="bo1">BO1</option><option value="bo3">BO3</option><option value="ip">In person</option></select><select id="pf" aria-label="Period"><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="all">All time</option></select></div>
+</div>
+<p id="bgst" class="m"></p>
+<div id="bk" class="book"></div>
 
-<section id="s-ins" class="js" style="display:none"><div id="ins"></div></section>
+<details class="acc dt" style="margin-top:26px"><summary>Backup</summary><div class="ab">
+<p><button class="btn" id="ex-j">Download journal</button> <label class="btn" style="cursor:pointer">Import journal<input type="file" id="im" accept=".json" hidden></label> <span id="im-msg" class="m"></span></p>
+<p><button class="btn" id="wipe">Delete everything</button></p></div></details>
 
-<section id="s-bk" class="js" style="display:none">
-<div class="c"><h3>Export</h3>
-<p><button class="btn pri" id="ex-j">Download journal (JSON)</button> <button class="btn" id="ex-c">Download journal (CSV)</button></p></div>
-<div class="c" style="margin-top:14px"><h3>Import</h3>
-<input type="file" id="im" accept=".json"> <span id="im-msg" class="m"></span></div>
-<div class="c" style="margin-top:14px"><h3>Delete everything</h3><button class="btn" id="wipe">Delete journal</button></div>
-</section>
-
-<style>.pl{display:flex;gap:8px;flex-wrap:wrap}.pl input{flex:1;min-width:0;width:100%;font-size:16px;padding:12px}.pl .btn{min-height:46px}.setup{margin-top:12px;background:#0d1431;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.setup summary{cursor:pointer;font-weight:600;min-height:32px}.setup ol{padding-left:20px;line-height:1.6}
-.rp{margin-top:16px}.rh{display:flex;gap:16px;align-items:center;background:#0d1431;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:14px 16px}.rh.w{border-left-color:var(--good,#44d19a)}.rh.l{border-left-color:var(--bad,#ff6f7a)}.rh .gr{display:flex;flex-direction:column;align-items:center;justify-content:center;width:70px;height:70px;border-radius:50%;background:#1a2350;flex:none;margin:0}.rh .gr b{font-size:30px;line-height:1}.rh .gr span{font-size:12px;color:var(--muted)}.wl{font-size:24px;font-weight:800}.quad{font-size:15.5px;margin:12px 0 4px}
-.fd{background:#0d1431;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 14px;margin:9px 0}.fd.good{border-left-color:var(--good,#44d19a)}.fd.bad{border-left-color:var(--bad,#ff6f7a)}.fd.warn{border-left-color:#f2c14e}.fd b{font-size:15.5px;line-height:1.35}.fd .tn{font-size:11.5px;color:var(--muted);margin-left:8px;white-space:nowrap}.fd .fx{margin:6px 0 2px;font-size:14.5px}.fd details{margin:4px 0}.fd summary{font-size:13px;color:var(--muted);cursor:pointer;min-height:28px}.fd details p{font-size:13.5px;color:var(--muted);margin:4px 0 0}.pbl{font-size:12.5px}
-.pl3{display:flex;gap:12px;margin:12px 0}.pl3 .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1200;font-weight:800;display:flex;align-items:center;justify-content:center}.pl3 p{margin:4px 0}.dr{background:#10193d;border-radius:8px;padding:7px 10px;font-size:13.5px}
-.chart{width:100%;height:auto;background:#0d1431;border:1px solid var(--line);border-radius:10px}.lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin:0 4px 2px 10px}
-.rd{background:#0d1431;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;margin:6px 0}.rd.own{border-left-color:#f2c14e}.rd.opp{border-left-color:#4a5a99;opacity:.92}.rd.bad{border-left-color:var(--bad,#ff6f7a)}.rd.good{border-left-color:var(--good,#44d19a)}.rd summary{display:flex;gap:8px;align-items:center;padding:10px 12px;cursor:pointer;min-height:44px;flex-wrap:wrap}.rd .lore{margin-left:auto;font-weight:700}.rd .ink{font-size:12px;color:var(--muted);width:100%}.rd ul{margin:0;padding:0 12px 10px 28px;font-size:14px}.rd li{margin:3px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:13px}.chip em{font-style:normal;background:var(--gold);color:#1a1200;border-radius:6px;font-size:11px;font-weight:800;padding:1px 6px;margin-left:4px}.pk{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-@media(max-width:640px){.wl{font-size:21px}.rh{padding:12px}.rh .gr{width:60px;height:60px}.rh .gr b{font-size:26px}.tabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%}.tabs button{white-space:nowrap}}</style>
-<style>.js{margin-top:16px}.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}.chk label{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13.5px}
-.ck{border-left:4px solid var(--line);padding:8px 12px;margin:8px 0;background:#0d1431;border-radius:8px}.ck.good{border-color:var(--good,#44d19a)}.ck.warn{border-color:#f2c14e}.ck.bad{border-color:var(--bad,#ff6f7a)}.ck.info{border-color:#74a8ff}.ck b{display:block}.ck span{font-size:13.5px;color:var(--muted)}.ck a{font-size:12px}
-.ent{background:#0d1431;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.ent h4{margin:0 0 4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ent .tg{display:inline-block;background:#1a2350;border-radius:6px;padding:1px 8px;font-size:12px;margin:2px 3px 0 0}.ent textarea{width:100%;min-height:54px}
-textarea,input,select{font:inherit}input:not([type=checkbox]):not([type=file]){background:#0a0f1f;color:#e8ecff;border:1px solid var(--line);border-radius:8px;padding:8px}label.blk textarea{width:100%;box-sizing:border-box}textarea{background:#0a0f1f;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px}label.blk{display:block;margin:8px 0}label.blk span{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
-.gr{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}.tagpick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tagpick label{background:#0d1431;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12.5px;cursor:pointer}.tagpick input{margin-right:5px}</style>
+<style>
+.jhd{display:flex;align-items:center;justify-content:space-between;gap:12px}.jhd h1{margin:0}
+.addp{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.addp .ap{margin-top:12px}.addp .drop{margin:0}
+.setup{margin-top:10px}.setup summary{cursor:pointer;font-weight:600;min-height:32px}.setup ol{padding-left:20px;line-height:1.6}
+.pl{display:flex;gap:8px}.pl input{flex:1;min-width:0;font-size:16px;padding:12px}
+.jbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1 1 300px}.seg button{flex:1;background:none;border:0;color:var(--muted);font:600 14px inherit;padding:9px 6px;border-radius:9px;cursor:pointer;white-space:nowrap}.seg button.on{background:var(--gold);color:#04241a}
+.jf{display:flex;gap:8px}.jf select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+/* the book */
+.book{--ink:#2a2418;--mut:#76695a;--rule:#e2d8c4;--pg:#f6f0e3;--pg2:#fbf8f1;background:var(--pg);color:var(--ink);border-radius:6px 16px 16px 6px;padding:22px 20px 26px 30px;position:relative;min-height:300px;
+ box-shadow:0 18px 40px #0009,inset 10px 0 0 #2f3b36,inset 12px 0 0 #c9bea8,inset 14px 0 12px -8px #0004;font-size:15px}
+.book h2,.book h3,.book .ttl{font-family:Georgia,'Times New Roman',serif;color:#1d1810}.book h2{font-size:22px;margin:22px 0 10px;display:block}.book h2:after{display:none}.book h3{font-size:17px;margin:14px 0 6px}
+.book .m,.book small{color:var(--mut)}.book a{color:#0d6b55}.book table{width:100%;border-collapse:collapse;font-size:14px}.book th{color:var(--mut);font-weight:600;text-align:left;border-bottom:1px solid var(--rule);padding:6px 4px}.book td{border-bottom:1px solid var(--rule);padding:7px 4px}
+.book .up{color:#16794b;font-weight:700}.book .dn{color:#b3261e;font-weight:700}
+.book input,.book textarea,.book select{background:var(--pg2);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;font:inherit;width:100%;box-sizing:border-box}
+.book details.acc{background:var(--pg2);border:1px solid var(--rule);border-radius:12px;backdrop-filter:none;box-shadow:none}.book details.acc>summary{color:var(--ink);min-height:48px;font-size:15.5px}.book details.acc>summary::after{color:var(--mut)}.book .ab{padding:0 14px 12px}
+.book .ct{background:#e9dfcb;color:var(--ink);border-radius:9px;padding:1px 8px;font-size:12px;margin-left:8px}
+.runh{display:flex;align-items:center;justify-content:space-between;gap:8px;font:italic 13px Georgia,serif;color:var(--mut);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:14px}
+.runh a{color:var(--mut);text-decoration:none;font-style:normal;font-weight:700;padding:6px 10px;border-radius:8px;background:#ece3d1;white-space:nowrap}.runh a.off{opacity:.3;pointer-events:none}.runh .mid{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folio{text-align:center;font:italic 13px Georgia,serif;color:var(--mut);margin-top:22px}
+.ttl{font-size:30px;line-height:1.1;margin:4px 0 6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.kpis div{background:var(--pg2);border:1px solid var(--rule);border-radius:12px;padding:10px 6px;text-align:center}.kpis b{display:block;font-size:22px}.kpis span{font-size:12px;color:var(--mut)}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.book{padding:18px 14px 22px 24px}.ttl{font-size:25px}}
+.spine{display:inline-block;width:10px;height:26px;border-radius:3px;vertical-align:-5px;margin-right:9px}
+.toc{list-style:none;padding:0;margin:0}.toc a{display:grid;grid-template-columns:12px 1fr auto 36px;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.toc a:active,.toc a:hover{background:#efe6d4}.toc .sp{width:12px;height:40px;border-radius:3px}.toc b{font-family:Georgia,serif;font-size:17px;font-weight:700;display:block}.toc .r{text-align:right;white-space:nowrap}.toc .r b{font-family:inherit;font-size:17px}.toc .r span,.toc .t span{font-size:12.5px;color:var(--mut)}
+.gb{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font:800 15px system-ui,sans-serif;color:#fff;background:#9a907f;flex:none}.gb.A{background:#16794b}.gb.B{background:#2f9e7a}.gb.C{background:#c58a12}.gb.D{background:#b3261e}.gb.n{background:#cfc4ae;color:#6b604f}
+.focus{background:#fff6dc;border:1px solid #ecd9a0;border-radius:12px;padding:12px 14px;margin:12px 0}.focus b{font-family:Georgia,serif;font-size:16.5px}.focus p{margin:6px 0 0}
+.ins{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--rule)}.ins i{font:italic 700 18px Georgia,serif;color:#0d6b55;flex:none;width:20px}.ins p{margin:0}
+.pages a{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}.pages a:hover{background:#efe6d4}.pages .w{font-weight:800}.pages small{display:block}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips2 button{background:var(--pg2);border:1px solid var(--rule);color:var(--ink);border-radius:16px;padding:5px 12px;font:600 13px inherit;cursor:pointer}.chips2 button.on{background:#2f3b36;color:#fff;border-color:#2f3b36}
+.lk{display:inline-block;background:#efe3c8;border-radius:6px;padding:1px 7px;font-size:12px;margin:2px 4px 0 0;color:#5a4a2a}
+.ghd{display:flex;gap:14px;align-items:center}.ghd .gb{width:62px;height:62px;font-size:28px}.ghd .wl{font:700 26px Georgia,serif}
+.fd{background:var(--pg2);border:1px solid var(--rule);border-left:5px solid var(--rule);border-radius:10px;padding:10px 12px;margin:8px 0}.fd.good{border-left-color:#16794b}.fd.bad{border-left-color:#b3261e}.fd.warn{border-left-color:#c58a12}.fd b{font-size:15px}.fd .tn{font-size:12px;color:var(--mut);margin-left:6px}.fd .fx{margin:5px 0 0;font-size:14.5px}.fd details summary{font-size:13px;color:var(--mut);cursor:pointer}.fd details p{font-size:13.5px;color:var(--mut)}
+.pl3{display:flex;gap:10px;margin:10px 0}.pl3 .n{flex:none;width:28px;height:28px;border-radius:50%;background:#2f3b36;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}.pl3 p{margin:3px 0}.dr{background:#efe6d4;border-radius:8px;padding:6px 10px;font-size:13.5px}
+.rd{border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:8px;margin:5px 0;background:var(--pg2)}.rd.own{border-left-color:#0d6b55}.rd.bad{border-left-color:#b3261e}.rd.good{border-left-color:#16794b}.rd summary{display:flex;gap:8px;padding:8px 10px;cursor:pointer;flex-wrap:wrap}.rd .lore{margin-left:auto;font-weight:700}.rd .ink{font-size:12px;color:var(--mut);width:100%}.rd ul{margin:0;padding:0 12px 8px 26px;font-size:14px}
+.chip{display:inline-block;background:var(--pg2);border:1px solid var(--rule);border-radius:8px;padding:3px 8px;font-size:13px;margin:2px}
+.stars{display:flex;gap:4px}.stars button{background:none;border:0;font-size:26px;color:#cdbf9f;cursor:pointer;padding:0 2px}.stars button.on{color:#d79a12}
+.tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick label{background:var(--pg2);border:1px solid var(--rule);border-radius:14px;padding:4px 10px;font-size:13px;cursor:pointer;display:flex;gap:5px;align-items:center}.tagpick input{width:auto}
+.lbl{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 4px;font-weight:600}
+.sv{font-size:12px;color:#16794b;margin-left:8px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:10px}.chk label{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:13.5px}
+.gr{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.book tr.mx{display:none}.book.mall tr.mx{display:table-row}.book td,.book th{font-size:14px}.empty{text-align:center;padding:30px 10px}.empty .ttl{font-size:26px}
+</style>
 <script src="jszip.min.js"></script>
 <script src="coach-core.js"></script>
 <script src="analyze.js"></script>
 <script>
-const $=i=>document.getElementById(i);let PB=[],LAD={},CUR=null;const JK='journal-v1',GK='games-v1';
+const $=i=>document.getElementById(i);const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GK='games-v1',JK='journal-v1';let LAD={},PB=[],ORG=localStorage.getItem('j-org')||'arch';
+const loadG=()=>{try{return JSON.parse(localStorage.getItem(GK)||'{}')}catch(e){return{}}};
+const saveG=G=>{try{localStorage.setItem(GK,JSON.stringify(G));return true}catch(e){$('status').textContent='Browser storage is full; some games were not saved.';return false}};
 const jl=()=>{try{return JSON.parse(localStorage.getItem(JK)||'{}')}catch(e){return{}}};const js=E=>localStorage.setItem(JK,JSON.stringify(E));
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SELF=[['ink','ink-curve','Did you ink on every turn you could (first 5 turns)?'],['curve','tempo-curve','Did you use your ink on turns 2 and 3?'],['mull','mull-ink','Was your mulligan sound (3-4 inkable, a play by turn 3)?'],['race','lore-race','Did you do the race math from turn 4?'],['quest','quest-safe','Did you quest only when ahead or safe?']];
-const STATES=['calm','tired','tilted','rushed','focused'];
-// tabs
-document.querySelectorAll('#jt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#jt button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.js').forEach(s=>s.style.display=s.id===b.dataset.s?'':'none');if(b.dataset.s==='s-log')list();if(b.dataset.s==='s-ins')insights()});
-const tagPicker=(sel)=>`<div class="tagpick">${PB.map(p=>`<label title="${esc(p.title)}"><input type="checkbox" value="${p.id}" ${sel.includes(p.id)?'checked':''}>${esc(p.title)}</label>`).join('')}</div>`;
-const notesHtml=(n,pre)=>`<label class="blk"><span>What was the turning-point decision? (own it first: a technical mistake or a judgment call, then mental game, then deck choice, and only then luck)</span><textarea id="${pre}t">${esc(n.turning||'')}</textarea></label><label class="blk"><span>What did the opponent do that you did not expect?</span><textarea id="${pre}u">${esc(n.unexpected||'')}</textarea></label><label class="blk"><span>One thing to try next game</span><textarea id="${pre}n">${esc(n.next||'')}</textarea></label><label class="blk"><span>How were you feeling?</span><select id="${pre}s">${STATES.map(s=>`<option ${s===(n.state||'calm')?'selected':''}>${s}</option>`).join('')}</select></label>`;
-const readNotes=pre=>({turning:$(pre+'t').value,unexpected:$(pre+'u').value,next:$(pre+'n').value,state:$(pre+'s').value});
-const pickedTags=root=>[...root.querySelectorAll('.tagpick input:checked')].map(x=>x.value);
-// ---- duels review
-function archName(s){return(ARCH.find(a=>a.slug===s)||{}).name||''}
+const INKS=['amber','amethyst','emerald','ruby','sapphire','steel'],INKC={amber:'#e8a317',amethyst:'#8247c9',emerald:'#2a9356',ruby:'#c8283b',sapphire:'#2a7fc4',steel:'#8b96a3'};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const inksOf=v=>{const m=String(v||'').toLowerCase().match(/amber|amethyst|emerald|ruby|sapphire|steel/g);return m?[...new Set(m)].sort((a,b)=>INKS.indexOf(a)-INKS.indexOf(b)).slice(0,2):[]};
+const inkName=c=>c.length?c.map(cap).join('/'):'Unknown inks';
+const spineBg=c=>c.length>1?`linear-gradient(${INKC[c[0]]} 50%,${INKC[c[1]]} 50%)`:c.length?INKC[c[0]]:'#b9ae98';
+const archBy=s=>ARCH.find(a=>a.slug===s);const archByName=n=>ARCH.find(a=>a.name.toLowerCase()===String(n||'').toLowerCase().trim());
+const letter=s=>s==null?null:s>=85?'A':s>=70?'B':s>=55?'C':'D';
+const gb=(l,t)=>`<span class="gb ${l||'n'}" title="${esc(t||'Grade')}">${l||'–'}</span>`;
+const dfmt=d=>{if(!d)return'';const x=new Date(d);return isNaN(x)?String(d).slice(0,10):x.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
 const pbOf=id=>PB.find(p=>p.id===id);
-const pad2=n=>String(n).padStart(2,'0');
-function chart(A){const S=A.series;if(S.length<3)return'';const W=320,H=150,P=22,mx=Math.max(20,...S.map(x=>Math.max(x.me,x.op))),gx=i=>P+(W-P-8)*i/Math.max(1,S.length-1),gy=v=>H-16-(H-30)*v/mx;
- const line=k=>S.map((x,i)=>(i?'L':'M')+gx(i).toFixed(1)+' '+gy(x[k]).toFixed(1)).join('');
- const grid=[0,5,10,15,20].filter(v=>v<=mx).map(v=>`<line x1="${P}" x2="${W-8}" y1="${gy(v)}" y2="${gy(v)}" stroke="#25305c" stroke-width=".6"/><text x="2" y="${gy(v)+3}" font-size="8" fill="#8892b8">${v}</text>`).join('');
- return`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Lore over the game">${grid}<path d="${line('op')}" fill="none" stroke="#ff6f7a" stroke-width="2"/><path d="${line('me')}" fill="none" stroke="#f2c14e" stroke-width="2.4"/><text x="${P}" y="${H-3}" font-size="8" fill="#8892b8">start</text><text x="${W-30}" y="${H-3}" font-size="8" fill="#8892b8">end</text></svg><p class="m lg"><i style="background:#f2c14e"></i> You <i style="background:#ff6f7a"></i> Opponent</p>`}
-function fd(f,open){const p=pbOf(f.strategy);return`<div class="fd ${f.kind}"><b>${esc(f.title)}</b>${f.turn?`<span class="tn">turn ${f.turn}</span>`:''}${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}<details class="dt"><summary>The evidence</summary><p>${esc(f.evidence)}</p></details>${p?`<a class="pbl" href="playbook.html#${p.id}">${esc(p.title)}</a>`:''}</div>`}
-function showReview(A,url){CUR={A,url};const m=A.meta,win=m.win;const wl=win==null?'Result unknown':win?'Win':'Loss';
- const goodH=A.good.length?A.good.slice(0,6).map(f=>fd(f)).join(''):'<p class="m">Nothing stood out as clearly good in this game.</p>';
- const poorH=A.poor.length?A.poor.slice(0,8).map(f=>fd(f)).join(''):'<p class="m">No clear mistakes found. That does not mean a perfect game, only that none of the checks fired.</p>';
- const planH=A.plan.length?A.plan.map((x,i)=>{const p=pbOf(x.strategy);return`<div class="pl3"><span class="n">${i+1}</span><div><b>${esc(x.title)}</b><p>${esc(x.fix)}</p><p class="m">Ask yourself: ${esc(x.question)}</p>${p?`<p class="dr">Practice: ${esc(p.drill)}</p>`:''}</div></div>`}).join(''):'<p class="m">Keep playing the way you did and log more games to find patterns.</p>';
- const rounds=A.rounds.map(r=>`<details class="rd ${r.own?'own':'opp'} ${r.flags}"><summary><b>${r.own?'You':'Opp'}</b> turn ${r.k}<span class="lore">${r.lore||''}</span><span class="ink">${r.avail||0} ink${r.own?', spent '+r.spent:''}</span></summary><ul>${r.lines.length?r.lines.map(l=>`<li>${esc(l)}</li>`).join(''):'<li class="m">No plays.</li>'}</ul></details>`).join('');
- const opp=A.opp;const oppH=`<p>${opp.deck?`Looks like <b>${esc(opp.deck)}</b>.`:'Deck not identified (too few cards seen).'}${opp.name?` Player: ${esc(opp.name)}.`:''}${opp.mull!=null?` They put back ${opp.mull} card${opp.mull===1?'':'s'}.`:''}${A.ladWR!=null?` On the ladder this matchup is ${A.ladWR.toFixed(0)}% for your deck.`:''}</p>${opp.cards.length?`<div class="chips">${opp.cards.map(c=>`<span class="chip">T${c.turn} ${esc(c.name)} <em>${c.cost}</em></span>`).join('')}</div>`:''}`;
- const mu=A.mull?`<p><b>Your seven:</b> ${A.initial.map(esc).join('; ')}</p>${A.mull.n?`<p><b>Put back ${A.mull.n}:</b> ${A.mull.toss.map(esc).join('; ')}</p><p><b>Drew:</b> ${A.mull.drawn.map(esc).join('; ')}</p>`:'<p>You kept all seven.</p>'}`:'<p class="m">Opening hand not in this log.</p>';
- const fails=[...new Set(A.poor.map(f=>f.strategy).filter(Boolean))];
- $('rev').innerHTML=`<div class="rp"><div class="rh ${win?'w':win===false?'l':''}"><div class="gr"><b>${A.grade}</b><span>${A.score}</span></div><div><div class="wl">${wl}</div><div class="m">${esc(archName(A.myDeck.slug)||A.myDeck.arch||'Your deck')} vs ${esc(opp.deck||'unknown deck')}</div><div class="m">${m.first==null?'':(m.first?'On the play':'On the draw')} · ${m.turns} turns · ${m.finalLore[0]} to ${m.finalLore[1]}${m.reason?' · '+esc(m.reason):''}</div></div></div>
- <p class="quad">${esc(A.quad)}</p>
- ${A.poor.length?`<p class="sm easy">Biggest thing to fix: <b>${esc(A.poor[0].title)}</b>.${A.poor[0].fix?' '+esc(A.poor[0].fix):''}</p>`:''}
- <details class="acc"><summary>What went well<span class="ct">${A.good.length}</span></summary><div class="ab">${goodH}</div></details>
- <details class="acc" open><summary>What went poorly<span class="ct">${A.poor.length}</span></summary><div class="ab">${poorH}</div></details>
- <details class="acc" open><summary>How to improve<span class="ct">${A.plan.length}</span></summary><div class="ab">${planH}</div></details>
- <details class="acc dt"><summary>Lore race</summary><div class="ab">${chart(A)}</div></details>
- <details class="acc dt"><summary>Opening hand</summary><div class="ab">${mu}</div></details>
- <details class="acc dt"><summary>Opponent</summary><div class="ab">${oppH}</div></details>
- <details class="acc dt"><summary>Turn by turn</summary><div class="ab"><div class="rds">${rounds}</div></div></details>
- <h2>Notes</h2>
- <div class="ctl"><label>My deck<input id="r-my" value="${esc(A.myDeck.arch||'')}" list="decks"></label><label>Opponent's deck<input id="r-opp" value="${esc(opp.deck||'')}" list="decks"></label><label>Rating of my play<select id="r-rate"><option value="">–</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label></div>
- ${notesHtml({turning:A.poor[0]&&A.poor[0].turn?`Turn ${A.poor[0].turn}: ${A.poor[0].title}. `:''},'r-')}
- <p class="m">Leaks to track (failing checks are pre-selected):</p><div id="r-tags">${tagPicker(fails)}</div>
- <p><button class="btn pri" id="r-save">Add to journal</button> <span id="r-msg" class="m"></span></p></div>`;
- $('r-save').onclick=saveReview;$('rev').scrollIntoView({behavior:'smooth'})}
-function saveReview(){const {A,url}=CUR;const m=A.meta;const E=jl();const id='d:'+(m.id||('x'+Date.now()));const now=new Date().toISOString();const old=E[id];
- E[id]={id,kind:'duels',source:'replay-review',date:m.date||now,url:url||(m.rid?'https://duels.ink/r/'+m.rid:''),event:m.queue||'duels.ink',format:(m.queue||'').toLowerCase().includes('bo1')?'Best of 1':(m.queue||'').toLowerCase().includes('bo3')?'Best of 3':'duels.ink',
-  myDeck:$('r-my').value,oppDeck:$('r-opp').value,result:m.win==null?'':m.win?'W':'L',first:m.first,turns:m.turns,rating:$('r-rate').value,notes:readNotes('r-'),tags:pickedTags($('r-tags')),
-  checks:A.findings.filter(f=>f.kind!=='info').map(f=>({id:f.area,strategy:f.strategy,status:f.kind,title:f.title})),lore:m.finalLore,
-  analysis:{grade:A.grade,score:A.score,quad:A.quad,good:A.good.slice(0,6).map(f=>({title:f.title,evidence:f.evidence})),poor:A.poor.slice(0,8).map(f=>({title:f.title,evidence:f.evidence,fix:f.fix,strategy:f.strategy})),plan:A.plan,series:A.series.map(x=>[x.me,x.op])},createdAt:old?old.createdAt:now,updatedAt:now};
- js(E);$('r-msg').textContent='Saved. '+Object.keys(E).length+' entries in your journal.'}
-// find a game by link/id
-function idFrom(s){s=(s||'').trim();const m=s.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);if(m)return m[0];const t=s.match(/([A-Za-z0-9_-]{6,})\/?(?:[?#].*)?$/);return t?t[1]:null}
-const HELPER='https://earnest-lokum-eae0a7.netlify.app';
-function analyse(raw,meta,url){const A=analyzeGame(raw,meta||{},{LAD});if(!A){$('found').textContent='That file has no game events.';return null}showReview(A,url);return A}
+
+/* ---------- grading ---------- */
+const gradeOf=A=>({l:A.grade,s:A.score,p:A.poor.slice(0,3).map(f=>[f.title,f.strategy||'']),q:A.quad});
+
+/* ---------- ingest (files) ---------- */
+function parseCSV(text){const rows=[];let i=0,f='',r=[],q=false;while(i<text.length){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c;i++}
+ if(f.length||r.length){r.push(f);rows.push(r)}if(!rows.length)return[];const h=rows[0];return rows.slice(1).filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((x,k)=>[x,r[k]])))}
 async function gunzip(buf){const s=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(s).arrayBuffer()}
-$('find').onclick=async()=>{const raw=$('url').value.trim(),id=idFrom(raw);if(!id){$('found').textContent='Paste a replay link or a game id.';return}
- $('found').textContent='Looking…';$('rev').innerHTML='';
- // 1. your downloaded games on this device
- try{const hit=await LS.get(id);if(hit){$('found').textContent='Found in your downloaded games.';analyse(hit.raw,hit.meta,raw);return}}catch(e){}
- // 2. the replay helper
- if(/^[0-9a-f-]{36}$/i.test(id)){try{const r=await fetch(HELPER+'/.netlify/functions/replay?id='+id);if(!r.ok)throw new Error('status '+r.status);let b=await r.arrayBuffer();const u=new Uint8Array(b);if(u[0]===0x1f&&u[1]===0x8b)b=await gunzip(b);const o=JSON.parse(new TextDecoder().decode(b));$('found').textContent='Fetched from duels.ink.';analyse(o,{replay_id:id},raw);return}catch(e){$('found').innerHTML='The replay helper could not fetch this game ('+esc(e.message)+'). The game may be private or the link may be wrong. You can add the replay file below instead.';return}}
- $('found').innerHTML='That does not look like a replay link. Replay links look like https://duels.ink/r/… and the game id is a long code with dashes.'};
-$('url').addEventListener('keydown',e=>{if(e.key==='Enter')$('find').click()});
-async function docs(name,buf,out){const u=new Uint8Array(buf);if(u[0]===0x50&&u[1]===0x4b){const z=await JSZip.loadAsync(buf);for(const [n,f] of Object.entries(z.files)){if(!f.dir)await docs(n,await f.async('arraybuffer'),out)}return}
- if(u[0]===0x1f&&u[1]===0x8b)return docs(name,await gunzip(buf),out);try{out.push([name,JSON.parse(new TextDecoder().decode(buf))])}catch(e){}}
-async function takeFiles(files){$('fstatus').textContent='Reading…';const out=[];for(const f of files){try{await docs(f.name,await f.arrayBuffer(),out)}catch(e){}}
- const games=out.filter(([n,raw])=>raw&&(Array.isArray(raw)||raw.logs||raw.format));if(!games.length){$('fstatus').textContent='No game events found in that file.';return}
- if(games.length===1){$('fstatus').textContent='Loaded 1 game.';analyse(games[0][1],{},$('url').value.trim());return}
- $('fstatus').textContent=`Loaded ${games.length} games. Pick one:`;window.__g=games;$('pick').innerHTML='<div class="pk">'+games.slice(0,60).map(([n,raw],i)=>`<button class="btn" data-i="${i}">${esc(n.split('/').pop().replace(/\.(json|gz|logs|replay)+$/g,'').slice(0,13))}</button>`).join('')+'</div>';document.querySelectorAll('.pk [data-i]').forEach(b=>b.onclick=()=>analyse(window.__g[+b.dataset.i][1],{},''))}
-$('file').onchange=e=>takeFiles(e.target.files);const dz=$('drop');dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();takeFiles(e.dataTransfer.files)};
-// ---- in person
-let PG=[];function pgames(){$('p-games').innerHTML=PG.map((g,i)=>`<div class="gr"><b>Game ${i+1}</b><select data-i="${i}" data-k="seat"><option value="">seat?</option><option ${g.seat==='play'?'selected':''}>play</option><option ${g.seat==='draw'?'selected':''}>draw</option></select><select data-i="${i}" data-k="res"><option value="">result?</option><option ${g.res==='W'?'selected':''}>W</option><option ${g.res==='L'?'selected':''}>L</option></select><input data-i="${i}" data-k="my" type="number" min="0" max="25" placeholder="my lore" style="width:90px" value="${g.my??''}"><input data-i="${i}" data-k="op" type="number" min="0" max="25" placeholder="opp lore" style="width:90px" value="${g.op??''}"><input data-i="${i}" data-k="put" type="number" min="0" max="7" placeholder="put back" style="width:90px" value="${g.put??''}"></div>`).join('');
- document.querySelectorAll('#p-games [data-k]').forEach(e=>e.onchange=()=>{PG[+e.dataset.i][e.dataset.k]=e.value})}
+async function walk(name,buf,out){const u8=new Uint8Array(buf);
+ if(u8[0]===0x50&&u8[1]===0x4b){const z=await JSZip.loadAsync(buf);for(const [n,f] of Object.entries(z.files)){if(!f.dir)await walk(n,await f.async('arraybuffer'),out)}return}
+ if(u8[0]===0x1f&&u8[1]===0x8b)return walk(name.replace(/\.gz$/,''),await gunzip(buf),out);
+ const txt=new TextDecoder().decode(buf);
+ if(/\.csv$/i.test(name)||(/^[\w"]+,/.test(txt)&&txt.includes('\n')&&!/^\s*[\[{]/.test(txt))){out.csv.push(...parseCSV(txt));return}
+ try{out.json.push([name,JSON.parse(txt)])}catch(e){out.bad.push(name)}}
+function addGame(G,raw,meta,base){const g=parseGame(raw,meta);if(!g)return null;if(!g.id)g.id=base;
+ if(meta&&meta.opp_deck_colors)g.oc=meta.opp_deck_colors;
+ try{const A=analyzeGame(raw,meta||{},{LAD});if(A)g.gr=gradeOf(A)}catch(e){}
+ return g}
+async function ingest(files){const out={csv:[],json:[],bad:[]};const st=$('status');st.textContent='Reading files…';
+ for(const f of files){try{await walk(f.name,await f.arrayBuffer(),out)}catch(e){out.bad.push(f.name)}}
+ const byId={};out.csv.forEach(r=>{[r.gamelog_id,r.game_id,r.replay_id].filter(Boolean).forEach(k=>byId[k]=r)});
+ const G=loadG();let added=0,upd=0,skipped=0,i=0;
+ for(const [name,raw] of out.json){i++;if(i%25===0){st.textContent=`Grading games… ${i}/${out.json.length}`;await new Promise(r=>setTimeout(r))}
+  const base=name.split('/').pop().replace(/\.(json|gz|logs|replay)+$/i,'');
+  const meta=byId[base]||byId[raw&&(raw.gameId||raw.game_id)]||null;
+  const g=addGame(G,raw,meta,base);if(!g){skipped++;continue}
+  try{await LS.put(g.id,raw,meta||{},[base,meta&&meta.replay_id,meta&&meta.game_id,meta&&meta.gamelog_id])}catch(e){}
+  if(G[g.id]){if(!G[g.id].gr||(!G[g.id].oc&&g.oc)){G[g.id]=Object.assign(G[g.id],{gr:g.gr,oc:g.oc||G[g.id].oc});upd++}continue}
+  G[g.id]=g;added++}
+ // CSV only: fill opponent colours for games already stored
+ out.csv.forEach(r=>{const k=r.gamelog_id||r.game_id;if(k&&G[k]&&!G[k].oc&&r.opp_deck_colors){G[k].oc=r.opp_deck_colors;upd++}});
+ saveG(G);if(added||upd)showAdd(false);$('bgst').innerHTML=`Added ${added} game${added===1?'':'s'}${upd?`, updated ${upd}`:''}. ${Object.keys(G).length} in your journal.${skipped?` ${skipped} files had no game events (use the <b>Game logs</b> export).`:''}`;
+ route()}
+
+/* ---------- one game from a link ---------- */
+const HELPER='https://earnest-lokum-eae0a7.netlify.app';
+function idFrom(s){s=(s||'').trim();const m=s.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);return m?m[0]:null}
+async function byLink(){const raw=$('url').value.trim(),id=idFrom(raw),st=$('status');if(!id){st.textContent='Paste a duels.ink replay link (https://duels.ink/r/…).';return}
+ st.textContent='Looking…';const G=loadG();
+ const have=Object.values(G).find(g=>g.id===id||g.rid===id||g.gid===id);if(have){location.hash='#/g/'+encodeURIComponent(have.id);st.textContent='Already in your journal.';return}
+ try{const hit=await LS.get(id);let o,meta={replay_id:id};if(hit){o=hit.raw;meta=Object.assign(meta,hit.meta)}else{const r=await fetch(HELPER+'/.netlify/functions/replay?id='+id);if(!r.ok)throw new Error('status '+r.status);let b=await r.arrayBuffer();const u=new Uint8Array(b);if(u[0]===0x1f&&u[1]===0x8b)b=await gunzip(b);o=JSON.parse(new TextDecoder().decode(b))}
+  const g=addGame(G,o,meta,id);if(!g)throw new Error('no game events');g.rid=g.rid||id;try{await LS.put(g.id,o,meta,[id])}catch(e){}G[g.id]=g;saveG(G);st.textContent='Added and graded.';$('url').value='';location.hash='#/g/'+encodeURIComponent(g.id)}
+ catch(e){st.textContent='Could not fetch that game ('+e.message+'). It may be private; use Upload files instead.'}}
+
+/* ---------- backfill grades for games stored before grading existed ---------- */
+let BF=false;async function backfill(){if(BF)return;const G=loadG();const todo=Object.values(G).filter(g=>!g.gr&&g.nTurns>=2);if(!todo.length)return;BF=true;let n=0;
+ for(const g of todo){try{const hit=await LS.get(g.id);if(hit){const A=analyzeGame(hit.raw,hit.meta||{},{LAD});if(A)G[g.id].gr=gradeOf(A)}else G[g.id].gr={l:null}}catch(e){G[g.id].gr={l:null}}
+  if(++n%20===0){$('bgst').textContent=`Grading your earlier games… ${n}/${todo.length}`;saveG(G);await new Promise(r=>setTimeout(r,0))}}
+ saveG(G);$('bgst').textContent='';BF=false;route()}
+
+/* ---------- unified rows ---------- */
+function rows(){const G=Object.values(loadG()),J=jl(),used=new Set();const per=$('pf').value,ff=$('ff').value;const cut=per==='all'?'':new Date(Date.now()-(+per)*864e5).toISOString();
+ const R=[];
+ G.forEach(g=>{if(g.nTurns<2)return;const fmt=/bo1/i.test(g.queue||'')?'bo1':/bo3/i.test(g.queue||'')?'bo3':'bo1';const j=J['d:'+g.id]||(g.gid&&J['d:'+g.gid]);if(j)used.add(j.id);
+  const a=archBy(g.myA),o=archBy(g.opA);const col=inksOf(g.deck&&g.deck.col).length?inksOf(g.deck&&g.deck.col):a?a.colors:[];const oc=inksOf(g.oc).length?inksOf(g.oc):o?o.colors:[];
+  const lst=g.deck&&g.deck.list?Object.keys(g.deck.list).sort().map(k=>k+':'+g.deck.list[k]).join(','):'';
+  R.push({id:g.id,src:'duels',date:g.date,win:g.win,first:g.first,fmt,col,oc,my:a?a.name:inkName(col),opp:o?o.name:oc.length?inkName(oc):'Unknown deck',
+   list:(g.deck&&g.deck.id)||(lst?'h'+hash(lst):'a:'+(g.myA||inkName(col))),gr:g.gr&&g.gr.l?g.gr:null,j,g})});
+ Object.values(J).forEach(e=>{if(used.has(e.id)||e.kind==='research')return;if(e.kind==='duels'&&!e.analysis)return;
+  const a=archByName(e.myDeck),o=archByName(e.oppDeck);const col=a?a.colors:inksOf(e.myDeck),oc=o?o.colors:inksOf(e.oppDeck);
+  const fmt=e.kind==='in-person'?'ip':/1/.test(e.format||'')?'bo1':'bo3';
+  R.push({id:e.id,src:e.kind==='in-person'?'ip':'entry',date:e.date,win:e.result==='W'?true:e.result==='L'?false:null,first:e.first,fmt,col,oc,my:a?a.name:(e.myDeck||'Unknown deck'),opp:o?o.name:(e.oppDeck||'Unknown deck'),
+   list:'n:'+(e.myDeck||'').toLowerCase(),gr:e.analysis?{l:e.analysis.grade,s:+String(e.analysis.score).replace(/\D/g,'')||null,p:(e.analysis.poor||[]).slice(0,3).map(f=>[f.title,f.strategy||''])}:null,j:e})});
+ return R.filter(r=>(!cut||String(r.date)>=cut)&&(ff==='all'||r.fmt===ff)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
+const ORGS={ink:{n:'Ink colors',k:r=>inkName(r.col),c:r=>r.col},arch:{n:'Deck',k:r=>r.my,c:r=>r.col},list:{n:'My lists',k:r=>r.list,c:r=>r.col},opp:{n:'Opponent',k:r=>r.opp,c:r=>r.oc}};
+function chapters(R,org){const O=ORGS[org],M={};R.forEach(r=>{const k=O.k(r);(M[k]=M[k]||{key:k,rows:[],col:O.c(r)}).rows.push(r)});
+ const C=Object.values(M);if(org==='list'){const byArch={};C.forEach(c=>{const a=c.rows[0].my;(byArch[a]=byArch[a]||[]).push(c)});
+  Object.values(byArch).forEach(v=>{v.sort((a,b)=>String(b.rows[0].date).localeCompare(String(a.rows[0].date)));v.forEach((c,i)=>{const first=c.rows[c.rows.length-1].date,last=c.rows[0].date;c.title=c.rows[0].my+(v.length>1?` · list ${v.length-i}`:'');c.sub=`${dfmt(first)} – ${dfmt(last)}`})})}
+ C.forEach(c=>{c.title=c.title||c.key;c.st=stats(c.rows)});return C.sort((a,b)=>b.rows.length-a.rows.length)}
+function wr(a){const k=a.filter(r=>r.win!=null),w=k.filter(r=>r.win).length;return{n:k.length,w,l:k.length-w,p:k.length?100*w/k.length:null}}
+const pc=x=>x.p==null?'–':Math.round(x.p)+'%';
+function stats(R){const sc=R.filter(r=>r.gr&&r.gr.s!=null).map(r=>r.gr.s);const avg=sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null;
+ const lk={};R.forEach(r=>{(r.gr&&r.gr.p||[]).forEach(([t,s])=>{if(s)(lk[s]=lk[s]||[]).push(r)});(r.j&&r.j.tags||[]).forEach(s=>{if(!(lk[s]||[]).includes(r))(lk[s]=lk[s]||[]).push(r)})});
+ const leaks=Object.entries(lk).sort((a,b)=>b[1].length-a[1].length);
+ return{all:wr(R),otp:wr(R.filter(r=>r.first===true)),otd:wr(R.filter(r=>r.first===false)),avg,gl:letter(avg),leaks,last:R[0]&&R[0].date}}
+
+/* ---------- views ---------- */
+function setOrg(o){ORG=o;localStorage.setItem('j-org',o);document.querySelectorAll('#org button').forEach(b=>b.classList.toggle('on',b.dataset.o===o))}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const R=rows();
+ const m1=h.match(/^\/c\/(\w+)\/(.*)$/),m2=h.match(/^\/g\/(.*)$/);
+ if(m1){setOrg(m1[1]);return chapter(R,m1[1],m1[2])}
+ if(m2)return page(R,m2[1]);return contents(R)}
+function worstLeak(R){const lk={};R.forEach(r=>{const s=new Set([...(r.gr&&r.gr.p||[]).map(p=>p[1]),...(r.j&&r.j.tags||[])].filter(Boolean));s.forEach(k=>(lk[k]=lk[k]||new Set()).add(r))});
+ let best=null;const OUTC=new Set(['lore-race','review-why','turning-point','tilt']);Object.entries(lk).forEach(([k,set])=>{if(OUTC.has(k))return;const w=wr([...set]),o=wr(R.filter(r=>!set.has(r)));if(w.n<3||o.n<3)return;const imp=w.n*(o.p-w.p);if(imp>0&&(!best||imp>best.imp))best={k,w,o,imp}});return best}
+function focusBox(R){const b=worstLeak(R);if(!b)return'';const p=pbOf(b.k);
+ return`<div class="focus"><b>Work on: ${esc(p?p.title:b.k)}</b><p>In the ${b.w.n} games where this came up you won ${pc(b.w)}, against ${pc(b.o)} in the others.${p&&p.drill?' '+esc(p.drill):''}</p>${p?`<p><a href="playbook.html#${p.id}">Playbook entry</a></p>`:''}</div>`}
+const MT=[['mull','Mulligan','mull-curve'],['seq','Sequencing','sequence'],['role','Race or control','role'],['read','Reading the opponent','read-opp'],['mental','Mental game','tilt'],['none','No real mistake','']];
+function mtBox(R){const c={};R.forEach(r=>((r.j&&r.j.notes&&r.j.notes.mt)||[]).forEach(k=>c[k]=(c[k]||0)+1));const t=Object.entries(c).filter(([k])=>k!=='none').sort((a,b)=>b[1]-a[1]);if(!t.length)return'';
+ return`<p class="m" style="margin:8px 0">Your mistake tags: ${t.map(([k,v])=>`<span class="lk">${esc((MT.find(m=>m[0]===k)||[,k])[1])} ${v}</span>`).join('')}</p>`}
+function tiltBox(R){const t=R.filter(r=>r.win!=null).slice(0,3);if(t.length<2||t[0].win!==false||t[1].win!==false)return'';const h=(Date.now()-new Date(t[0].date))/36e5;if(!(h<4))return'';
+ return`<div class="focus" style="background:#fde9e4;border-color:#f0b9ab"><b>${t[2]&&t[2].win===false?'Three':'Two'} losses in a row today</b><p>Take 15 minutes away before the next game. Then pick one thing from the last game to try.</p></div>`}
+function kpis(st){return`<div class="kpis"><div><b>${pc(st.all)}</b><span>${st.all.w}-${st.all.l}</span></div><div><b class="up">${pc(st.otp)}</b><span>On the play</span></div><div><b class="dn">${pc(st.otd)}</b><span>On the draw</span></div><div><b>${st.gl||'–'}</b><span>Avg grade${st.avg!=null?' ('+Math.round(st.avg)+')':''}</span></div></div>`}
+function contents(R){const bk=$('bk');
+ if(!R.length){bk.innerHTML=`<div class="empty"><div class="ttl">Your journal is empty</div><p class="m">Tap <b>+ Add games</b> and drop your duels.ink game-logs ZIP. Every game is graded and filed by deck.</p></div>`;if(!Object.keys(loadG()).length)showAdd(true);return}
+ const st=stats(R),C=chapters(R,ORG);
+ bk.innerHTML=`<div class="runh"><span></span><span class="mid">Contents · by ${ORGS[ORG].n.toLowerCase()}</span><span></span></div>
+ <div class="ttl">My games</div><p class="m">${R.length} games · last played ${dfmt(st.last)}</p>${kpis(st)}${tiltBox(R)}${focusBox(R)}
+ <h2>Chapters</h2><ol class="toc">${C.map((c,i)=>`<li><a href="#/c/${ORG}/${encodeURIComponent(c.key)}"><span class="sp" style="background:${spineBg(c.col)}"></span><span class="t"><b>${esc(c.title)}</b><span>${c.rows.length} game${c.rows.length===1?'':'s'}${c.sub?' · '+esc(c.sub):' · last '+dfmt(c.st.last)}${(b=>b?' · '+esc((pbOf(b.k)||{}).title||''):'')(worstLeak(c.rows))}</span></span><span class="r"><b>${pc(c.st.all)}</b><br><span>${c.st.all.w}-${c.st.all.l} · ${pc(c.st.otp)} / ${pc(c.st.otd)}</span></span>${gb(c.st.gl,'Average grade')}</a></li>`).join('')}</ol>
+ <div class="folio">— i —</div>`}
+let CF={res:'',seat:'',opp:''},SHOW=15;
+function chapter(R,org,key){$('bk').classList.remove('mall');const C=chapters(R,org),c=C.find(x=>x.key===key);const bk=$('bk');if(!c){location.hash='';return}
+ sessionStorage.setItem('j-ctx',JSON.stringify({org,key,ids:c.rows.map(r=>r.id)}));
+ const ci=C.indexOf(c),prev=C[ci-1],next=C[ci+1];const st=c.st;const duels=c.rows.filter(r=>r.src==='duels').map(r=>r.g);
+ // matchups (or my decks, when the chapter is an opponent)
+ const mk=org==='opp'?(r=>r.my):(r=>r.opp);const MU={};c.rows.forEach(r=>{(MU[mk(r)]=MU[mk(r)]||[]).push(r)});
+ const mrows=Object.entries(MU).sort((a,b)=>b[1].length-a[1].length).map(([k,v],ix)=>{const w=wr(v);const lw=org==='opp'?null:ladderWR(v,k);return`<tr data-mu="${esc(k)}" style="cursor:pointer" class="${ix>=8?'mx':''}"><td>${esc(k)}</td><td>${w.w}-${w.l}</td><td class="${w.p>=55?'up':w.p!=null&&w.p<45?'dn':''}">${pc(w)}</td><td class="dt">${pc(wr(v.filter(r=>r.first)))} / ${pc(wr(v.filter(r=>r.first===false)))}</td><td class="dt">${lw==null?'–':Math.round(lw)+'%'}</td></tr>`}).join('');
+ const P=c.rows.filter(r=>(!CF.res||(CF.res==='W'?r.win===true:r.win===false))&&(!CF.seat||(CF.seat==='p'?r.first===true:r.first===false))&&(!CF.opp||mk(r)===CF.opp));
+ const ins=duels.length>=6?insightsFor(duels):[];
+ bk.innerHTML=`<div class="runh"><a href="${prev?`#/c/${org}/${encodeURIComponent(prev.key)}`:'#'}" class="${prev?'':'off'}">‹</a><span class="mid"><a href="#" style="background:none;padding:0;font-weight:400;font-style:italic">Contents</a> · chapter ${ci+1} of ${C.length}</span><a href="${next?`#/c/${org}/${encodeURIComponent(next.key)}`:'#'}" class="${next?'':'off'}">›</a></div>
+ <div class="ttl"><span class="spine" style="background:${spineBg(c.col)}"></span>${esc(c.title)}</div><p class="m">${c.rows.length} games${c.sub?' · '+esc(c.sub):''} · last ${dfmt(st.last)}</p>
+ ${kpis(st)}${spark(c.rows)}${focusBox(c.rows)}${mtBox(c.rows)}
+ ${ins.length?`<h2>What to work on</h2>${ins.slice(0,6).map((x,i)=>`<div class="ins ${i>1?'dt':''}"><i>${i+1}</i><p>${x[1]}</p></div>`).join('')}`:''}
+ <h2>${org==='opp'?'With my decks':'Matchups'}</h2><table class="nw"><tr><th>${org==='opp'?'My deck':'Opponent'}</th><th>W-L</th><th>Win</th><th class="dt">Play / draw</th><th class="dt">Ladder</th></tr>${mrows}</table>${Object.keys(MU).length>8?`<p><button class="btn" id="mall">All ${Object.keys(MU).length}</button></p>`:''}
+ <h2>Games <span class="m" style="font:14px system-ui">${P.length}</span></h2>
+ <div class="chips2"><button data-f="res" data-v="" class="${!CF.res?'on':''}">All</button><button data-f="res" data-v="W" class="${CF.res==='W'?'on':''}">Wins</button><button data-f="res" data-v="L" class="${CF.res==='L'?'on':''}">Losses</button><button data-f="seat" data-v="${CF.seat==='p'?'':'p'}" class="${CF.seat==='p'?'on':''}">On the play</button><button data-f="seat" data-v="${CF.seat==='d'?'':'d'}" class="${CF.seat==='d'?'on':''}">On the draw</button>${CF.opp?`<button data-f="opp" data-v="" class="on">${esc(CF.opp)} ✕</button>`:''}</div>
+ <div class="pages">${P.slice(0,SHOW).map(r=>pageRow(r,org)).join('')||'<p class="m">No games match.</p>'}</div>${P.length>SHOW?`<p><button class="btn" id="more">Show more</button></p>`:''}
+ ${org==='list'||org==='arch'?deckCards(duels):''}
+ <div class="folio">— ${ci+1} —</div>`;
+ bk.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{CF[b.dataset.f]=b.dataset.v;route()});
+ bk.querySelectorAll('[data-mu]').forEach(t=>t.onclick=()=>{CF.opp=CF.opp===t.dataset.mu?'':t.dataset.mu;route();setTimeout(()=>bk.querySelector('.pages').scrollIntoView({behavior:'smooth',block:'start'}),0)});
+ if($('mall'))$('mall').onclick=()=>{bk.classList.add('mall');$('mall').remove()};if($('more'))$('more').onclick=()=>{SHOW+=30;route()}}
+function pageRow(r,org){const lk=r.gr&&r.gr.p&&r.gr.p[0];const n=r.j&&r.j.notes&&(r.j.notes.turning||r.j.notes.next);
+ return`<a href="#/g/${encodeURIComponent(r.id)}">${gb(r.gr&&r.gr.l,r.gr?'Grade '+r.gr.l:'Not graded')}<span><span class="w ${r.win?'up':r.win===false?'dn':''}">${r.win?'W':r.win===false?'L':'·'}</span> vs ${esc(org==='opp'?r.my:r.opp)}<small class="m">${dfmt(r.date)} · ${r.first?'on the play':r.first===false?'on the draw':''}${r.src==='ip'?' · in person':''}${lk?' · '+esc(lk[0]):''}${n?' · ✎':''}</small></span><span class="m">›</span></a>`}
+function spark(R){const S=R.filter(r=>r.gr&&r.gr.s!=null).slice(0,30).reverse();if(S.length<5)return'';const W=320,H=60,x=i=>6+(W-12)*i/(S.length-1),y=v=>H-6-(H-12)*Math.max(0,Math.min(100,v))/100;
+ const roll=S.map((_,i)=>{const w=S.slice(Math.max(0,i-4),i+1);return w.reduce((a,r)=>a+r.gr.s,0)/w.length});
+ return`<p class="m" style="margin:4px 0 2px">Grade trend (last ${S.length} graded games)</p><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--pg2);border:1px solid var(--rule);border-radius:10px">${[55,70,85].map(v=>`<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e6dcc8"/><text x="${W-4}" y="${y(v)-2}" font-size="8" fill="#a3967f" text-anchor="end">${letter(v)}</text>`).join('')}${S.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r.gr.s)}" r="2.5" fill="${r.win?'#16794b':'#b3261e'}" opacity=".55"/>`).join('')}<path d="${roll.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')}" fill="none" stroke="#2f3b36" stroke-width="2"/></svg>`}
+function ladderWR(v,oppName){const g=v.find(r=>r.g);if(!g)return null;const q=g.fmt==='bo1'?'bo1':'bo3';const L=LAD[q];if(!L)return null;const me=g.g.myA;const i=L.decks.findIndex(d=>d.slug===me);const j=L.top12.indexOf(oppName);if(i<0||j<0)return null;return L.mat[i][j]}
+function deckCards(G){const lg=G.find(g=>g.deck&&g.deck.list&&Object.keys(g.deck.list).length);if(!lg||G.length<8)return'';const sn=G.map(g=>new Set(g.seen||[]));
+ const R=Object.entries(lg.deck.list).map(([id,n])=>{const ci=info(id);const a=G.filter((g,i)=>sn[i].has(id)&&g.win!=null),w=a.filter(g=>g.win).length;return{n,name:ci[0],cost:ci[1],g:a.length,p:a.length?100*w/a.length:null}}).sort((a,b)=>a.cost-b.cost||a.name.localeCompare(b.name));
+ return`<details class="acc dt" style="margin-top:18px"><summary>Decklist and how each card did</summary><div class="ab"><table class="nw"><tr><th></th><th>Card</th><th>Cost</th><th>Seen in</th><th>Win when seen</th></tr>${R.map(r=>`<tr><td>${r.n}</td><td>${esc(r.name)}</td><td>${r.cost}</td><td>${r.g}</td><td>${r.g>=5?Math.round(r.p)+'%':'<span class="m">few games</span>'}</td></tr>`).join('')}</table><p class="m">Newest list in this chapter.</p></div></details>`}
+
+/* ---------- patterns across games (from the old Replay coach) ---------- */
+function insightsFor(A){const out=[];const add=(s,t)=>out.push([s,t]);const W=a=>{const k=a.filter(g=>g.win!=null);return{n:k.length,w:k.filter(g=>g.win).length,p:k.length?100*k.filter(g=>g.win).length/k.length:null}};
+ const F=x=>x.n?`${Math.round(x.p)}% (${x.w}-${x.n-x.w})`:'–';const split=(arr,f)=>{const y=arr.filter(f),n=arr.filter(g=>!f(g));return{y:W(y),n:W(n),ny:y.length}};
+ const gap=s=>s.y.n>=6&&s.n.n>=6?(s.n.p-s.y.p)*Math.min(1,Math.sqrt(Math.min(s.y.n,s.n.n)/30)):0;
+ let s=split(A,g=>g.t.slice(0,5).some(t=>t.ink===0&&t.av<8));if(s.ny>=6)add(gap(s),`You skipped an ink drop in the first five turns in ${Math.round(100*s.ny/A.length)}% of games. Win rate then ${F(s.y)}, otherwise ${F(s.n)}.`);
+ s=split(A,g=>[1,2].some(i=>g.t[i]&&g.t[i].av>=i+1&&g.t[i].pl.length===0));if(s.ny>=6)add(gap(s),`No play on turn 2 or 3 in ${Math.round(100*s.ny/A.length)}% of games even with the ink for one. Win rate then ${F(s.y)}, otherwise ${F(s.n)}.`);
+ const MT=A.filter(g=>g.mull&&g.mull.n!=null);if(MT.length>=12){const av=MT.reduce((x,g)=>x+g.mull.n,0)/MT.length;const lo=W(MT.filter(g=>g.mull.n<=3)),hi=W(MT.filter(g=>g.mull.n>=5));add(hi.n>=6&&lo.n>=6?Math.abs(hi.p-lo.p):1,`You put back ${av.toFixed(1)} cards on average (ladder about 3.9). Put back 0–3: ${F(lo)}; 5+: ${F(hi)}.`)}
+ const CC=A.filter(g=>g.conceded==='me');if(CC.length>=3){const close=CC.filter(g=>g.fl&&g.fl[0]>=g.fl[1]-3).length;add(CC.length/A.length*20,`You conceded ${CC.length} of ${A.length} games; ${close} of them were within 3 lore. Play on when it is close.`)}
+ const otp=W(A.filter(g=>g.first)),otd=W(A.filter(g=>!g.first));if(otp.n>=6&&otd.n>=6)add(Math.abs(otp.p-otd.p)/2,`On the play ${F(otp)}; on the draw ${F(otd)}.${otd.p<otp.p-15?' Your draw games are the place to study.':''}`);
+ const L5=A.filter(g=>g.t[4]);s=split(L5,g=>g.t[4].lo<g.t[4].ol);if(s.ny>=6)add(gap(s),`Behind on lore after your turn 5 in ${Math.round(100*s.ny/L5.length)}% of games: ${F(s.y)} then, ${F(s.n)} when level or ahead.`);
+ const E=A.map(g=>{const ts=g.t.slice(2,7).filter(t=>t.av>=3);return ts.length?{g,e:ts.reduce((a,t)=>a+Math.min(1,t.sp/t.av),0)/ts.length}:null}).filter(Boolean);
+ if(E.length>=10){const av=E.reduce((a,x)=>a+x.e,0)/E.length;const hi=W(E.filter(x=>x.e>=av).map(x=>x.g)),lo=W(E.filter(x=>x.e<av).map(x=>x.g));add(hi.n>=6&&lo.n>=6?hi.p-lo.p:0,`You use ${Math.round(100*av)}% of your ink on turns 3–7. Above that: ${F(hi)}; below: ${F(lo)}.`)}
+ return out.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))}
+
+/* ---------- a game page ---------- */
+async function page(R,id){const bk=$('bk');const r=R.find(x=>x.id===id);const ctx=JSON.parse(sessionStorage.getItem('j-ctx')||'null');
+ let ids=ctx&&ctx.ids&&ctx.ids.includes(id)?ctx.ids:R.map(x=>x.id);const i=ids.indexOf(id),pv=ids[i-1],nx=ids[i+1];
+ const back=ctx&&ctx.ids.includes(id)?`#/c/${ctx.org}/${encodeURIComponent(ctx.key)}`:'#';const backName=ctx&&ctx.ids.includes(id)?(chapters(R,ctx.org).find(c=>c.key===ctx.key)||{}).title||'Chapter':'Contents';
+ const head=`<div class="runh"><a href="${pv?'#/g/'+encodeURIComponent(pv):'#'}" class="${pv?'':'off'}">‹</a><span class="mid"><a href="${back}" style="background:none;padding:0;font-weight:400;font-style:italic">${esc(backName)}</a> · page ${i+1} of ${ids.length}</span><a href="${nx?'#/g/'+encodeURIComponent(nx):'#'}" class="${nx?'':'off'}">›</a></div>`;
+ if(!r){bk.innerHTML=head+'<p class="m">This game is outside the current filters. Set the period to All time.</p>';return}
+ const J=jl();const jid=r.j?r.j.id:(r.src==='duels'?'d:'+r.id:r.id);const e=J[jid]||{};const n=e.notes||{};
+ let A=null;if(r.src==='duels'){bk.innerHTML=head+'<p class="m">Opening the game…</p>';try{const hit=await LS.get(r.g.id)||(r.g.rid&&await LS.get(r.g.rid));if(hit)A=analyzeGame(hit.raw,hit.meta||{},{LAD})}catch(err){}}
+ const sv=r.src==='entry'?e.analysis:null;
+ const grade=A?A.grade:r.gr&&r.gr.l;const score=A?A.score:r.gr&&r.gr.s;
+ const tags=e.tags||(A?[...new Set(A.poor.map(f=>f.strategy).filter(Boolean))].slice(0,3):(r.gr&&r.gr.p||[]).map(p=>p[1]).filter(Boolean));
+ const rid=r.g&&r.g.rid||(e.url&&idFrom(e.url));
+ let body='';
+ if(A){const fdh=(f)=>{const p=pbOf(f.strategy);return`<div class="fd ${f.kind}"><b>${esc(f.title)}</b>${f.turn?`<span class="tn">turn ${f.turn}</span>`:''}${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}<details class="dt"><summary>Evidence</summary><p>${esc(f.evidence)}</p></details>${p?`<a style="font-size:12.5px" href="playbook.html#${p.id}">${esc(p.title)}</a>`:''}</div>`};
+  const plan=A.plan.map((x,k)=>{const p=pbOf(x.strategy);return`<div class="pl3"><span class="n">${k+1}</span><div><b>${esc(x.title)}</b><p>${esc(x.fix)}</p><p class="m">Ask yourself: ${esc(x.question)}</p>${p&&p.drill?`<p class="dr">Practice: ${esc(p.drill)}</p>`:''}</div></div>`}).join('');
+  const opp=A.opp;const rounds=A.rounds.map(x=>`<details class="rd ${x.own?'own':'opp'} ${x.flags}"><summary><b>${x.own?'You':'Opp'}</b> turn ${x.k}<span class="lore">${x.lore||''}</span><span class="ink">${x.avail||0} ink${x.own?', spent '+x.spent:''}</span></summary><ul>${x.lines.length?x.lines.map(l=>`<li>${esc(l)}</li>`).join(''):'<li class="m">No plays.</li>'}</ul></details>`).join('');
+  body=`<p style="font-size:15.5px;margin:12px 0">${esc(A.quad)}</p>
+  <details class="acc" open><summary>What went poorly<span class="ct">${A.poor.length}</span></summary><div class="ab">${A.poor.slice(0,8).map(fdh).join('')||'<p class="m">No clear mistakes found.</p>'}</div></details>
+  <details class="acc" open><summary>How to improve<span class="ct">${A.plan.length}</span></summary><div class="ab">${plan||'<p class="m">Nothing urgent.</p>'}</div></details>
+  <details class="acc"><summary>What went well<span class="ct">${A.good.length}</span></summary><div class="ab">${A.good.slice(0,6).map(fdh).join('')||'<p class="m">Nothing stood out.</p>'}</div></details>
+  <details class="acc"><summary>Lore race</summary><div class="ab">${lore(A.series)}</div></details>
+  <details class="acc"><summary>Opening hand</summary><div class="ab">${A.mull?`<p><b>Your seven:</b> ${A.initial.map(esc).join('; ')}</p>${A.mull.n?`<p><b>Put back ${A.mull.n}:</b> ${A.mull.toss.map(esc).join('; ')}</p><p><b>Drew:</b> ${A.mull.drawn.map(esc).join('; ')}</p>`:'<p>You kept all seven.</p>'}`:'<p class="m">Not in this log.</p>'}</div></details>
+  <details class="acc dt"><summary>Opponent</summary><div class="ab"><p>${opp.name?'Player: '+esc(opp.name)+'. ':''}${opp.mull!=null?`They put back ${opp.mull}. `:''}${A.ladWR!=null?`Ladder: ${A.ladWR.toFixed(0)}% for your deck.`:''}</p>${opp.cards.map(c=>`<span class="chip">T${c.turn} ${esc(c.name)} · ${c.cost}</span>`).join('')}</div></details>
+  <details class="acc dt"><summary>Turn by turn</summary><div class="ab">${rounds}</div></details>`}
+ else if(sv){body=`<p>${esc(sv.quad||'')}</p>${(sv.poor||[]).map(f=>`<div class="fd bad"><b>${esc(f.title)}</b>${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}</div>`).join('')}${(sv.good||[]).map(f=>`<div class="fd good"><b>${esc(f.title)}</b></div>`).join('')}`}
+ else if(r.src==='ip'){body=`<p>${esc(e.event||'')} · ${esc(e.format||'')}${e.score?' · '+esc(e.score):''}</p>${(e.games||[]).map((x,k)=>`<p>Game ${k+1}: ${esc(x.res||'?')} ${x.seat?'on the '+esc(x.seat):''}${x.my!=null&&x.my!==''?` · lore ${esc(x.my)}–${esc(x.op)}`:''}</p>`).join('')}${(e.checks||[]).map(c=>`<div class="fd ${c.status}"><b>${esc(c.title)}</b></div>`).join('')}`}
+ else if(r.gr&&r.gr.p){body=`<p class="m">The full game log is not on this device. Add the game-logs ZIP again to see the whole review.</p>${r.gr.p.map(p=>`<div class="fd bad"><b>${esc(p[0])}</b></div>`).join('')}`}
+ else body='<p class="m">The game log is not on this device, so it cannot be graded. Add the game-logs ZIP again.</p>';
+ const fl=A?A.meta.finalLore:r.g&&r.g.fl;
+ bk.innerHTML=head+`<div class="ghd">${gb(grade,'Grade')}<div><div class="wl ${r.win?'up':r.win===false?'dn':''}">${r.win?'Win':r.win===false?'Loss':'Result unknown'}</div><div><span class="spine" style="background:${spineBg(r.col)};height:16px;width:7px"></span>${esc(r.my)} vs ${esc(r.opp)}</div><div class="m">${dfmt(r.date)} · ${r.first?'on the play':r.first===false?'on the draw':''}${A?` · ${A.meta.turns} turns`:''}${fl?` · lore ${fl[0]}–${fl[1]}`:''}${score!=null?` · score ${score}`:''}${rid?` · <a href="https://duels.ink/r/${esc(rid)}" target="_blank" rel="noopener">replay</a>`:''}</div></div></div>
+ ${A&&A.poor[0]?`<div class="focus"><b>Biggest thing to fix: ${esc(A.poor[0].title)}</b>${A.poor[0].fix?`<p>${esc(A.poor[0].fix)}</p>`:''}</div>`:''}
+ ${body}
+ <h2>Reflect <span id="svd" class="sv"></span></h2>
+ <p class="m" style="margin-top:0">Assume there was a way to win. Do not blame the cards.</p>
+ <span class="lbl">Pivotal moment: what decided the game, and what would you change?</span><textarea id="n-t" rows="2">${esc(n.turning||'')}</textarea>
+ <span class="lbl">Main mistake type</span><div class="chips2" id="n-mt">${MT.map(m=>`<button data-k="${m[0]}" class="${(n.mt||[]).includes(m[0])?'on':''}">${m[1]}</button>`).join('')}</div>
+ <span class="lbl">Was I the race or the control?</span><select id="n-role">${['','race (I was faster)','control (I was slower)','not sure'].map(x=>`<option ${x===(n.role||'')?'selected':''}>${x}</option>`).join('')}</select>
+ <div class="dt"><span class="lbl">The opponent's best or worst play, and why they chose it</span><textarea id="n-o" rows="2">${esc(n.opp||'')}</textarea></div>
+ <span class="lbl">Try next time</span><textarea id="n-n" rows="2">${esc(n.next||'')}</textarea>
+ <span class="lbl">How well did I play?</span><div class="stars" id="stars">${[1,2,3,4,5].map(k=>`<button data-r="${k}" class="${+e.rating>=k?'on':''}" aria-label="${k} of 5">★</button>`).join('')}</div>
+ <span class="lbl">How I felt</span><select id="n-s">${['','calm','focused','tired','rushed','tilted'].map(s=>`<option ${s===(n.state||'')?'selected':''}>${s}</option>`).join('')}</select>
+ <span class="lbl">Leaks</span><div class="tagpick" id="n-tags">${PB.map(p=>`<label><input type="checkbox" value="${p.id}" ${tags.includes(p.id)?'checked':''}>${esc(p.title)}</label>`).join('')}</div>
+ ${r.src!=='duels'?`<p style="margin-top:16px"><button class="btn" id="del">Delete this page</button></p>`:''}
+ <div class="folio">— ${i+1} —</div>`;
+ const save=(patch)=>{const J=jl();const base=J[jid]||{id:jid,kind:'duels',source:'journal',gid:r.id,date:r.date,myDeck:r.my,oppDeck:r.opp,result:r.win==null?'':r.win?'W':'L',first:r.first,createdAt:new Date().toISOString()};
+  base.notes=Object.assign(base.notes||{},patch.notes||{});if(patch.rating!=null)base.rating=patch.rating;base.tags=patch.tags||base.tags||[...bk.querySelectorAll('#n-tags input:checked')].map(x=>x.value);base.updatedAt=new Date().toISOString();J[jid]=base;js(J);$('svd').textContent='Saved'};
+ $('n-t').onchange=()=>save({notes:{turning:$('n-t').value}});$('n-n').onchange=()=>save({notes:{next:$('n-n').value}});$('n-o').onchange=()=>save({notes:{opp:$('n-o').value}});$('n-role').onchange=()=>save({notes:{role:$('n-role').value}});
+ bk.querySelectorAll('#n-mt button').forEach(b=>b.onclick=()=>{b.classList.toggle('on');const mt=[...bk.querySelectorAll('#n-mt button.on')].map(x=>x.dataset.k);MT.forEach(m=>{if(m[2]){const box=bk.querySelector(`#n-tags input[value="${m[2]}"]`);if(box&&mt.includes(m[0]))box.checked=true}});save({notes:{mt},tags:[...bk.querySelectorAll('#n-tags input:checked')].map(x=>x.value)})});$('n-s').onchange=()=>save({notes:{state:$('n-s').value}});
+ bk.querySelectorAll('#n-tags input').forEach(x=>x.onchange=()=>save({tags:[...bk.querySelectorAll('#n-tags input:checked')].map(y=>y.value)}));
+ bk.querySelectorAll('#stars button').forEach(b=>b.onclick=()=>{bk.querySelectorAll('#stars button').forEach(x=>x.classList.toggle('on',+x.dataset.r<=+b.dataset.r));save({rating:b.dataset.r})});
+ if($('del'))$('del').onclick=()=>{if(confirm('Delete this page?')){const J=jl();delete J[jid];js(J);location.hash=back}};
+ window.scrollTo({top:$('bk').offsetTop-70})}
+function lore(S){if(!S||S.length<3)return'<p class="m">Not enough turns.</p>';const W=320,H=150,P=20,mx=Math.max(20,...S.map(x=>Math.max(x.me,x.op))),x=i=>P+(W-P-8)*i/(S.length-1),y=v=>H-14-(H-26)*v/mx;
+ const ln=k=>S.map((s,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(s[k]).toFixed(1)).join('');
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${[0,5,10,15,20].map(v=>`<line x1="${P}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="#e2d8c4"/><text x="2" y="${y(v)+3}" font-size="8" fill="#9a8d76">${v}</text>`).join('')}<path d="${ln('op')}" fill="none" stroke="#b3261e" stroke-width="2"/><path d="${ln('me')}" fill="none" stroke="#0d6b55" stroke-width="2.6"/></svg><p class="m"><span style="color:#0d6b55">■</span> You <span style="color:#b3261e">■</span> Opponent</p>`}
+
+/* ---------- add panel ---------- */
+function showAdd(on){$('add').hidden=!on;$('addb').textContent=on?'Close':'+ Add games'}
+$('addb').onclick=()=>showAdd($('add').hidden);
+document.querySelectorAll('#at button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#at button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ap').forEach(s=>s.hidden=s.id!==b.dataset.a)});
+$('file').onchange=e=>ingest(e.target.files);const dz=$('drop');dz.ondragover=e=>e.preventDefault();dz.ondrop=e=>{e.preventDefault();ingest(e.dataTransfer.files)};
+$('find').onclick=byLink;$('url').addEventListener('keydown',e=>{if(e.key==='Enter')byLink()});
+const SELF=[['ink','ink-curve','Inked every turn I could (first 5 turns)'],['curve','tempo-curve','Used my ink on turns 2 and 3'],['mull','mull-ink','Mulligan was sound'],['race','lore-race','Did the race math from turn 4'],['quest','quest-safe','Quested only when ahead or safe']];
+let PG=[{}];function pgames(){$('p-games').innerHTML=PG.map((g,i)=>`<div class="gr"><b>Game ${i+1}</b><select data-i="${i}" data-k="seat"><option value="">seat</option><option ${g.seat==='play'?'selected':''}>play</option><option ${g.seat==='draw'?'selected':''}>draw</option></select><select data-i="${i}" data-k="res"><option value="">result</option><option ${g.res==='W'?'selected':''}>W</option><option ${g.res==='L'?'selected':''}>L</option></select></div>`).join('');
+ document.querySelectorAll('#p-games [data-k]').forEach(x=>x.onchange=()=>{PG[+x.dataset.i][x.dataset.k]=x.value})}
+function ipInit(){PG=[{}];pgames();$('p-date').value=new Date().toISOString().slice(0,10);$('p-self').innerHTML=SELF.map(([k,,q])=>`<label>${q}<select id="sf-${k}"><option>–</option><option>Yes</option><option>No</option></select></label>`).join('')}
 $('p-addg').onclick=()=>{if(PG.length<3){PG.push({});pgames()}};
-function personInit(){PG=[{}];pgames();$('p-date').value=new Date().toISOString().slice(0,10);
- $('p-self').innerHTML=SELF.map(([k,,q])=>`<label>${q}<select id="sf-${k}"><option>N/A</option><option>Yes</option><option>No</option></select></label>`).join('');
- $('p-common').innerHTML=notesHtml({},'p-')+'<p class="m">Leaks to track:</p><div id="p-tags">'+tagPicker([])+'</div>'}
-$('p-save').onclick=()=>{const E=jl(),now=new Date().toISOString(),id='p:'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
- const wins=PG.filter(g=>g.res==='W').length,loss=PG.filter(g=>g.res==='L').length;const result=wins>loss?'W':loss>wins?'L':'';
- const tags=new Set(pickedTags($('p-tags')));const self={};SELF.forEach(([k,s])=>{const v=$('sf-'+k).value;self[k]=v;if(v==='No')tags.add(s)});
- if(!$('p-my').value&&!$('p-opp').value&&!PG.some(g=>g.res)){$('p-msg').textContent='Add at least a deck or a game result.';return}
- E[id]={id,kind:'in-person',source:'manual',date:$('p-date').value+'T12:00:00.000Z',event:$('p-event').value,format:$('p-fmt').value,myDeck:$('p-my').value,oppDeck:$('p-opp').value,result,score:PG.some(g=>g.res)?wins+'-'+loss:'',games:PG,first:PG[0]&&PG[0].seat?PG[0].seat==='play':null,
-  notes:readNotes('p-'),tags:[...tags],self,checks:SELF.filter(([k])=>self[k]!=='N/A').map(([k,s,q])=>({id:k,strategy:s,status:self[k]==='Yes'?'good':'bad',title:q})),createdAt:now,updatedAt:now};
- js(E);$('p-msg').textContent='Saved. '+Object.keys(E).length+' entries in your journal.';personInit()};
-// ---- list
-function list(){const E=Object.values(jl()).sort((a,b)=>String(b.date).localeCompare(String(a.date)));const k=$('f-kind').value,r=$('f-res').value,q=$('f-q').value.toLowerCase();
- const A=E.filter(e=>(!k||e.kind===k)&&(!r||e.result===r)&&(!q||JSON.stringify(e).toLowerCase().includes(q)));
- $('list').innerHTML=A.length?A.map(e=>{const pb=Object.fromEntries(PB.map(p=>[p.id,p.title]));
-  if(e.kind==='research')return`<div class="ent"><h4>🔎 ${esc(e.title)} <span class="m">${esc(String(e.date).slice(0,10))}</span></h4><p>${esc(e.finding)}</p>${e.url?`<p><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url)}</a></p>`:''}<button class="btn" data-del="${esc(e.id)}">Delete</button></div>`;
-  const n=e.notes||{};return`<div class="ent"><h4>${e.result==='W'?'<span class="up">W</span>':e.result==='L'?'<span class="dn">L</span>':'·'} ${esc(e.myDeck||'?')} vs ${esc(e.oppDeck||'?')} <span class="m">${esc(String(e.date).slice(0,10))} · ${esc(e.kind)} · ${esc(e.event||'')}${e.score?' · '+esc(e.score):''}${e.rating?' · play '+esc(e.rating)+'/5':''}</span></h4>
-  <div>${(e.tags||[]).map(t=>`<span class="tg">${esc(pb[t]||t)}</span>`).join('')}</div>
-  ${e.url?`<p class="m"><a href="${esc(e.url)}" target="_blank" rel="noopener">game link</a></p>`:''}
-  ${e.analysis?`<details class="setup"><summary>Saved review: grade ${esc(e.analysis.grade)} (${esc(e.analysis.score)})</summary><p>${esc(e.analysis.quad)}</p>${(e.analysis.good||[]).map(f=>`<div class="fd good"><b>${esc(f.title)}</b></div>`).join('')}${(e.analysis.poor||[]).map(f=>`<div class="fd bad"><b>${esc(f.title)}</b><p class="fx">${esc(f.fix)}</p></div>`).join('')}</details>`:''}
-  <label class="blk"><span>Turning point</span><textarea data-e="${esc(e.id)}" data-f="turning">${esc(n.turning||'')}</textarea></label>
-  <label class="blk"><span>Unexpected</span><textarea data-e="${esc(e.id)}" data-f="unexpected">${esc(n.unexpected||'')}</textarea></label>
-  <label class="blk"><span>Try next</span><textarea data-e="${esc(e.id)}" data-f="next">${esc(n.next||'')}</textarea></label>
-  <p class="m">Feeling: ${esc(n.state||'')}.</p><button class="btn" data-del="${esc(e.id)}">Delete</button></div>`}).join(''):'<p class="m">Nothing here yet. Review a duels game or log an in-person game.</p>';
- document.querySelectorAll('[data-e]').forEach(t=>t.onchange=()=>{const E=jl(),e=E[t.dataset.e];e.notes=e.notes||{};e.notes[t.dataset.f]=t.value;e.updatedAt=new Date().toISOString();js(E)});
- document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Delete this entry?')){const E=jl();delete E[b.dataset.del];js(E);list()}})}
-['f-kind','f-res'].forEach(i=>$(i).onchange=list);$('f-q').oninput=list;
-// ---- insights
-function insights(){const E=Object.values(jl()).filter(e=>e.kind!=='research'&&e.result);const pb=Object.fromEntries(PB.map(p=>[p.id,p]));
- if(!E.length){$('ins').innerHTML='<p class="m">Add a few entries to see patterns. After about 20 entries the leaks below become reliable.</p>';return}
- const wr=a=>a.length?Math.round(100*a.filter(e=>e.result==='W').length/a.length)+'% ('+a.filter(e=>e.result==='W').length+'-'+a.filter(e=>e.result==='L').length+')':'–';
- const by=(f)=>{const m={};E.forEach(e=>{const k=f(e)||'?';(m[k]=m[k]||[]).push(e)});return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
- const leaks={};E.forEach(e=>(e.tags||[]).forEach(t=>(leaks[t]=leaks[t]||[]).push(e)));const LK=Object.entries(leaks).sort((a,b)=>b[1].length-a[1].length);
- const last=E.sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10);
- const top=LK[0];
- $('ins').innerHTML=`<div class="stats"><div class="stat"><b>${E.length}</b><span>Games logged</span></div><div class="stat"><b>${wr(E)}</b><span>Overall</span></div><div class="stat"><b>${wr(E.filter(e=>e.kind==='duels'))}</b><span>duels.ink</span></div><div class="stat"><b>${wr(E.filter(e=>e.kind==='in-person'))}</b><span>In person</span></div><div class="stat"><b>${wr(last)}</b><span>Last 10</span></div></div>
- ${top?`<div class="insight"><div class="i">★</div><p><b>Focus for your next session: ${esc((pb[top[0]]||{}).title||top[0])}.</b> It shows up in ${top[1].length} of ${E.length} games (${wr(top[1])} when it does). ${esc((pb[top[0]]||{}).drill||'')} <a href="playbook.html#${top[0]}">Read the playbook entry</a></p></div>`:''}
- <h2>Leaks you keep tagging</h2><table><tr><th>Playbook idea</th><th>Games</th><th>Win rate then</th></tr>${LK.map(([k,v])=>`<tr><td><a href="playbook.html#${k}">${esc((pb[k]||{}).title||k)}</a></td><td>${v.length}</td><td>${wr(v)}</td></tr>`).join('')||'<tr><td colspan=3 class="m">No leaks tagged yet.</td></tr>'}</table>
- <h2>By my deck</h2><table><tr><th>Deck</th><th>Games</th><th>Record</th></tr>${by(e=>e.myDeck).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.length}</td><td>${wr(v)}</td></tr>`).join('')}</table>
- <h2>By opponent deck</h2><table><tr><th>Opponent</th><th>Games</th><th>Record</th></tr>${by(e=>e.oppDeck).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.length}</td><td>${wr(v)}</td></tr>`).join('')}</table>
- <h2>By how you felt</h2><table><tr><th>State</th><th>Games</th><th>Record</th></tr>${by(e=>(e.notes||{}).state).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.length}</td><td>${wr(v)}</td></tr>`).join('')}</table>
- <h2>Next things to try (your own notes)</h2><ul>${last.filter(e=>(e.notes||{}).next).map(e=>`<li>${esc(e.notes.next)} <span class="m">(${esc(String(e.date).slice(0,10))})</span></li>`).join('')||'<li class="m">None yet.</li>'}</ul>`}
-// ---- backup
-$('ex-j').onclick=()=>dl(JSON.stringify({format:'lorcana-journal-v1',exportedAt:new Date().toISOString(),entries:Object.values(jl())},null,1),'lorcana-journal.json','application/json');
-$('ex-c').onclick=()=>{const cols=['date','kind','event','format','myDeck','oppDeck','result','score','first','rating','state','turning','unexpected','next','tags','url'];const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
- dl(cols.join(',')+'\n'+Object.values(jl()).filter(e=>e.kind!=='research').sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>cols.map(c=>q(c==='state'||c==='turning'||c==='unexpected'||c==='next'?(e.notes||{})[c]:c==='tags'?(e.tags||[]).join(';'):c==='date'?String(e.date).slice(0,10):e[c])).join(',')).join('\n'),'lorcana-journal.csv','text/csv')};
-function dl(t,n,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
-$('im').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());const arr=Array.isArray(d)?d:d.entries;if(!Array.isArray(arr))throw 0;const E=jl();let add=0,upd=0,skip=0;arr.forEach(x=>{if(!x||!x.id){skip++;return}const o=E[x.id];if(!o){E[x.id]=x;add++}else if(String(x.updatedAt||'')>String(o.updatedAt||'')){E[x.id]=x;upd++}else skip++});js(E);$('im-msg').textContent=`Imported: ${add} new, ${upd} updated, ${skip} unchanged.`;list()}catch(err){$('im-msg').textContent='That does not look like a journal file.'}};
-$('wipe').onclick=()=>{if(confirm('Delete the whole journal from this browser?')){localStorage.removeItem(JK);list();insights()}};
-(async()=>{CARDS=await (await fetch('data/cards.json')).json();for(const [id,c] of Object.entries(CARDS))NAME2ID[c[0].toLowerCase()]=id;ARCH=await (await fetch('data/archetypes.json')).json();for(const q of['bo1','bo3'])LAD[q]=await (await fetch('data/'+q+'.json')).json();
- PB=(await (await fetch('data/playbook.json')).json()).strategies;$('decks').innerHTML=ARCH.map(a=>`<option>${esc(a.name)}</option>`).join('');personInit();
- const m=location.hash.match(/id=([^&]+)/);if(m){$('url').value=decodeURIComponent(m[1]);$('find').click()}})();
+$('p-save').onclick=()=>{const w=PG.filter(g=>g.res==='W').length,l=PG.filter(g=>g.res==='L').length;if(!$('p-my').value&&!w&&!l){$('status').textContent='Add your deck or a result.';return}
+ const E=jl(),id='p:'+Date.now().toString(36);const self={},tags=[];SELF.forEach(([k,s])=>{self[k]=$('sf-'+k).value;if(self[k]==='No')tags.push(s)});
+ E[id]={id,kind:'in-person',source:'manual',date:$('p-date').value+'T12:00:00.000Z',event:$('p-event').value,format:$('p-fmt').value,myDeck:$('p-my').value,oppDeck:$('p-opp').value,result:w>l?'W':l>w?'L':'',score:w||l?w+'-'+l:'',games:PG,first:PG[0].seat?PG[0].seat==='play':null,
+  tags,self,checks:SELF.filter(([k])=>self[k]!=='–').map(([k,s,q])=>({id:k,strategy:s,status:self[k]==='Yes'?'good':'bad',title:q})),notes:{},createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+ js(E);ipInit();$('status').textContent='Saved.';location.hash='#/g/'+encodeURIComponent(id)};
+/* ---------- backup ---------- */
+function dl(t,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click()}
+$('ex-j').onclick=()=>dl(JSON.stringify({format:'lorcana-journal-v2',exportedAt:new Date().toISOString(),entries:Object.values(jl()),games:loadG()}),'lorcana-journal.json');
+$('im').onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());const arr=Array.isArray(d)?d:d.entries||[];const E=jl();let a=0;arr.forEach(x=>{if(x&&x.id&&(!E[x.id]||String(x.updatedAt||'')>String(E[x.id].updatedAt||''))){E[x.id]=x;a++}});js(E);
+ let ga=0;if(d.games){const G=loadG();Object.entries(d.games).forEach(([k,v])=>{if(!G[k]){G[k]=v;ga++}});saveG(G)}$('im-msg').textContent=`Imported ${a} notes${ga?` and ${ga} games`:''}.`;route()}catch(err){$('im-msg').textContent='That is not a journal file.'}};
+$('wipe').onclick=()=>{if(confirm('Delete all games and notes from this browser?')){localStorage.removeItem(JK);localStorage.removeItem(GK);route()}};
+/* ---------- wiring ---------- */
+document.querySelectorAll('#org button').forEach(b=>b.onclick=()=>{setOrg(b.dataset.o);CF={res:'',seat:'',opp:''};if(location.hash&&location.hash!=='#')location.hash='#';else route()});
+['ff','pf'].forEach(k=>{const v=localStorage.getItem('j-'+k);if(v)$(k).value=v;$(k).onchange=()=>{localStorage.setItem('j-'+k,$(k).value);route()}});
+if(!localStorage.getItem('j-pf'))$('pf').value='90';
+let lastH='';window.addEventListener('hashchange',()=>{const h=location.hash;if(/^#\/c\//.test(h)&&!/^#\/c\//.test(lastH)){CF={res:'',seat:'',opp:''};SHOW=15}if(/^#\/c\//.test(h)&&/^#\/c\//.test(lastH)&&h!==lastH){CF={res:'',seat:'',opp:''};SHOW=15}lastH=h;route()});
+let tx=null;$('bk').addEventListener('touchstart',e=>{tx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+$('bk').addEventListener('touchend',e=>{if(!tx)return;const dx=e.changedTouches[0].clientX-tx[0],dy=e.changedTouches[0].clientY-tx[1];tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)&&!e.target.closest('textarea,input,select,svg,table')){const a=$('bk').querySelectorAll('.runh a')[dx<0?2:0];if(a&&!a.classList.contains('off')&&a.getAttribute('href')!=='#')location.hash=a.getAttribute('href')}},{passive:true});
+(async()=>{setOrg(ORG);CARDS=await (await fetch('data/cards.json')).json();for(const [id,c] of Object.entries(CARDS))NAME2ID[c[0].toLowerCase()]=id;ARCH=await (await fetch('data/archetypes.json')).json();
+ for(const q of['bo1','bo3'])LAD[q]=await (await fetch('data/'+q+'.json')).json();PB=(await (await fetch('data/playbook.json')).json()).strategies;
+ $('decks').innerHTML=ARCH.map(a=>`<option>${esc(a.name)}</option>`).join('');ipInit();
+ const m=location.hash.match(/^#id=(.+)$/);if(m){showAdd(true);document.querySelector('#at [data-a="a-link"]').click();$('url').value=decodeURIComponent(m[1]);byLink()}
+ lastH=location.hash;route();backfill()})();
 </script>

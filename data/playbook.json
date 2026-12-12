@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "strategies": [
   {
    "id": "mull-ink",
@@ -201,7 +201,7 @@
    "id": "tilt",
    "cat": "Mental game",
    "title": "Separate games and judge decisions, not results",
-   "rule": "Keep each game separate from the next. Judge a decision by its reasoning, not the outcome. Step away after a losing streak, and stop when it stops being enjoyable. After a loss, reflect honestly and move on.",
+   "rule": "Keep each game separate from the next. Judge a decision by its reasoning, not the outcome. Step away after a losing streak, and stop when it stops being enjoyable. After a loss, reflect honestly and move on. A good rule: after two frustrating losses in a row, stop for at least 15 minutes.",
    "drill": "Log your state (calm, tilted, tired) on each entry and compare win rates.",
    "sources": [
     {
@@ -219,7 +219,7 @@
    "id": "pre-event",
    "cat": "Before an event",
    "title": "Event rehearsal",
-   "rule": "Aim for 20 to 30 focused games with notes before the event and keep 3 to 5 actionable corrections. Run a 3 to 4 round simulation in one sitting. Freeze the list (change only for cards that are consistently stranded or duplicated), write a one-page matchup guide, and drill five scenarios. Draw seven ten times and judge each keep.",
+   "rule": "Aim for 20 to 30 focused games with notes before the event and keep 3 to 5 actionable corrections. Run a 3 to 4 round simulation in one sitting. Freeze the list (change only for cards that are consistently stranded or duplicated), write a one-page matchup guide, and drill five scenarios. Draw seven ten times and judge each keep. A deck you have played many deliberate games with usually beats a stronger deck picked up days before. Eat and drink steadily, and walk away from the table between rounds instead of replaying the loss.",
    "drill": "Use the Match-day card page and the Mulligan trainer.",
    "sources": [
     {
@@ -242,6 +242,134 @@
     {
      "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
      "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
+    },
+    {
+     "t": "TCG coaching video you shared",
+     "u": "https://www.youtube.com/watch?v=GKFuhhxKBHk"
+    },
+    {
+     "t": "TCG coaching video you shared",
+     "u": "https://www.youtube.com/watch?v=EqRwdm1Mh04"
+    },
+    {
+     "t": "TCG coaching video you shared",
+     "u": "https://www.youtube.com/watch?v=vtIEmZI6t20"
+    },
+    {
+     "t": "TCG coaching video you shared",
+     "u": "https://www.youtube.com/watch?v=Ln_sQk3fS24"
+    },
+    {
+     "t": "TCG coaching video you shared",
+     "u": "https://www.youtube.com/watch?v=WT1v-7vGjjU"
+    },
+    {
+     "t": "TCG coaching video you shared",
+     "u": "https://youtube.com/playlist?list=PLieufNHd5180dUmvEfKWtJ3mFRwcuzDLk"
+    }
+   ]
+  },
+  {
+   "id": "game-plan",
+   "cat": "Practice",
+   "title": "Know your deck's game plan",
+   "rule": "Start from a list that won an event and learn why each card is there. Know the engine your deck wins with and build your turns around it. Then make your own version and test why the winning list is better.",
+   "drill": "Write one line: how this deck wins, and the two cards it most wants by turn 4. Check it against 5 games.",
+   "sources": [
+    {
+     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
+     "u": ""
+    }
+   ]
+  },
+  {
+   "id": "role",
+   "cat": "The race",
+   "title": "Decide if you are the beatdown or the control",
+   "rule": "Each turn, decide whether you win the faster race (quest and pressure) or the long game (remove their questers and build the board). Getting the role wrong is a common way to lose a game in the middle turns.",
+   "drill": "For one session, say \"race\" or \"control\" out loud at the start of each of your turns.",
+   "sources": [
+    {
+     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
+     "u": ""
+    }
+   ]
+  },
+  {
+   "id": "sequence",
+   "cat": "Tempo",
+   "title": "Sequence: information first, commit last",
+   "rule": "Do the things that show you more cards first (draw, look at the top), then choose what to ink. Clear Bodyguards and threats with challenges and removal before you quest. Hold cards that do not change the board until after combat so the opponent has to guess.",
+   "drill": "Before acting, list the turn's actions, then order them: draw or look, ink, remove or challenge, play, quest.",
+   "sources": [
+    {
+     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
+     "u": ""
+    }
+   ]
+  },
+  {
+   "id": "play-around",
+   "cat": "The race",
+   "title": "Know the field and play around the big cards",
+   "rule": "Learn what the top decks do and their punishing cards (board wipes, removal songs, bounce). When ahead, do not overcommit into a wipe; two threats on board is often enough. When behind, you cannot play around everything: make them have it.",
+   "drill": "For each top-5 deck, write the 3 cards that punish you and what you do differently against them.",
+   "sources": [
+    {
+     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
+     "u": ""
+    }
+   ]
+  },
+  {
+   "id": "read-opp",
+   "cat": "The race",
+   "title": "Read the opponent's turn",
+   "rule": "At the start of their turn, ask what you would do with their ink and cards. When they skip a play or leave ink open, narrow what they could hold. When they pick a line, ask why they chose it.",
+   "drill": "In one session, predict each opponent turn before it happens and count how often you were right.",
+   "sources": [
+    {
+     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
+     "u": ""
+    }
+   ]
+  },
+  {
+   "id": "board-vs-lore",
+   "cat": "The race",
+   "title": "Fight for the board when even, quest when ahead",
+   "rule": "Count cards in hand plus characters on board for both players. When that is about even, challenge their questers and win the board. When you are clearly ahead, ignore their board and quest to close the game. Before going for the win, ask whether you need to this turn.",
+   "drill": "At turn 5 of each game, count both sides and write \"board\" or \"lore\" before you act.",
+   "sources": [
+    {
+     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
+     "u": ""
+    }
+   ]
+  },
+  {
+   "id": "outs",
+   "cat": "The race",
+   "title": "Play to your outs",
+   "rule": "When behind, a safe play that only delays losing gives the opponent more draws. Count the cards that win or save the game and make the play that gives them the best chance, even if it is a long shot.",
+   "drill": "When you are behind at turn 6, write the cards that still win and how many copies are left.",
+   "sources": [
+    {
+     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
+     "u": ""
+    }
+   ]
+  },
+  {
+   "id": "mistake-type",
+   "cat": "Review",
+   "title": "Name the mistake, never blame the cards",
+   "rule": "Assume there was a way to win. Review wins as hard as losses. Put each mistake in one bucket: mulligan, sequencing, role, reading the opponent, or mental game. Do not change a card until the same problem has shown up at least three times.",
+   "drill": "After each game, tag one mistake type in the journal. Every 20 games, look at which bucket is biggest.",
+   "sources": [
+    {
+     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
+     "u": ""
     }
    ]
   }

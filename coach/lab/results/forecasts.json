@@ -1,0 +1,15 @@
+{
+ "binary": {
+  "resolved": 0,
+  "open": 6,
+  "brier": null,
+  "brier_if_always_50": 0.25,
+  "calibration": []
+ },
+ "ladder": {
+  "resolved": 0,
+  "open": 45,
+  "rmse_model": null,
+  "rmse_last_week_raw": null
+ }
+}

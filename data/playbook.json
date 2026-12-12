@@ -5,7 +5,7 @@
       "id": "mull-ink",
       "cat": "Opening hand",
       "title": "Count your inkable cards",
-      "rule": "3 to 4 inkable cards in a seven-card hand is a healthy keep. 2 or fewer is the danger zone. 5 or more is ink-rich: only keep it if the rest of the hand plays. Bottom uninkable cards first when you are short on ink.",
+      "rule": "Make sure the hand has at least 3 inkable cards; 2 or fewer is the danger zone, so bottom uninkable cards first when short. Most decks are about three-quarters inkable, so 5 or more inkable cards is a normal hand, not a problem: judge it by whether it has plays for turns 1 to 3.",
       "drill": "Mulligan trainer: deal 10 hands and say aloud the inkable count before you choose.",
       "sources": [
         {

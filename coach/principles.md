@@ -5,6 +5,7 @@ translated to Lorcana, and merged by topic (no duplicates). Source notes live in
 Card text for the current meta decks is in `coach/cards.md`. Ladder numbers are on the site
 (`site/data/bo1.json`, `bo3.json`) and in `work/data_*.json`.
 
+Claims are checked in `coach/lab/REPORT.md`; follow its verdicts over older wording here.
 Last merged source: `sources/2026-12-12-tcg-mastery-240-volumes.md`.
 
 ---
@@ -23,6 +24,8 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
   **ink drops**: temporary ink you can remove to pay 1. "Mana" is always called ink or ink drops.
 - **Going first skips the first draw.** The ladder average is about 55% on the play, 45% on the draw.
 - **Mulligan:** once, put any number of cards on the bottom and draw that many.
+  Decks are about three-quarters inkable, so most kept hands have 5+ inkable cards; that is normal
+  (coach lab: they win as often as 3–4). Worry about 0–2 inkables and about having no turn 1–3 plays.
 - **Drying:** characters cannot quest, challenge or exert the turn they are played (Rush lets them challenge).
   Shift onto a dry character keeps it dry.
 - **Challenging:** only exerted characters can be challenged (unless a card says otherwise). Both deal

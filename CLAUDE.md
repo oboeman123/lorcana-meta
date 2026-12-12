@@ -18,6 +18,12 @@ When the player shares new material (PDF, transcript, article, notes):
    in the site UI, and keep the UI uncluttered.
 5. Tell the player what changed and what did not carry over.
 
+Coach lab (`coach/lab/`, not on the site): check advice against data before giving it. `coach/lab/REPORT.md`
+has the claim verdicts; follow them over older wording. Log every checkable prediction (events, matchups,
+next week's meta) in the forecast ledger with a probability before the outcome is known, and resolve it
+afterwards (`scripts/lab/forecast.py`). Rerun `node scripts/lab/my_lab.js` when the player uploads games
+(results stay in git-ignored `my-games/lab/`). See `coach/lab/README.md`.
+
 Lorcana facts that differ from other card games: win at 20 lore; one ink per turn; going first skips
 the first draw; characters are drying the turn they are played; only exerted characters can be
 challenged; damage stays; almost no interaction on the opponent's turn. Always say "ink" or "ink

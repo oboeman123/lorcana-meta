@@ -12,6 +12,7 @@ for q in bo1 bo3; do python3 "$ROOT/scripts/render.py" $q; done
 python3 "$ROOT/scripts/snapshot.py" "$ROOT/data/snapshots"
 python3 "$ROOT/scripts/community.py" "$ROOT/site" "$ROOT/data/community"
 python3 "$ROOT/scripts/history.py" "$ROOT/data/snapshots" "$ROOT/site"
+(cd "$ROOT" && python3 scripts/lab/ladder_lab.py && python3 scripts/lab/forecast.py ladder && python3 scripts/lab/forecast.py score >/dev/null && python3 scripts/lab/report.py) || echo "coach lab failed (non-fatal)"
 python3 "$ROOT/scripts/build_site.py" "$ROOT/site"
 if [ -z "${SKIP_SHOT:-}" ]; then (cd "$ROOT/scripts" && node shot.js "$ROOT/site"); fi
 echo "built $ROOT/site"

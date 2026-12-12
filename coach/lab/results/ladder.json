@@ -1,0 +1,1170 @@
+{
+ "bo1": {
+  "weeks": [
+   "2026-10-04",
+   "2026-10-11",
+   "2026-10-18",
+   "2026-10-25",
+   "2026-11-01",
+   "2026-11-08",
+   "2026-11-15",
+   "2026-11-22",
+   "2026-11-29",
+   "2026-12-06"
+  ],
+  "first_player": {
+   "weeks": 10,
+   "games": 1289274,
+   "first_wr": 56.92,
+   "by_week": [
+    [
+     "2026-10-04",
+     56.7
+    ],
+    [
+     "2026-10-11",
+     56.8
+    ],
+    [
+     "2026-10-18",
+     56.3
+    ],
+    [
+     "2026-10-25",
+     56.9
+    ],
+    [
+     "2026-11-01",
+     57.0
+    ],
+    [
+     "2026-11-08",
+     57.0
+    ],
+    [
+     "2026-11-15",
+     56.9
+    ],
+    [
+     "2026-11-22",
+     57.3
+    ],
+    [
+     "2026-11-29",
+     57.2
+    ],
+    [
+     "2026-12-06",
+     57.1
+    ]
+   ]
+  },
+  "opening": {
+   "cardsOnPlay": [
+    {
+     "cost": "1",
+     "ink": "inkable",
+     "opener": 963582,
+     "keep_rate": 72.4,
+     "kept_wr": 60.2,
+     "tossed_wr": 59.6,
+     "inked_t3_wr": 60.7,
+     "inked_t3_n": 443105,
+     "played_t3_wr": 59.5,
+     "opener_wr": 60.0,
+     "keep_minus_toss": 0.6,
+     "inked_minus_opener": 0.7
+    },
+    {
+     "cost": "1",
+     "ink": "uninkable",
+     "opener": 30166,
+     "keep_rate": 65.0,
+     "kept_wr": 64.3,
+     "tossed_wr": 62.2,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 64.3,
+     "opener_wr": 63.5,
+     "keep_minus_toss": 2.1,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "2",
+     "ink": "inkable",
+     "opener": 1120653,
+     "keep_rate": 53.4,
+     "kept_wr": 58.1,
+     "tossed_wr": 59.0,
+     "inked_t3_wr": 59.6,
+     "inked_t3_n": 582381,
+     "played_t3_wr": 57.0,
+     "opener_wr": 58.5,
+     "keep_minus_toss": -0.9,
+     "inked_minus_opener": 1.1
+    },
+    {
+     "cost": "2",
+     "ink": "uninkable",
+     "opener": 314874,
+     "keep_rate": 63.4,
+     "kept_wr": 62.8,
+     "tossed_wr": 61.6,
+     "inked_t3_wr": 0.0,
+     "inked_t3_n": 1,
+     "played_t3_wr": 63.0,
+     "opener_wr": 62.3,
+     "keep_minus_toss": 1.2,
+     "inked_minus_opener": -62.3
+    },
+    {
+     "cost": "3",
+     "ink": "inkable",
+     "opener": 1245534,
+     "keep_rate": 39.8,
+     "kept_wr": 58.5,
+     "tossed_wr": 57.4,
+     "inked_t3_wr": 57.9,
+     "inked_t3_n": 557392,
+     "played_t3_wr": 59.0,
+     "opener_wr": 57.8,
+     "keep_minus_toss": 1.1,
+     "inked_minus_opener": 0.1
+    },
+    {
+     "cost": "3",
+     "ink": "uninkable",
+     "opener": 192663,
+     "keep_rate": 55.4,
+     "kept_wr": 59.0,
+     "tossed_wr": 57.0,
+     "inked_t3_wr": 50.0,
+     "inked_t3_n": 2,
+     "played_t3_wr": 61.7,
+     "opener_wr": 58.1,
+     "keep_minus_toss": 2.0,
+     "inked_minus_opener": -8.1
+    },
+    {
+     "cost": "4",
+     "ink": "inkable",
+     "opener": 558918,
+     "keep_rate": 33.3,
+     "kept_wr": 59.7,
+     "tossed_wr": 58.4,
+     "inked_t3_wr": 58.5,
+     "inked_t3_n": 234613,
+     "played_t3_wr": 63.6,
+     "opener_wr": 58.9,
+     "keep_minus_toss": 1.3,
+     "inked_minus_opener": -0.4
+    },
+    {
+     "cost": "4",
+     "ink": "uninkable",
+     "opener": 366985,
+     "keep_rate": 43.3,
+     "kept_wr": 61.8,
+     "tossed_wr": 57.7,
+     "inked_t3_wr": 50.0,
+     "inked_t3_n": 2,
+     "played_t3_wr": 66.3,
+     "opener_wr": 59.5,
+     "keep_minus_toss": 4.1,
+     "inked_minus_opener": -9.5
+    },
+    {
+     "cost": "5",
+     "ink": "inkable",
+     "opener": 380954,
+     "keep_rate": 20.7,
+     "kept_wr": 59.8,
+     "tossed_wr": 58.0,
+     "inked_t3_wr": 58.0,
+     "inked_t3_n": 171608,
+     "played_t3_wr": 61.4,
+     "opener_wr": 58.4,
+     "keep_minus_toss": 1.8,
+     "inked_minus_opener": -0.4
+    },
+    {
+     "cost": "5",
+     "ink": "uninkable",
+     "opener": 122415,
+     "keep_rate": 19.3,
+     "kept_wr": 59.0,
+     "tossed_wr": 56.3,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 69.9,
+     "opener_wr": 56.8,
+     "keep_minus_toss": 2.7,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "6+",
+     "ink": "inkable",
+     "opener": 727015,
+     "keep_rate": 16.6,
+     "kept_wr": 58.5,
+     "tossed_wr": 56.4,
+     "inked_t3_wr": 55.6,
+     "inked_t3_n": 328329,
+     "played_t3_wr": 73.9,
+     "opener_wr": 56.7,
+     "keep_minus_toss": 2.1,
+     "inked_minus_opener": -1.1
+    },
+    {
+     "cost": "6+",
+     "ink": "uninkable",
+     "opener": 184144,
+     "keep_rate": 11.9,
+     "kept_wr": 55.8,
+     "tossed_wr": 55.4,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 54.3,
+     "opener_wr": 55.4,
+     "keep_minus_toss": 0.4,
+     "inked_minus_opener": null
+    }
+   ],
+   "cardsOnDraw": [
+    {
+     "cost": "1",
+     "ink": "inkable",
+     "opener": 956262,
+     "keep_rate": 69.7,
+     "kept_wr": 44.7,
+     "tossed_wr": 44.0,
+     "inked_t3_wr": 45.1,
+     "inked_t3_n": 480632,
+     "played_t3_wr": 44.2,
+     "opener_wr": 44.5,
+     "keep_minus_toss": 0.7,
+     "inked_minus_opener": 0.6
+    },
+    {
+     "cost": "1",
+     "ink": "uninkable",
+     "opener": 30249,
+     "keep_rate": 62.5,
+     "kept_wr": 40.9,
+     "tossed_wr": 41.3,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 40.8,
+     "opener_wr": 41.0,
+     "keep_minus_toss": -0.4,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "2",
+     "ink": "inkable",
+     "opener": 1122582,
+     "keep_rate": 58.2,
+     "kept_wr": 45.3,
+     "tossed_wr": 44.2,
+     "inked_t3_wr": 45.3,
+     "inked_t3_n": 561934,
+     "played_t3_wr": 45.1,
+     "opener_wr": 44.8,
+     "keep_minus_toss": 1.1,
+     "inked_minus_opener": 0.5
+    },
+    {
+     "cost": "2",
+     "ink": "uninkable",
+     "opener": 314008,
+     "keep_rate": 62.5,
+     "kept_wr": 45.4,
+     "tossed_wr": 43.8,
+     "inked_t3_wr": 0.0,
+     "inked_t3_n": 3,
+     "played_t3_wr": 45.5,
+     "opener_wr": 44.8,
+     "keep_minus_toss": 1.6,
+     "inked_minus_opener": -44.8
+    },
+    {
+     "cost": "3",
+     "ink": "inkable",
+     "opener": 1245454,
+     "keep_rate": 39.1,
+     "kept_wr": 45.0,
+     "tossed_wr": 43.9,
+     "inked_t3_wr": 44.4,
+     "inked_t3_n": 543182,
+     "played_t3_wr": 45.8,
+     "opener_wr": 44.4,
+     "keep_minus_toss": 1.1,
+     "inked_minus_opener": 0.0
+    },
+    {
+     "cost": "3",
+     "ink": "uninkable",
+     "opener": 193792,
+     "keep_rate": 56.4,
+     "kept_wr": 46.8,
+     "tossed_wr": 44.4,
+     "inked_t3_wr": 100.0,
+     "inked_t3_n": 1,
+     "played_t3_wr": 49.2,
+     "opener_wr": 45.7,
+     "keep_minus_toss": 2.4,
+     "inked_minus_opener": 54.3
+    },
+    {
+     "cost": "4",
+     "ink": "inkable",
+     "opener": 555681,
+     "keep_rate": 33.6,
+     "kept_wr": 44.8,
+     "tossed_wr": 43.9,
+     "inked_t3_wr": 44.0,
+     "inked_t3_n": 221821,
+     "played_t3_wr": 47.5,
+     "opener_wr": 44.2,
+     "keep_minus_toss": 0.9,
+     "inked_minus_opener": -0.2
+    },
+    {
+     "cost": "4",
+     "ink": "uninkable",
+     "opener": 365235,
+     "keep_rate": 40.7,
+     "kept_wr": 45.1,
+     "tossed_wr": 43.9,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 48.5,
+     "opener_wr": 44.4,
+     "keep_minus_toss": 1.2,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "5",
+     "ink": "inkable",
+     "opener": 380033,
+     "keep_rate": 20.2,
+     "kept_wr": 43.8,
+     "tossed_wr": 42.8,
+     "inked_t3_wr": 42.6,
+     "inked_t3_n": 163079,
+     "played_t3_wr": 46.3,
+     "opener_wr": 43.0,
+     "keep_minus_toss": 1.0,
+     "inked_minus_opener": -0.4
+    },
+    {
+     "cost": "5",
+     "ink": "uninkable",
+     "opener": 122846,
+     "keep_rate": 19.2,
+     "kept_wr": 48.4,
+     "tossed_wr": 44.5,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 60.7,
+     "opener_wr": 45.3,
+     "keep_minus_toss": 3.9,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "6+",
+     "ink": "inkable",
+     "opener": 726681,
+     "keep_rate": 15.6,
+     "kept_wr": 44.9,
+     "tossed_wr": 43.7,
+     "inked_t3_wr": 42.9,
+     "inked_t3_n": 331949,
+     "played_t3_wr": 55.4,
+     "opener_wr": 43.9,
+     "keep_minus_toss": 1.2,
+     "inked_minus_opener": -1.0
+    },
+    {
+     "cost": "6+",
+     "ink": "uninkable",
+     "opener": 183193,
+     "keep_rate": 12.1,
+     "kept_wr": 43.4,
+     "tossed_wr": 42.5,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 48.0,
+     "opener_wr": 42.6,
+     "keep_minus_toss": 0.9,
+     "inked_minus_opener": null
+    }
+   ]
+  },
+  "deck_persistence": {
+   "best": {
+    "half_life_weeks": null,
+    "shrink_games": 400,
+    "rmse": 1.33
+   },
+   "last_week_raw": 1.37,
+   "table": [
+    [
+     null,
+     400,
+     1.33
+    ],
+    [
+     null,
+     200,
+     1.34
+    ],
+    [
+     1,
+     400,
+     1.34
+    ],
+    [
+     null,
+     100,
+     1.35
+    ],
+    [
+     1,
+     200,
+     1.35
+    ],
+    [
+     null,
+     25,
+     1.36
+    ],
+    [
+     null,
+     50,
+     1.36
+    ],
+    [
+     1,
+     50,
+     1.36
+    ],
+    [
+     1,
+     100,
+     1.36
+    ],
+    [
+     null,
+     0,
+     1.37
+    ]
+   ]
+  },
+  "matchup_persistence": {
+   "best": {
+    "half_life_weeks": 1,
+    "shrink_games": 25,
+    "rmse": 3.96
+   },
+   "last_week_raw": 4.47,
+   "table": [
+    [
+     1,
+     25,
+     3.96
+    ],
+    [
+     2,
+     25,
+     3.96
+    ],
+    [
+     2,
+     50,
+     3.97
+    ],
+    [
+     1,
+     50,
+     3.98
+    ],
+    [
+     1,
+     10,
+     3.99
+    ],
+    [
+     4,
+     50,
+     3.99
+    ],
+    [
+     4,
+     25,
+     4.0
+    ],
+    [
+     2,
+     10,
+     4.01
+    ],
+    [
+     4,
+     10,
+     4.05
+    ],
+    [
+     2,
+     100,
+     4.07
+    ]
+   ]
+  },
+  "share_momentum": {
+   "pairs": 123,
+   "corr": 0.129,
+   "after_jump_n": 17,
+   "after_jump_mean_next": -0.42,
+   "after_jump_kept_rising": 6
+  },
+  "field_ev_vs_raw": {
+   "weeks": [
+    {
+     "week": "2026-10-18",
+     "decks": 26,
+     "raw_rho": 0.815,
+     "ev_rho": 0.711
+    },
+    {
+     "week": "2026-10-25",
+     "decks": 27,
+     "raw_rho": 0.804,
+     "ev_rho": 0.672
+    },
+    {
+     "week": "2026-11-01",
+     "decks": 24,
+     "raw_rho": 0.829,
+     "ev_rho": 0.768
+    },
+    {
+     "week": "2026-11-08",
+     "decks": 24,
+     "raw_rho": 0.804,
+     "ev_rho": 0.837
+    },
+    {
+     "week": "2026-11-15",
+     "decks": 25,
+     "raw_rho": 0.804,
+     "ev_rho": 0.741
+    },
+    {
+     "week": "2026-11-22",
+     "decks": 25,
+     "raw_rho": 0.776,
+     "ev_rho": 0.755
+    },
+    {
+     "week": "2026-11-29",
+     "decks": 25,
+     "raw_rho": 0.828,
+     "ev_rho": 0.833
+    },
+    {
+     "week": "2026-12-06",
+     "decks": 25,
+     "raw_rho": 0.749,
+     "ev_rho": 0.768
+    }
+   ],
+   "mean_raw_rho": 0.801,
+   "mean_ev_rho": 0.761
+  }
+ },
+ "bo3": {
+  "weeks": [
+   "2026-10-04",
+   "2026-10-11",
+   "2026-10-18",
+   "2026-10-25",
+   "2026-11-01",
+   "2026-11-08",
+   "2026-11-15",
+   "2026-11-22",
+   "2026-11-29",
+   "2026-12-06"
+  ],
+  "first_player": {
+   "weeks": 10,
+   "games": 756960,
+   "first_wr": 54.18,
+   "by_week": [
+    [
+     "2026-10-04",
+     52.9
+    ],
+    [
+     "2026-10-11",
+     53.5
+    ],
+    [
+     "2026-10-18",
+     53.4
+    ],
+    [
+     "2026-10-25",
+     53.7
+    ],
+    [
+     "2026-11-01",
+     54.1
+    ],
+    [
+     "2026-11-08",
+     54.7
+    ],
+    [
+     "2026-11-15",
+     54.2
+    ],
+    [
+     "2026-11-22",
+     55.2
+    ],
+    [
+     "2026-11-29",
+     54.8
+    ],
+    [
+     "2026-12-06",
+     55.0
+    ]
+   ]
+  },
+  "opening": {
+   "cardsOnPlay": [
+    {
+     "cost": "1",
+     "ink": "inkable",
+     "opener": 535776,
+     "keep_rate": 70.7,
+     "kept_wr": 56.9,
+     "tossed_wr": 57.6,
+     "inked_t3_wr": 58.2,
+     "inked_t3_n": 241450,
+     "played_t3_wr": 57.2,
+     "opener_wr": 57.1,
+     "keep_minus_toss": -0.7,
+     "inked_minus_opener": 1.1
+    },
+    {
+     "cost": "1",
+     "ink": "uninkable",
+     "opener": 16243,
+     "keep_rate": 66.2,
+     "kept_wr": 62.1,
+     "tossed_wr": 59.6,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 63.1,
+     "opener_wr": 61.3,
+     "keep_minus_toss": 2.5,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "2",
+     "ink": "inkable",
+     "opener": 638901,
+     "keep_rate": 51.7,
+     "kept_wr": 54.8,
+     "tossed_wr": 56.8,
+     "inked_t3_wr": 57.3,
+     "inked_t3_n": 322134,
+     "played_t3_wr": 54.7,
+     "opener_wr": 55.8,
+     "keep_minus_toss": -2.0,
+     "inked_minus_opener": 1.5
+    },
+    {
+     "cost": "2",
+     "ink": "uninkable",
+     "opener": 171975,
+     "keep_rate": 62.0,
+     "kept_wr": 59.7,
+     "tossed_wr": 59.4,
+     "inked_t3_wr": 100.0,
+     "inked_t3_n": 1,
+     "played_t3_wr": 61.3,
+     "opener_wr": 59.6,
+     "keep_minus_toss": 0.3,
+     "inked_minus_opener": 40.4
+    },
+    {
+     "cost": "3",
+     "ink": "inkable",
+     "opener": 728712,
+     "keep_rate": 39.2,
+     "kept_wr": 55.1,
+     "tossed_wr": 55.1,
+     "inked_t3_wr": 55.7,
+     "inked_t3_n": 312326,
+     "played_t3_wr": 57.0,
+     "opener_wr": 55.1,
+     "keep_minus_toss": 0.0,
+     "inked_minus_opener": 0.6
+    },
+    {
+     "cost": "3",
+     "ink": "uninkable",
+     "opener": 112167,
+     "keep_rate": 54.2,
+     "kept_wr": 56.3,
+     "tossed_wr": 54.6,
+     "inked_t3_wr": 50.0,
+     "inked_t3_n": 2,
+     "played_t3_wr": 59.5,
+     "opener_wr": 55.5,
+     "keep_minus_toss": 1.7,
+     "inked_minus_opener": -5.5
+    },
+    {
+     "cost": "4",
+     "ink": "inkable",
+     "opener": 312012,
+     "keep_rate": 32.2,
+     "kept_wr": 56.5,
+     "tossed_wr": 56.1,
+     "inked_t3_wr": 56.9,
+     "inked_t3_n": 125556,
+     "played_t3_wr": 61.6,
+     "opener_wr": 56.2,
+     "keep_minus_toss": 0.4,
+     "inked_minus_opener": 0.7
+    },
+    {
+     "cost": "4",
+     "ink": "uninkable",
+     "opener": 209858,
+     "keep_rate": 43.4,
+     "kept_wr": 58.9,
+     "tossed_wr": 55.3,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 64.5,
+     "opener_wr": 56.9,
+     "keep_minus_toss": 3.6,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "5",
+     "ink": "inkable",
+     "opener": 211738,
+     "keep_rate": 20.6,
+     "kept_wr": 53.5,
+     "tossed_wr": 55.4,
+     "inked_t3_wr": 55.3,
+     "inked_t3_n": 89786,
+     "played_t3_wr": 57.6,
+     "opener_wr": 55.0,
+     "keep_minus_toss": -1.9,
+     "inked_minus_opener": 0.3
+    },
+    {
+     "cost": "5",
+     "ink": "uninkable",
+     "opener": 67992,
+     "keep_rate": 20.6,
+     "kept_wr": 54.1,
+     "tossed_wr": 54.2,
+     "inked_t3_wr": 0.0,
+     "inked_t3_n": 1,
+     "played_t3_wr": 67.9,
+     "opener_wr": 54.2,
+     "keep_minus_toss": -0.1,
+     "inked_minus_opener": -54.2
+    },
+    {
+     "cost": "6+",
+     "ink": "inkable",
+     "opener": 416921,
+     "keep_rate": 16.5,
+     "kept_wr": 53.3,
+     "tossed_wr": 53.9,
+     "inked_t3_wr": 53.1,
+     "inked_t3_n": 179690,
+     "played_t3_wr": 71.4,
+     "opener_wr": 53.8,
+     "keep_minus_toss": -0.6,
+     "inked_minus_opener": -0.7
+    },
+    {
+     "cost": "6+",
+     "ink": "uninkable",
+     "opener": 102234,
+     "keep_rate": 13.9,
+     "kept_wr": 49.2,
+     "tossed_wr": 53.2,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 50.4,
+     "opener_wr": 52.7,
+     "keep_minus_toss": -4.0,
+     "inked_minus_opener": null
+    }
+   ],
+   "cardsOnDraw": [
+    {
+     "cost": "1",
+     "ink": "inkable",
+     "opener": 546890,
+     "keep_rate": 68.1,
+     "kept_wr": 47.5,
+     "tossed_wr": 46.4,
+     "inked_t3_wr": 47.1,
+     "inked_t3_n": 270004,
+     "played_t3_wr": 46.2,
+     "opener_wr": 47.1,
+     "keep_minus_toss": 1.1,
+     "inked_minus_opener": 0.0
+    },
+    {
+     "cost": "1",
+     "ink": "uninkable",
+     "opener": 17304,
+     "keep_rate": 63.4,
+     "kept_wr": 44.2,
+     "tossed_wr": 43.8,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 44.0,
+     "opener_wr": 44.0,
+     "keep_minus_toss": 0.4,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "2",
+     "ink": "inkable",
+     "opener": 656248,
+     "keep_rate": 57.1,
+     "kept_wr": 48.4,
+     "tossed_wr": 46.1,
+     "inked_t3_wr": 47.3,
+     "inked_t3_n": 322547,
+     "played_t3_wr": 47.0,
+     "opener_wr": 47.4,
+     "keep_minus_toss": 2.3,
+     "inked_minus_opener": -0.1
+    },
+    {
+     "cost": "2",
+     "ink": "uninkable",
+     "opener": 180182,
+     "keep_rate": 61.7,
+     "kept_wr": 48.7,
+     "tossed_wr": 46.3,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 48.0,
+     "opener_wr": 47.8,
+     "keep_minus_toss": 2.4,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "3",
+     "ink": "inkable",
+     "opener": 749260,
+     "keep_rate": 39.0,
+     "kept_wr": 48.4,
+     "tossed_wr": 45.9,
+     "inked_t3_wr": 46.5,
+     "inked_t3_n": 311162,
+     "played_t3_wr": 47.7,
+     "opener_wr": 46.9,
+     "keep_minus_toss": 2.5,
+     "inked_minus_opener": -0.4
+    },
+    {
+     "cost": "3",
+     "ink": "uninkable",
+     "opener": 115835,
+     "keep_rate": 55.7,
+     "kept_wr": 49.9,
+     "tossed_wr": 46.1,
+     "inked_t3_wr": 0.0,
+     "inked_t3_n": 1,
+     "played_t3_wr": 51.4,
+     "opener_wr": 48.2,
+     "keep_minus_toss": 3.8,
+     "inked_minus_opener": -48.2
+    },
+    {
+     "cost": "4",
+     "ink": "inkable",
+     "opener": 323348,
+     "keep_rate": 33.2,
+     "kept_wr": 48.8,
+     "tossed_wr": 46.0,
+     "inked_t3_wr": 46.1,
+     "inked_t3_n": 123478,
+     "played_t3_wr": 49.7,
+     "opener_wr": 46.9,
+     "keep_minus_toss": 2.8,
+     "inked_minus_opener": -0.8
+    },
+    {
+     "cost": "4",
+     "ink": "uninkable",
+     "opener": 215610,
+     "keep_rate": 41.1,
+     "kept_wr": 48.8,
+     "tossed_wr": 45.8,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 50.7,
+     "opener_wr": 47.0,
+     "keep_minus_toss": 3.0,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "5",
+     "ink": "inkable",
+     "opener": 215748,
+     "keep_rate": 20.3,
+     "kept_wr": 48.3,
+     "tossed_wr": 44.7,
+     "inked_t3_wr": 44.3,
+     "inked_t3_n": 87049,
+     "played_t3_wr": 48.3,
+     "opener_wr": 45.4,
+     "keep_minus_toss": 3.6,
+     "inked_minus_opener": -1.1
+    },
+    {
+     "cost": "5",
+     "ink": "uninkable",
+     "opener": 68694,
+     "keep_rate": 21.3,
+     "kept_wr": 52.9,
+     "tossed_wr": 46.9,
+     "inked_t3_wr": null,
+     "inked_t3_n": 0,
+     "played_t3_wr": 62.1,
+     "opener_wr": 48.1,
+     "keep_minus_toss": 6.0,
+     "inked_minus_opener": null
+    },
+    {
+     "cost": "6+",
+     "ink": "inkable",
+     "opener": 421958,
+     "keep_rate": 15.7,
+     "kept_wr": 50.3,
+     "tossed_wr": 45.5,
+     "inked_t3_wr": 44.7,
+     "inked_t3_n": 183328,
+     "played_t3_wr": 57.2,
+     "opener_wr": 46.2,
+     "keep_minus_toss": 4.8,
+     "inked_minus_opener": -1.5
+    },
+    {
+     "cost": "6+",
+     "ink": "uninkable",
+     "opener": 101042,
+     "keep_rate": 13.4,
+     "kept_wr": 50.2,
+     "tossed_wr": 44.2,
+     "inked_t3_wr": 50.0,
+     "inked_t3_n": 2,
+     "played_t3_wr": 51.7,
+     "opener_wr": 45.0,
+     "keep_minus_toss": 6.0,
+     "inked_minus_opener": 5.0
+    }
+   ]
+  },
+  "deck_persistence": {
+   "best": {
+    "half_life_weeks": null,
+    "shrink_games": 400,
+    "rmse": 2.11
+   },
+   "last_week_raw": 2.31,
+   "table": [
+    [
+     null,
+     400,
+     2.11
+    ],
+    [
+     1,
+     400,
+     2.15
+    ],
+    [
+     null,
+     200,
+     2.16
+    ],
+    [
+     1,
+     200,
+     2.18
+    ],
+    [
+     null,
+     100,
+     2.21
+    ],
+    [
+     1,
+     100,
+     2.22
+    ],
+    [
+     2,
+     400,
+     2.23
+    ],
+    [
+     1,
+     50,
+     2.24
+    ],
+    [
+     null,
+     50,
+     2.25
+    ],
+    [
+     1,
+     25,
+     2.26
+    ]
+   ]
+  },
+  "matchup_persistence": {
+   "best": {
+    "half_life_weeks": 2,
+    "shrink_games": 50,
+    "rmse": 4.39
+   },
+   "last_week_raw": 5.2,
+   "table": [
+    [
+     2,
+     50,
+     4.39
+    ],
+    [
+     4,
+     50,
+     4.41
+    ],
+    [
+     1,
+     50,
+     4.42
+    ],
+    [
+     2,
+     25,
+     4.42
+    ],
+    [
+     1,
+     25,
+     4.43
+    ],
+    [
+     4,
+     25,
+     4.45
+    ],
+    [
+     2,
+     100,
+     4.47
+    ],
+    [
+     4,
+     100,
+     4.47
+    ],
+    [
+     1,
+     10,
+     4.51
+    ],
+    [
+     2,
+     10,
+     4.51
+    ]
+   ]
+  },
+  "share_momentum": {
+   "pairs": 115,
+   "corr": 0.044,
+   "after_jump_n": 17,
+   "after_jump_mean_next": -0.2,
+   "after_jump_kept_rising": 8
+  },
+  "field_ev_vs_raw": {
+   "weeks": [
+    {
+     "week": "2026-10-18",
+     "decks": 22,
+     "raw_rho": 0.724,
+     "ev_rho": 0.694
+    },
+    {
+     "week": "2026-10-25",
+     "decks": 22,
+     "raw_rho": 0.616,
+     "ev_rho": 0.452
+    },
+    {
+     "week": "2026-11-01",
+     "decks": 21,
+     "raw_rho": 0.716,
+     "ev_rho": 0.661
+    },
+    {
+     "week": "2026-11-08",
+     "decks": 20,
+     "raw_rho": 0.741,
+     "ev_rho": 0.665
+    },
+    {
+     "week": "2026-11-15",
+     "decks": 19,
+     "raw_rho": 0.905,
+     "ev_rho": 0.898
+    },
+    {
+     "week": "2026-11-22",
+     "decks": 20,
+     "raw_rho": 0.711,
+     "ev_rho": 0.741
+    },
+    {
+     "week": "2026-11-29",
+     "decks": 23,
+     "raw_rho": 0.638,
+     "ev_rho": 0.596
+    },
+    {
+     "week": "2026-12-06",
+     "decks": 22,
+     "raw_rho": 0.829,
+     "ev_rho": 0.722
+    }
+   ],
+   "mean_raw_rho": 0.735,
+   "mean_ev_rho": 0.679
+  }
+ }
+}

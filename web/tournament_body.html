@@ -22,6 +22,16 @@ return `<tr><td>${n}</td><td>${v==null?'–':v.toFixed(0)+'%'}</td><td>${l[0]}-$
 function bump(k,x){const L=JSON.parse(localStorage.getItem(key())||'{}');L[k]=L[k]||[0,0];L[k][x]++;localStorage.setItem(key(),JSON.stringify(L));log()}
 $('q').onchange=load;$('seat').onchange=calc;$('mir').onchange=calc;$('mydeck').onchange=log;$('reset').onclick=()=>{localStorage.removeItem('field-'+$('q').value);load()};$('clear').onclick=()=>{localStorage.removeItem(key());log()};load();
 </script>
+<h2>Real event results</h2>
+<div id="ibf"></div>
+<script>(async()=>{let D;try{D=await (await fetch('data/inkborn.json')).json()}catch(e){return}if(!D||!D.rows||!D.rows.length)return;
+const R=D.rows.filter(r=>r.players>=40),f=(v,d=1)=>v.toFixed(d),cap=s=>s.split('/').map(w=>w[0].toUpperCase()+w.slice(1)).join('/');
+const best=[...R].sort((a,b)=>b.conv-a.conv).slice(0,3);
+const sm=`<p class="sm easy">Across ${D.events.length} big events (${D.players.toLocaleString()} players), <b>${cap(best[0].inks)}</b> made the top eighth most often for how many people played it.${best[1]?` Next: <b>${cap(best[1].inks)}</b> and <b>${cap(best[2].inks)}</b>.`:''}</p>`;
+const rows=R.map(r=>`<tr><td><b>${cap(r.inks)}</b>${r.ladder.length?`<br><span class="m">${r.ladder.join(', ')}</span>`:''}</td><td>${r.players}</td><td>${f(r.share)}%</td><td>${f(r.wr)}%</td><td>${r.cut} (${f(r.cutshare)}%)</td><td class="${r.conv>=1.15?'up':r.conv<=0.85?'dn':''}">${f(r.conv,2)}x</td><td>${r.wins}</td></tr>`).join('');
+const ev=D.events.map(e=>`<li>${e.date} · ${e.url?`<a href="${e.url}" target="_blank" rel="noopener">${e.name}</a>`:e.name} · ${e.players} players${e.winner?` · won by ${cap(e.winner)}`:''}</li>`).join('');
+document.getElementById('ibf').innerHTML=sm+`<div class="dt"><table><tr><th>Inks</th><th>Players</th><th>Share</th><th>Match WR</th><th>Top eighth</th><th>vs share</th><th>Wins</th></tr>${rows}</table>
+<p class="m">Top eighth = finished in the top 12.5% of the event. “vs share” above 1.00x means it placed better than its numbers. Inks only, so one row can hold several ladder decks. Data: <a href="https://www.inkbornforge.com/results" target="_blank" rel="noopener">InkbornForge</a>, Set 14 Core events with ink data, updated ${D.updated}.</p><ul class="m">${ev}</ul></div>`})()</script>
 <h2 class="dt">Second opinion: tournament results</h2>
 <p class="m dt" id="tnote"></p><div id="tsec" class="dt"></div>
 <script>(async()=>{const T=await (await fetch('data/inkdecks_tier.json')).json();const L=await (await fetch('data/bo3.json')).json();

@@ -70,18 +70,18 @@ def rk(dd,key='ev'):
     h=''
     for i,x in enumerate(R,1):
         dots=''.join(f'<i style="background:{INK.get(c,"#888")}"></i>' for c in x['colors'])
-        h+=f'<div class="n">{i}</div><div class="nm"><span class="dots">{dots}</span><b>{x["n"]}</b></div><div class="v">{x[f]:.1f}%</div><div class="seat"><div class="bar2"><i style="width:{100*(x[f]-lo)/(hi-lo):.0f}%"></i></div><small>Play {x["evp"]:.1f} · Draw {x["evd"]:.1f}</small></div>'
+        h+=f'<div class="n">{i}</div><div class="nm"><span class="dots">{dots}</span><b>{x["n"]}</b></div><div class="v">{x[f]:.1f}%</div><div class="seat"><div class="bar2"><i style="width:{100*(x[f]-lo)/(hi-lo):.0f}%"></i></div><small>OTP {x["evp"]:.1f} · OTD {x["evd"]:.1f}</small></div>'
     return h
 def easy(dd):
     for x in dd['decks']:
         x['evp']=seat(x,'otp');x['evd']=seat(x,'otd')
     a=max(dd['decks'],key=lambda x:x['ev']);z=max(dd['decks'],key=lambda x:x['evd'])
     t=f'<b>Easy pick: {a["n"]}.</b> It wins the most against what people are playing right now.'
-    if z['n']==a['n']:t+=' It also holds up best when you go second.'
-    else:t+=f' If you are worried about going second, <b>{z["n"]}</b> holds up best there.'
+    if z['n']==a['n']:t+=' It also holds up best on the draw (OTD).'
+    else:t+=f' If you are worried about going second, <b>{z["n"]}</b> holds up best on the draw (OTD).'
     return t
 idx=idx.replace('{{EASY}}',easy(d3))
-idx=idx.replace('{{RANK1}}',rk(d)).replace('{{RANK3}}',rk(d3)).replace('{{RANK1D}}',rk(d,'d')).replace('{{RANK3D}}',rk(d3,'d')).replace('{{RANK1F}}',rk(d,'f')).replace('{{RANK3F}}',rk(d3,'f')).replace('{{TOP1N}}',sorted(d['decks'],key=lambda x:-x['ev'])[0]['n']).replace('{{TOP3N}}',sorted(d3['decks'],key=lambda x:-x['ev'])[0]['n'])
+idx=idx.replace('{{RANK1}}',rk(d)).replace('{{RANK3}}',rk(d3)).replace('{{RANK1D}}',rk(d,'d')).replace('{{RANK3D}}',rk(d3,'d')).replace('{{TOP1N}}',sorted(d['decks'],key=lambda x:-x['ev'])[0]['n']).replace('{{TOP3N}}',sorted(d3['decks'],key=lambda x:-x['ev'])[0]['n'])
 page('Lorcana Core – Tournament Prep',idx,'index.html')
 page('Community trends',open(f'{site}/trends_body.html').read(),'trends.html')
 page('History','<h1>History</h1><p class="lead">Daily snapshots of each deck\'s expected win rate and share. Lines fill in as nights accumulate.</p>'+open(f'{site}/history_body.html').read(),'history.html')

@@ -43,6 +43,7 @@ tot=sum(n for _,_,n in prof);il=collections.Counter()
 for s,cc,n in prof:
     for k in cc:il[k]+=n/tot
 cen={s:cc for s,cc,n in prof}
+def dl(x,t=None):return f'<a href="https://duels.ink/decks/{x["id"]}/view" target="_blank" rel="noopener">{e(t or x["name"])}</a>'
 def pct(v):return f'{v*100:.0f}%'
 def tbl(head,rows):return '<table><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</table>'
 rise=sorted([k for k in ir if ir[k]>=0.05],key=lambda k:-(ir[k]-ip.get(k,0)))[:14]
@@ -53,7 +54,8 @@ for s in rank[:12]:
     g=[x for x in R+P if x['arch']==s and x['sim']>=0.6 and x['createdAt'][:10]>=(today-datetime.timedelta(days=28)).isoformat()]
     if len(g)<5:continue
     ii=inc(g);out=[f'{e(nm(k))} {pct(v)}' for k,v in sorted(ii.items(),key=lambda t:-t[1]) if v>=0.3 and cen[s].get(k,0)==0][:5]
-    if out:arch.append((NAME.get(s,s),len(g),', '.join(out)))
+    ex=max(g,key=lambda x:(x['copyCount'],x['likeCount'],x['updatedAt']))
+    if out:arch.append((NAME.get(s,s),len(g),', '.join(out),dl(ex)))
 eng=[x for x in S if x['sim']<0.5 and x['updatedAt'][:10]>=d42 and (x['copyCount']>=100 or ((x.get('wr') or {}).get('games',0) or 0)>=500)]
 eng.sort(key=lambda x:-x['copyCount'])
 def wrs(x):
@@ -61,13 +63,13 @@ def wrs(x):
     return '–' if not w.get('winRate') else f"{w['winRate']:.1f}% ({w['games']:,} g)"
 cre=[x for x in S if x['ownerHandle'] in CR and (x.get('wr') or {}).get('games',0)>=50 and x['updatedAt'][:10]>=d42]
 cre.sort(key=lambda x:-(x['wr']['winRate'] or 0))
-page=f'''<h1>Community decklist trends</h1><p class="m">{len(D)} public Core decks. Kept {len(S)} valid 60-card, 2-ink, 4-copy-max decks with 12–30 distinct cards (removes singleton and joke piles); {len(Cs)} are credible (≥50% overlap with a ladder deck, real engagement, or creator-made). Compared {len(R)} decks created in the last 14 days with {len(P)} created 14–42 days ago. Community win rates are small samples across all ranks.</p>
+page=f'''<h1>Community decklist trends</h1><p class="m dt">{len(D)} public Core decks. Kept {len(S)} valid 60-card, 2-ink, 4-copy-max decks with 12–30 distinct cards (removes singleton and joke piles); {len(Cs)} are credible (≥50% overlap with a ladder deck, real engagement, or creator-made). Compared {len(R)} decks created in the last 14 days with {len(P)} created 14–42 days ago. Community win rates are small samples across all ranks.</p>
 <h2>Rising cards</h2>{tbl(['Card','Last 14d','Before','On ladder'],[(e(nm(k)),pct(ir[k]),pct(ip.get(k,0)),pct(il.get(k,0))) for k in rise])}
 <h2>Falling cards</h2>{tbl(['Card','Last 14d','Before','On ladder'],[(e(nm(k)),pct(ir.get(k,0)),pct(ip[k]),pct(il.get(k,0))) for k in fall])}
 <h2>Surprise tech (common in community, rare on ladder)</h2>{tbl(['Card','Community','Ladder','Cost'],[(e(nm(k)),pct(ir[k]),pct(il.get(k,0)),C.get(k,{}).get('cost','?')) for k in sur]) if sur else '<p class="m">None right now.</p>'}
-<h2>Cards in recent builds of each ladder deck that the ladder core does not run</h2>{tbl(['Deck','Builds','Cards (share of builds)'],arch)}
-<h2>Engaged decks that do not match a ladder deck</h2>{tbl(['Deck','Inks','Copies','Tracked WR','Closest ladder deck'],[(e(x['name']),'/'.join(x['colors']),x['copyCount'],wrs(x),e(NAME.get(x['arch'],'?'))+f" ({x['sim']:.0%})") for x in eng[:12]])}
-<h2>Creator decks with 50+ tracked games</h2>{tbl(['Creator','Deck','Closest ladder deck','Tracked WR'],[(e(x['ownerHandle']),e(x['name']),e(NAME.get(x['arch'],'?')),wrs(x)) for x in cre[:15]])}'''
+<h2>Cards in recent builds of each ladder deck that the ladder core does not run</h2>{tbl(['Deck','Builds','Cards (share of builds)','Example build'],arch)}
+<h2>Engaged decks that do not match a ladder deck</h2>{tbl(['Deck','Inks','Copies','Tracked WR','Closest ladder deck'],[(dl(x),'/'.join(x['colors']),x['copyCount'],wrs(x),e(NAME.get(x['arch'],'?'))+f" ({x['sim']:.0%})") for x in eng[:12]])}
+<h2>Creator decks with 50+ tracked games</h2>{tbl(['Creator','Deck','Closest ladder deck','Tracked WR'],[(e(x['ownerHandle']),dl(x),e(NAME.get(x['arch'],'?')),wrs(x)) for x in cre[:15]])}'''
 open(f'{site}/trends_body.html','w').write(page)
 os.makedirs(store,exist_ok=True)
 json.dump(dict(date=wj['fetched'],n=len(Cs),recent=len(R),inc_recent={k:round(v,3) for k,v in ir.items() if v>=0.03},names={k:nm(k) for k in ir if ir[k]>=0.03}),open(f'{store}/{wj["fetched"]}.json','w'),separators=(',',':'))

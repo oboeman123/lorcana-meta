@@ -1,6 +1,6 @@
 <h1>Tournament mode</h1>
 <div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label>
-<label>Rank by<select id="seat"><option value="ev">Overall</option><option value="evd">On the draw</option><option value="floor">Worst seat</option></select></label>
+<label>Rank by<select id="seat"><option value="ev">Overall</option><option value="evd">OTD</option></select></label>
 <label style="flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="mir" checked> Include mirror (50%)</label><button id="reset" style="margin-left:auto">Reset to ladder</button></div>
 <div class="cards"><div class="c"><h3>Expected field</h3><div id="field"></div></div><div class="c"><h3>Best deck for that field</h3><div id="rank"></div></div></div>
 <h2 class="dt">Practice log</h2>
@@ -14,7 +14,7 @@ $('mydeck').innerHTML=D.decks.map((d,i)=>`<option value=${i}>${d.n}</option>`).j
 function calc(){const inc=$('mir').checked,by=$('seat').value;
 const ws=(d,i,get)=>{let s=0,w=0;D.top12short.forEach((n,j)=>{const m=d.mu[j];const v=get(m,i,j);if(v==null)return;if(d.short===n&&!inc)return;s+=share[j]*v;w+=share[j]});return w?s/w:0};
 const r=D.decks.map((d,i)=>{const ev=ws(d,i,(m,i,j)=>D.mat[i][j]),evp=ws(d,i,m=>m.mirror?50:m.otp),evd=ws(d,i,m=>m.mirror?50:m.otd);return{n:d.n,ev,evp,evd,floor:Math.min(evp,evd)}}).sort((a,b)=>b[by]-a[by]);
-$('rank').innerHTML=r.map((x,k)=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:10px"><span>${k+1}. ${dots(D.decks.find(d=>d.n===x.n).colors)} ${x.n}</span><b>${x[by].toFixed(1)}%</b></div><div class=bar2 style="margin-top:4px"><i style="width:${Math.max(4,Math.min(100,(x[by]-44)*12))}%"></i></div><div class="m" style="font-size:12.5px;margin-top:3px">Play ${x.evp.toFixed(1)} · Draw ${x.evd.toFixed(1)}</div></div>`).join('')}
+$('rank').innerHTML=r.map((x,k)=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:10px"><span>${k+1}. ${dots(D.decks.find(d=>d.n===x.n).colors)} ${x.n}</span><b>${x[by].toFixed(1)}%</b></div><div class=bar2 style="margin-top:4px"><i style="width:${Math.max(4,Math.min(100,(x[by]-44)*12))}%"></i></div><div class="m" style="font-size:12.5px;margin-top:3px">OTP ${x.evp.toFixed(1)} · OTD ${x.evd.toFixed(1)}</div></div>`).join('')}
 function key(){return 'plog-'+$('q').value}
 function log(){const L=JSON.parse(localStorage.getItem(key())||'{}');const i=+$('mydeck').value,d=D.decks[i];
 $('plog').innerHTML='<table><tr><th>Opponent</th><th>Ladder WR</th><th>Your W-L</th><th>Your WR</th><th></th></tr>'+D.top12short.map((n,j)=>{const k=d.slug+'|'+n,l=L[k]||[0,0],t=l[0]+l[1];const v=D.mat[i][j];

@@ -18,7 +18,7 @@ function draw(){const L=D[$('q').value],A=L.decks[+$('a').value],B=L.decks[+$('b
  if(h2h&&h2h.wr!=null)sum.push(`Head to head, <b>${A.n}</b> wins ${f(h2h.wr,0)}% against ${B.n}${h2hb?` (${B.n} wins ${f(h2hb.wr,0)}% the other way)`:''}.`);
  sum.push(`Across shared opponents, ${A.n} is better in ${aw} matchups and ${B.n} in ${bw}.`);
  sum.push(`The lists share ${shared.length} cards; ${onlyA.length} are only in ${A.n} and ${onlyB.length} only in ${B.n}.`);
- $('out').innerHTML=sum.map((t,i)=>`<div class="insight"><div class="i">${i+1}</div><p>${t}</p></div>`).join('')+'<h2>Results</h2>'+T+'<h2>Matchups (win rate %)</h2>'+M+`<h2>List differences</h2><div class="cards"><div class="c"><h3>Only ${A.n}</h3><p class="m">${onlyA.map(k=>ca[k]+'× '+nm[k]).join(', ')||'–'}</p></div><div class="c"><h3>Only ${B.n}</h3><p class="m">${onlyB.map(k=>cb[k]+'× '+nm[k]).join(', ')||'–'}</p></div></div><p class="m">Shared: ${shared.map(k=>nm[k]+' ('+ca[k]+' vs '+cb[k]+')').join(', ')}</p>`}
+ $('out').innerHTML=sum.map((t,i)=>`<div class="insight"><div class="i">${i+1}</div><p>${t}</p></div>`).join('')+'<div class="dt"><h2>Results</h2>'+T+'<h2>Matchups (win rate %)</h2>'+M+`<h2>List differences</h2><div class="cards"><div class="c"><h3>Only ${A.n}</h3><p class="m">${onlyA.map(k=>ca[k]+'× '+nm[k]).join(', ')||'–'}</p></div><div class="c"><h3>Only ${B.n}</h3><p class="m">${onlyB.map(k=>cb[k]+'× '+nm[k]).join(', ')||'–'}</p></div></div><p class="m">Shared: ${shared.map(k=>nm[k]+' ('+ca[k]+' vs '+cb[k]+')').join(', ')}</p></div>`}
 $('q').onchange=()=>{fill();draw()};$('a').onchange=draw;$('b').onchange=draw;
 (async()=>{for(const q of['bo1','bo3'])D[q]=await (await fetch('data/'+q+'.json')).json();fill();draw()})();
 </script>

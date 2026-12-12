@@ -3,7 +3,7 @@
 <label>Rank by<select id="seat"><option value="ev">Overall</option><option value="evd">On the draw</option><option value="floor">Worst seat</option></select></label>
 <label style="flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="mir" checked> Include mirror (50%)</label><button id="reset" style="margin-left:auto">Reset to ladder</button></div>
 <div class="cards"><div class="c"><h3>Expected field</h3><div id="field"></div></div><div class="c"><h3>Best deck for that field</h3><div id="rank"></div></div></div>
-<h2>Practice log</h2>
+<h2 class="dt">Practice log</h2>
 <div class="ctl"><label>Your deck<select id="mydeck"></select></label><button id="clear" style="margin-left:auto">Clear log</button></div><div id="plog"></div>
 <script>
 let D,share=[];const $=i=>document.getElementById(i);
@@ -22,15 +22,15 @@ return `<tr><td>${n}</td><td>${v==null?'–':v.toFixed(0)+'%'}</td><td>${l[0]}-$
 function bump(k,x){const L=JSON.parse(localStorage.getItem(key())||'{}');L[k]=L[k]||[0,0];L[k][x]++;localStorage.setItem(key(),JSON.stringify(L));log()}
 $('q').onchange=load;$('seat').onchange=calc;$('mir').onchange=calc;$('mydeck').onchange=log;$('reset').onclick=()=>{localStorage.removeItem('field-'+$('q').value);load()};$('clear').onclick=()=>{localStorage.removeItem(key());log()};load();
 </script>
-<h2>Second opinion: tournament results</h2>
-<p class="m" id="tnote"></p><div id="tsec"></div>
+<h2 class="dt">Second opinion: tournament results</h2>
+<p class="m dt" id="tnote"></p><div id="tsec" class="dt"></div>
 <script>(async()=>{const T=await (await fetch('data/inkdecks_tier.json')).json();const L=await (await fetch('data/bo3.json')).json();
 const rk=[...L.decks].sort((a,b)=>b.ev-a.ev);const pos=n=>{const i=rk.findIndex(d=>d.short===n);return i<0?null:i+1};
 document.getElementById('tnote').textContent='inkdecks tier list, '+T.window;
 const verdict=(r,p)=>{if(p==null)return'<span class="m">not in ladder top 10</span>';const hi=r.tier==='S'||r.tier==='A';if(hi&&p>=7)return'<span class="pill good">Tournament-favoured</span>';if(!hi&&p<=6)return'<span class="pill bad">Ladder-favoured</span>';return hi?'<span class="m">Agree: strong</span>':'<span class="m">Agree: middling</span>'};
 document.getElementById('tsec').innerHTML='<table><tr><th>inkdecks #</th><th>Deck</th><th>Tier</th><th>Composite</th><th>Top 25%</th><th>Wins</th><th>Events</th><th>Confidence</th><th>Ladder rank (BO3)</th><th>Read</th></tr>'+T.rows.map(r=>{const p=r.ladder?pos(r.ladder):null;return`<tr><td>${r.rank}</td><td>${window.dots?dots(r.colors):''} ${r.name}${r.ladder?' <span class="m">('+r.ladder+')</span>':''}</td><td><b>${r.tier}</b></td><td>${r.composite.toFixed(2)}x</td><td>${r.top25.toFixed(2)}x</td><td>${r.winners==null?'–':r.winners.toFixed(1)+'x'}</td><td>${r.tournaments}</td><td>${r.confidence}</td><td>${p||'–'}</td><td>${verdict(r,p)}</td></tr>`}).join('')+'</table>'})()</script>
-<h2>Recent winners at 3★ events</h2>
-<div id="wins"></div>
+<h2 class="dt">Recent winners at 3★ events</h2>
+<div id="wins" class="dt"></div>
 <script>(async()=>{const T=await (await fetch('data/inkdecks_tier.json')).json();const W=T.winners||[];const c={};W.forEach(w=>c[w.archetype]=(c[w.archetype]||0)+1);
 document.getElementById('wins').innerHTML='<p>'+Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<span class="chip">'+k+' <em>'+v+'</em></span>').join(' ')+'</p><div class="tw"><table><tr><th>Date</th><th>Event</th><th>Players</th><th>Deck</th><th>Archetype</th><th>Record</th></tr>'+W.map(w=>`<tr><td>${w.date}</td><td>${w.event}</td><td>${w.players}</td><td>${window.dots?dots(w.colors):''} ${w.deck} <span class="m">by ${w.pilot}</span></td><td>${w.archetype}</td><td>${w.record}</td></tr>`).join('')+'</table></div>'})()</script>
 <style>.chip{background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:5px 10px;font-size:13.5px;display:inline-flex;gap:8px;align-items:center}.chip em{font-style:normal;background:var(--gold);color:#1a1200;border-radius:6px;font-size:11.5px;font-weight:800;padding:1px 6px}</style>

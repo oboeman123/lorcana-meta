@@ -1,4 +1,6 @@
 (function(){
+var DM=localStorage.getItem('detail-v1')||'simple';function setDM(m){DM=m;localStorage.setItem('detail-v1',m);document.body.classList.toggle('simple',m==='simple');document.body.classList.toggle('deep',m==='deep');document.querySelectorAll('.dm button').forEach(function(b){b.classList.toggle('on',b.dataset.d===m)});window.dispatchEvent(new Event('detailchange'))}
+document.querySelectorAll('.dm button').forEach(function(b){b.onclick=function(){setDM(b.dataset.d)}});setDM(DM);
 const here=location.pathname.split('/').pop()||'index.html';
 document.querySelectorAll('.nav a,.menu a,.btab a').forEach(a=>{if(a.getAttribute('href')===here){a.classList.add('on');const d=a.closest('.dd');if(d)d.classList.add('on')}});
 document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});

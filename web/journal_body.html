@@ -75,7 +75,7 @@ function chart(A){const S=A.series;if(S.length<3)return'';const W=320,H=150,P=22
  const line=k=>S.map((x,i)=>(i?'L':'M')+gx(i).toFixed(1)+' '+gy(x[k]).toFixed(1)).join('');
  const grid=[0,5,10,15,20].filter(v=>v<=mx).map(v=>`<line x1="${P}" x2="${W-8}" y1="${gy(v)}" y2="${gy(v)}" stroke="#25305c" stroke-width=".6"/><text x="2" y="${gy(v)+3}" font-size="8" fill="#8892b8">${v}</text>`).join('');
  return`<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Lore over the game">${grid}<path d="${line('op')}" fill="none" stroke="#ff6f7a" stroke-width="2"/><path d="${line('me')}" fill="none" stroke="#f2c14e" stroke-width="2.4"/><text x="${P}" y="${H-3}" font-size="8" fill="#8892b8">start</text><text x="${W-30}" y="${H-3}" font-size="8" fill="#8892b8">end</text></svg><p class="m lg"><i style="background:#f2c14e"></i> You <i style="background:#ff6f7a"></i> Opponent</p>`}
-function fd(f,open){const p=pbOf(f.strategy);return`<div class="fd ${f.kind}"><b>${esc(f.title)}</b>${f.turn?`<span class="tn">turn ${f.turn}</span>`:''}${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}<details><summary>The evidence</summary><p>${esc(f.evidence)}</p></details>${p?`<a class="pbl" href="playbook.html#${p.id}">${esc(p.title)}</a>`:''}</div>`}
+function fd(f,open){const p=pbOf(f.strategy);return`<div class="fd ${f.kind}"><b>${esc(f.title)}</b>${f.turn?`<span class="tn">turn ${f.turn}</span>`:''}${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}<details class="dt"><summary>The evidence</summary><p>${esc(f.evidence)}</p></details>${p?`<a class="pbl" href="playbook.html#${p.id}">${esc(p.title)}</a>`:''}</div>`}
 function showReview(A,url){CUR={A,url};const m=A.meta,win=m.win;const wl=win==null?'Result unknown':win?'Win':'Loss';
  const goodH=A.good.length?A.good.slice(0,6).map(f=>fd(f)).join(''):'<p class="m">Nothing stood out as clearly good in this game.</p>';
  const poorH=A.poor.length?A.poor.slice(0,8).map(f=>fd(f)).join(''):'<p class="m">No clear mistakes found. That does not mean a perfect game, only that none of the checks fired.</p>';
@@ -86,13 +86,14 @@ function showReview(A,url){CUR={A,url};const m=A.meta,win=m.win;const wl=win==nu
  const fails=[...new Set(A.poor.map(f=>f.strategy).filter(Boolean))];
  $('rev').innerHTML=`<div class="rp"><div class="rh ${win?'w':win===false?'l':''}"><div class="gr"><b>${A.grade}</b><span>${A.score}</span></div><div><div class="wl">${wl}</div><div class="m">${esc(archName(A.myDeck.slug)||A.myDeck.arch||'Your deck')} vs ${esc(opp.deck||'unknown deck')}</div><div class="m">${m.first==null?'':(m.first?'On the play':'On the draw')} · ${m.turns} turns · ${m.finalLore[0]} to ${m.finalLore[1]}${m.reason?' · '+esc(m.reason):''}</div></div></div>
  <p class="quad">${esc(A.quad)}</p>
+ ${A.poor.length?`<p class="sm easy">Biggest thing to fix: <b>${esc(A.poor[0].title)}</b>.${A.poor[0].fix?' '+esc(A.poor[0].fix):''}</p>`:''}
  <details class="acc"><summary>What went well<span class="ct">${A.good.length}</span></summary><div class="ab">${goodH}</div></details>
  <details class="acc" open><summary>What went poorly<span class="ct">${A.poor.length}</span></summary><div class="ab">${poorH}</div></details>
  <details class="acc" open><summary>How to improve<span class="ct">${A.plan.length}</span></summary><div class="ab">${planH}</div></details>
- <details class="acc"><summary>Lore race</summary><div class="ab">${chart(A)}</div></details>
- <details class="acc"><summary>Opening hand</summary><div class="ab">${mu}</div></details>
- <details class="acc"><summary>Opponent</summary><div class="ab">${oppH}</div></details>
- <details class="acc"><summary>Turn by turn</summary><div class="ab"><div class="rds">${rounds}</div></div></details>
+ <details class="acc dt"><summary>Lore race</summary><div class="ab">${chart(A)}</div></details>
+ <details class="acc dt"><summary>Opening hand</summary><div class="ab">${mu}</div></details>
+ <details class="acc dt"><summary>Opponent</summary><div class="ab">${oppH}</div></details>
+ <details class="acc dt"><summary>Turn by turn</summary><div class="ab"><div class="rds">${rounds}</div></div></details>
  <h2>Notes</h2>
  <div class="ctl"><label>My deck<input id="r-my" value="${esc(A.myDeck.arch||'')}" list="decks"></label><label>Opponent's deck<input id="r-opp" value="${esc(opp.deck||'')}" list="decks"></label><label>Rating of my play<select id="r-rate"><option value="">–</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label></div>
  ${notesHtml({turning:A.poor[0]&&A.poor[0].turn?`Turn ${A.poor[0].turn}: ${A.poor[0].title}. `:''},'r-')}

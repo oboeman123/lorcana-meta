@@ -29,6 +29,7 @@ shutil.copy(os.path.join(web,'analyze.js'),site+'/analyze.js')
 shutil.copy(os.path.join(web,'..','data','inkdecks_tier.json'),site+'/data/inkdecks_tier.json')
 shutil.copy(os.path.join(web,'..','data','worlds2026.json'),site+'/data/worlds2026.json')
 if os.path.exists('cardimg.json'):shutil.copy('cardimg.json',site+'/data/cardimg.json')
+if os.path.exists('cardart.json'):shutil.copy('cardart.json',site+'/data/cardart.json')
 import re
 txt=open('cards.js',encoding='utf8',errors='ignore').read()
 cards={}

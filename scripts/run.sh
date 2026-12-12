@@ -8,6 +8,7 @@ for q in bo1 bo3; do python3 "$ROOT/scripts/analyze.py" $q >/dev/null; done
 python3 "$ROOT/scripts/inkborn.py" "$ROOT/site" "$ROOT/data/inkborn" || echo "inkborn step failed; continuing"
 python3 "$ROOT/scripts/playhub.py" "$ROOT/site" "$ROOT/data/playhub" || echo "playhub step failed; continuing"
 python3 "$ROOT/scripts/lorcast.py" "$ROOT/data/lorcast.json" || echo "lorcast step failed; continuing without card images"
+python3 "$ROOT/scripts/cardart.py" || echo "cardart step failed; game review keeps old card images"
 for q in bo1 bo3; do python3 "$ROOT/scripts/render.py" $q; done
 python3 "$ROOT/scripts/snapshot.py" "$ROOT/data/snapshots"
 python3 "$ROOT/scripts/community.py" "$ROOT/site" "$ROOT/data/community"

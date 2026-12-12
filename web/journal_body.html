@@ -1,3 +1,7 @@
+<style>.mcr{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 4px}.mcr.tiny{margin:0;gap:3px;flex-wrap:nowrap;flex:none}li.tl{display:flex;align-items:center;gap:9px;list-style:none;margin:5px 0 5px -18px}.mcw{position:relative;display:inline-block;line-height:0}.mc{width:50px;height:auto;aspect-ratio:5/7;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.35);background:#0d1431;cursor:zoom-in}.mcr.tiny .mc{width:38px;border-radius:3px}
+.mcw.dim .mc{opacity:.38;filter:grayscale(.6)}.mcw i,.mcx i{position:absolute;left:2px;right:2px;bottom:2px;font:700 9px/1.3 system-ui;font-style:normal;background:rgba(0,0,0,.72);color:#fff;border-radius:3px;text-align:center;padding:1px 0}
+.mcx{position:relative;display:inline-flex;align-items:center;justify-content:center;width:50px;aspect-ratio:5/7;font-size:9px;line-height:1.15;text-align:center;padding:3px;border:1px solid rgba(0,0,0,.25);border-radius:4px;background:#efe6d2;color:#333;overflow:hidden}.mcr.tiny .mcx{width:38px;font-size:7.5px}.mcx.dim{opacity:.4}
+.mcz{position:fixed;inset:0;background:rgba(5,8,20,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}.mcz img{max-width:min(92vw,420px);max-height:86vh;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}</style>
 <div class="ptabs"><a class="on" href="journal.html">Journal</a><a href="mulligan.html">Mulligan trainer</a><a href="playbook.html">Playbook</a><a href="matchday.html">Match-day card</a></div>
 <div class="jhd"><h1>Practice</h1><button class="btn pri" id="addb">+ Add games</button></div>
 
@@ -100,6 +104,12 @@ const letter=s=>s==null?null:s>=85?'A':s>=70?'B':s>=55?'C':'D';
 const gb=(l,t)=>`<span class="gb ${l||'n'}" title="${esc(t||'Grade')}">${l||'–'}</span>`;
 const dfmt=d=>{if(!d)return'';const x=new Date(d);return isNaN(x)?String(d).slice(0,10):x.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
 const pbOf=id=>PB.find(p=>p.id===id);
+let ART=null,ARTN=[];const nrm=t=>String(t||'').replace(/[‘’]/g,"'").normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const ARTU=(k,big)=>`https://cards.lorcast.io/card/digital/${big?'normal':'small'}/crd_${ART[k]}`;
+function cardsIn(text,max){if(!ART)return[];let t=' '+nrm(text)+' ';const out=[];for(const n of ARTN){if(out.length>=(max||8))break;const i=t.indexOf(n);if(i<0)continue;const a=t[i-1],b=t[i+n.length];if(/[a-z0-9]/.test(a)||/[a-z0-9]/.test(b))continue;out.push(n);t=t.split(n).join(' ')}return out}
+function mc(name,cls,badge){const k=nrm(name);if(!ART||!ART[k])return`<span class="mcx ${cls||''}" title="${esc(name)}">${esc(String(name).split(' - ')[0])}${badge?`<i>${esc(badge)}</i>`:''}</span>`;return`<span class="mcw ${cls||''}"><img class="mc" loading="lazy" src="${ARTU(k)}" data-big="${ARTU(k,1)}" alt="${esc(name)}" title="${esc(name)}">${badge?`<i>${esc(badge)}</i>`:''}</span>`}
+const mrow=(names,cls)=>names.length?`<div class="mcr ${cls||''}">${names.map(n=>mc(n)).join('')}</div>`:'';
+
 
 /* ---------- grading ---------- */
 const gradeOf=A=>({l:A.grade,s:A.score,p:A.poor.slice(0,3).map(f=>[f.title,f.strategy||'']),q:A.quad});
@@ -271,16 +281,16 @@ async function page(R,id){const bk=$('bk');const r=R.find(x=>x.id===id);const ct
  const tags=e.tags||(A?[...new Set(A.poor.map(f=>f.strategy).filter(Boolean))].slice(0,3):(r.gr&&r.gr.p||[]).map(p=>p[1]).filter(Boolean));
  const rid=r.g&&r.g.rid||(e.url&&idFrom(e.url));
  let body='';
- if(A){const fdh=(f)=>{const p=pbOf(f.strategy);return`<div class="fd ${f.kind}"><b>${esc(f.title)}</b>${f.turn?`<span class="tn">turn ${f.turn}</span>`:''}${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}<details class="dt"><summary>Evidence</summary><p>${esc(f.evidence)}</p></details>${p?`<a style="font-size:12.5px" href="playbook.html#${p.id}">${esc(p.title)}</a>`:''}</div>`};
+ if(A){const fdh=(f)=>{const p=pbOf(f.strategy);return`<div class="fd ${f.kind}"><b>${esc(f.title)}</b>${f.turn?`<span class="tn">turn ${f.turn}</span>`:''}${mrow(cardsIn(f.title+' . '+(f.evidence||''),7))}${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}<details class="dt"><summary>Evidence</summary><p>${esc(f.evidence)}</p></details>${p?`<a style="font-size:12.5px" href="playbook.html#${p.id}">${esc(p.title)}</a>`:''}</div>`};
   const plan=A.plan.map((x,k)=>{const p=pbOf(x.strategy);return`<div class="pl3"><span class="n">${k+1}</span><div><b>${esc(x.title)}</b><p>${esc(x.fix)}</p><p class="m">Ask yourself: ${esc(x.question)}</p>${p&&p.drill?`<p class="dr">Practice: ${esc(p.drill)}</p>`:''}</div></div>`}).join('');
-  const opp=A.opp;const rounds=A.rounds.map(x=>`<details class="rd ${x.own?'own':'opp'} ${x.flags}"><summary><b>${x.own?'You':'Opp'}</b> turn ${x.k}<span class="lore">${x.lore||''}</span><span class="ink">${x.avail||0} ink${x.own?', spent '+x.spent:''}</span></summary><ul>${x.lines.length?x.lines.map(l=>`<li>${esc(l)}</li>`).join(''):'<li class="m">No plays.</li>'}</ul></details>`).join('');
+  const opp=A.opp;const rounds=A.rounds.map(x=>`<details class="rd ${x.own?'own':'opp'} ${x.flags}"><summary><b>${x.own?'You':'Opp'}</b> turn ${x.k}<span class="lore">${x.lore||''}</span><span class="ink">${x.avail||0} ink${x.own?', spent '+x.spent:''}</span></summary><ul>${x.lines.length?x.lines.map(l=>{const c=cardsIn(l,5);return c.length?`<li class="tl"><div class="mcr tiny">${c.map(n=>mc(n)).join('')}</div><span>${esc(l)}</span></li>`:`<li>${esc(l)}</li>`}).join(''):'<li class="m">No plays.</li>'}</ul></details>`).join('');
   body=`<p style="font-size:15.5px;margin:12px 0">${esc(A.quad)}</p>
   <details class="acc" open><summary>What went poorly<span class="ct">${A.poor.length}</span></summary><div class="ab">${A.poor.slice(0,8).map(fdh).join('')||'<p class="m">No clear mistakes found.</p>'}</div></details>
   <details class="acc" open><summary>How to improve<span class="ct">${A.plan.length}</span></summary><div class="ab">${plan||'<p class="m">Nothing urgent.</p>'}</div></details>
   <details class="acc"><summary>What went well<span class="ct">${A.good.length}</span></summary><div class="ab">${A.good.slice(0,6).map(fdh).join('')||'<p class="m">Nothing stood out.</p>'}</div></details>
   <details class="acc"><summary>Lore race</summary><div class="ab">${lore(A.series)}</div></details>
-  <details class="acc"><summary>Opening hand</summary><div class="ab">${A.mull?`<p><b>Your seven:</b> ${A.initial.map(esc).join('; ')}</p>${A.mull.n?`<p><b>Put back ${A.mull.n}:</b> ${A.mull.toss.map(esc).join('; ')}</p><p><b>Drew:</b> ${A.mull.drawn.map(esc).join('; ')}</p>`:'<p>You kept all seven.</p>'}`:'<p class="m">Not in this log.</p>'}</div></details>
-  <details class="acc dt"><summary>Opponent</summary><div class="ab"><p>${opp.name?'Player: '+esc(opp.name)+'. ':''}${opp.mull!=null?`They put back ${opp.mull}. `:''}${A.ladWR!=null?`Ladder: ${A.ladWR.toFixed(0)}% for your deck.`:''}</p>${opp.cards.map(c=>`<span class="chip">T${c.turn} ${esc(c.name)} · ${c.cost}</span>`).join('')}</div></details>
+  <details class="acc" open><summary>Opening hand</summary><div class="ab">${A.mull?(()=>{const left=A.mull.toss.slice();const seven=A.initial.map(n=>{const i=left.indexOf(n);if(i>=0){left.splice(i,1);return mc(n,'dim','put back')}return mc(n)}).join('');return`<p class="m" style="margin:0 0 4px">Your seven${A.mull.n?` (faded = put back ${A.mull.n})`:', all kept'}</p><div class="mcr">${seven}</div>${A.mull.n?`<p class="m" style="margin:10px 0 4px">Drew</p><div class="mcr">${A.mull.drawn.map(n=>mc(n)).join('')}</div>`:''}<details class="dt" style="margin-top:8px"><summary>As text</summary><p>${A.initial.map(esc).join('; ')}${A.mull.n?`<br>Put back: ${A.mull.toss.map(esc).join('; ')}<br>Drew: ${A.mull.drawn.map(esc).join('; ')}`:''}</p></details>`})():'<p class="m">Not in this log.</p>'}</div></details>
+  <details class="acc dt"><summary>Opponent</summary><div class="ab"><p>${opp.name?'Player: '+esc(opp.name)+'. ':''}${opp.mull!=null?`They put back ${opp.mull}. `:''}${A.ladWR!=null?`Ladder: ${A.ladWR.toFixed(0)}% for your deck.`:''}</p><div class="mcr">${opp.cards.map(c=>mc(c.name,'','T'+c.turn)).join('')}</div></div></details>
   <details class="acc dt"><summary>Turn by turn</summary><div class="ab">${rounds}</div></details>`}
  else if(sv){body=`<p>${esc(sv.quad||'')}</p>${(sv.poor||[]).map(f=>`<div class="fd bad"><b>${esc(f.title)}</b>${f.fix?`<p class="fx">${esc(f.fix)}</p>`:''}</div>`).join('')}${(sv.good||[]).map(f=>`<div class="fd good"><b>${esc(f.title)}</b></div>`).join('')}`}
  else if(r.src==='ip'){body=`<p>${esc(e.event||'')} · ${esc(e.format||'')}${e.score?' · '+esc(e.score):''}</p>${(e.games||[]).map((x,k)=>`<p>Game ${k+1}: ${esc(x.res||'?')} ${x.seat?'on the '+esc(x.seat):''}${x.my!=null&&x.my!==''?` · lore ${esc(x.my)}–${esc(x.op)}`:''}</p>`).join('')}${(e.checks||[]).map(c=>`<div class="fd ${c.status}"><b>${esc(c.title)}</b></div>`).join('')}`}
@@ -348,5 +358,7 @@ $('bk').addEventListener('touchend',e=>{if(!tx)return;const dx=e.changedTouches[
  for(const q of['bo1','bo3'])LAD[q]=await (await fetch('data/'+q+'.json')).json();PB=(await (await fetch('data/playbook.json')).json()).strategies;try{ERAS=await (await fetch('data/eras.json')).json()}catch(e){}
  $('decks').innerHTML=ARCH.map(a=>`<option>${esc(a.name)}</option>`).join('');ipInit();
  const m=location.hash.match(/^#id=(.+)$/);if(m){showAdd(true);document.querySelector('#at [data-a="a-link"]').click();$('url').value=decodeURIComponent(m[1]);byLink()}
- lastH=location.hash;route();backfill()})();
+ lastH=location.hash;route();backfill();
+ try{ART=await (await fetch('data/cardart.json')).json();ARTN=Object.keys(ART).filter(n=>n.length>=5).sort((a,b)=>b.length-a.length);if(/^#\/g\//.test(location.hash))route()}catch(e){}})();
+document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img.mc');if(im){e.preventDefault();const o=document.createElement('div');o.className='mcz';o.innerHTML=`<img src="${im.dataset.big}" alt="${im.alt}">`;o.onclick=()=>o.remove();document.body.appendChild(o);return}});
 </script>

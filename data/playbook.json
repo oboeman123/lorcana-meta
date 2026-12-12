@@ -273,7 +273,7 @@
    "id": "play-around",
    "cat": "The race",
    "title": "Know the field and play around the big cards",
-   "rule": "Learn what the top decks do and their punishing cards (board wipes, removal songs, bounce). When ahead, do not overcommit into a wipe; two threats on board is often enough. When behind, you cannot play around everything: make them have it.",
+   "rule": "Learn what the top decks do and their punishing cards (board wipes, removal songs, bounce), and the turn they reach the ink for them. When ahead, do not overcommit into that turn; two threats on board is often enough. Do not banish a character whose \"when banished\" value helps them more than you. When behind, you cannot play around everything: make them have it.",
    "drill": "For each top-5 deck, write the 3 cards that punish you and what you do differently against them.",
    "sources": []
   },
@@ -313,7 +313,7 @@
    "id": "process",
    "cat": "Mental game",
    "title": "Judge the process, not the result",
-   "rule": "A good play can lose to a topdeck and a bad play can win because the opponent stumbled. Ask what was most likely to work given what you knew, not what happened. Do not change a card or a line until the same situation has gone wrong at least three times.",
+   "rule": "A good play can lose to a topdeck and a bad play can win because the opponent stumbled. Ask what was most likely to work given what you knew, not what happened. Do not change a card or a line until the same situation has gone wrong at least three times. Keep the match log: after a bad streak, your long-term numbers stop you scrapping a deck that is still good.",
    "drill": "For each loss this week, write one line: \"right play, bad result\" or \"wrong play\". Count both.",
    "sources": []
   },
@@ -350,10 +350,26 @@
    "sources": []
   },
   {
+   "id": "scenario",
+   "cat": "Practice",
+   "title": "Drill the scenarios that keep going wrong",
+   "rule": "Stack the opponent's best opening and play your normal shuffled hands into it. Rebuild a mid-game board you keep losing and replay it, changing one decision at a time. Play out bad hands instead of conceding, and practice stretching the game one more turn to learn how long your deck can hold before it must race.",
+   "drill": "Pick the board state from your last tough loss and replay it 5 times with different lines.",
+   "sources": []
+  },
+  {
+   "id": "one-matchup",
+   "cat": "Practice",
+   "title": "One matchup per session, both seats",
+   "rule": "Spend a whole session (2 to 3 hours) on one matchup, half on the play and half on the draw. Start with your favored matchups: being favored on paper only converts at events if you know why. Play some games as the other deck to see where yours is weak. With a partner, play open-hand and stop to discuss disagreements.",
+   "drill": "Pick a matchup from the planner, set it as the session goal and play 10 games, 5 on the play and 5 on the draw.",
+   "sources": []
+  },
+  {
    "id": "bait",
    "cat": "Tempo",
    "title": "Bait the answer, then play the threat",
-   "rule": "When you hold two threats, play the second-best one first. If they use their removal on it, your best card lands safely. Leaving ink open for a trick you could have makes careful opponents slow down.",
+   "rule": "When you hold two threats, play the second-best one first. If they spend their removal on it, your best card lands safely next turn. (Open ink does not bluff anything in Lorcana: there is almost no interaction on the opponent's turn.)",
    "drill": "In 5 games, note each time you led with a weaker threat and what the opponent did.",
    "sources": []
   },
@@ -369,7 +385,7 @@
    "id": "deck-core",
    "cat": "Before an event",
    "title": "Keep the core, tune only the flex slots",
-   "rule": "About 48 of your 60 cards are the engine; do not cut them for narrow answers. Tune the last 10 to 12. Cut cards that only help when you are already winning. Lorcana has no sideboard, so those flex slots are your plan for the field. Lock the list about 72 hours before the event and spend the rest on games with it. Check what beats last weekend's winners in Tournament mode.",
+   "rule": "About 48 of your 60 cards are the engine; do not cut them for narrow answers. Tune the last 10 to 12. Cut cards that only help when you are already winning. Lorcana has no sideboard, so those flex slots are your plan for the field. Lock the deck 2 to 3 weeks before a big event and the exact list about 72 hours before and spend the rest on games with it. Check what beats last weekend's winners in Tournament mode.",
    "drill": "Mark your 48 core cards. For each flex card, write which matchup it is for.",
    "sources": []
   }

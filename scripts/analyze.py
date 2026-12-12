@@ -169,7 +169,7 @@ for slug in top10:
     ho=hand(agg_open(slug,'cardsOnPlay'),core);hd=hand(agg_open(slug,'cardsOnDraw'),core)
     tr={w:trend[w].get(slug,0) for w in trend}
     decks.append(dict(slug=slug,n=name(slug),short=SHORT.get(name(slug),name(slug)),colors=sorted({c for p in G[slug] for c in p['colors']}) if False else l[0]['colors'],
-      share=100*g/T,wr=100*w/g,otp=otp,otd=otd,swing=otp-otd,tw=tw,tl=tl,ev=ev,cov=cov,mu=mu,
+      share=100*g/T,wr=100*w/g,gwr=wr(t,'w','g'),otp=otp,otd=otd,swing=otp-otd,tw=tw,tl=tl,ev=ev,cov=cov,mu=mu,
       main=dict(n=prof['sampleCount'],tot=sum(p['sampleCount'] for p in l)),dl=dl,avgc=avgc,hi=hi,lo=lo,
       play=dict(base=ho[0],hand=[(cn(c['id'],True),c['cost']) for c in ho[1]],why=why(ho[0],ho[1],ho[2],ho[3])),
       draw=dict(base=hd[0],hand=[(cn(c['id'],True),c['cost']) for c in hd[1]],why=why(hd[0],hd[1],hd[2],hd[3])),

@@ -1,6 +1,6 @@
 import json,sys,html,collections
 e=html.escape
-Q=sys.argv[1];FMT={'bo1':'BO1','bo3':'BO3'}[Q]
+Q=sys.argv[1];FMT={'bo1':'BO1','bo3':'BO3'}[Q];RAWL='Match WR' if Q=='bo3' else 'Raw WR'
 S=json.load(open(f'data_{Q}.json'));D=S['decks'];F=S['field']
 import os
 IMG=json.load(open('cardimg.json')) if os.path.exists('cardimg.json') else {}
@@ -42,14 +42,14 @@ rise=sorted(D,key=lambda x:-dtrend(x));
 close=[x for x in R if R[0]['ev']-x['ev']<=1.5]
 TK=[f"{len(close)} decks ({', '.join(x['n'] for x in close)}) are within 1.5 points of the best expected win rate. That is inside the margin of error, so treat them as a tie and choose among them by matchup profile, play/draw dependence and how well you can pilot them.",
  f"By expected win rate against the top-12 field (weighted by how often each deck is played), the best decks are {R[0]['n']} ({R[0]['ev']:.1f}%), {R[1]['n']} ({R[1]['ev']:.1f}%) and {R[2]['n']} ({R[2]['ev']:.1f}%). The worst is {R[-1]['n']} ({R[-1]['ev']:.1f}%).",
- f"The most-played deck, {most['n']} ({most['share']:.1f}% of the field), is #{rank[most['slug']]} by expected win rate at {most['ev']:.1f}%. Raw win rate ({most['wr']:.1f}%) flatters it because it includes games against weak off-meta decks.",
+ f"The most-played deck, {most['n']} ({most['share']:.1f}% of the field), is #{rank[most['slug']]} by expected win rate at {most['ev']:.1f}%. {RAWL} ({most['wr']:.1f}%) flatters it because it includes games against weak off-meta decks.",
  f"Biggest play/draw swings: {sw[0]['n']} ({sw[0]['swing']:.1f} pts) and {sw[1]['n']} ({sw[1]['swing']:.1f}). Smallest: {sw[-1]['n']} ({sw[-1]['swing']:.1f}) and {sw[-2]['n']} ({sw[-2]['swing']:.1f}).",
  f"Rising (share change over the last 3 weeks): {', '.join(f'{x['n']} ({dtrend(x):+.1f} pts)' for x in rise[:3])}. Falling: {', '.join(f'{x['n']} ({dtrend(x):+.1f} pts)' for x in rise[::-1][:3])}. The most recent week is partial.",
  f"The top 10 decks make up {F['top10share']:.0f}% of decks played. The field wins {F['otp']:.1f}% of games on the play."]
 METHOD=[f"Data: duels.ink Core {FMT}, two weeks starting {F['wk'][0]} and {F['wk'][1]} ({F['games']:,} games). The second week was still in progress when pulled. Variants of the same deck are combined.",
  "Expected win rate vs field: each matchup's win rate (matchups with at least %d games) weighted by the opponent's share of the top-12 decks, excluding the mirror and renormalized. It does not include decks outside the top 12."%({'bo1':150,'bo3':100}[Q]),
  "Matchup win rates carry a margin of error of roughly +/-3 to 7 points depending on games; treat 3 points or less as a tie.",
- "Play/draw win rates are game-level, rebuilt from the matchup table. In BO3 games 2 and 3 the previous loser usually chooses, so they are not pure coin-flip splits.",
+ "Play/draw win rates and matchup win rates are game-level, rebuilt from the matchup table."+(" Match WR is the share of best-of-3 matches won." if Q=="bo3" else "")+" In BO3 games 2 and 3 the previous loser usually chooses, so they are not pure coin-flip splits.",
  "Opening hands: win rate when a card is kept in the opening hand versus the deck's baseline kept-hand win rate. Hands are built by choosing the highest shrunk win-rate cards while keeping a sensible curve; differences under about 3 points are noise.",
  "Tech cards: flex cards (3-92% of lists) ranked by the deck's win rate with the card minus its overall win rate, across all opponents. No mirror or card-by-matchup data exists. A star marks picks at about 2 standard errors or more. Players who run odd cards may also be better players.",
  "Practice time: share of the opponent x how far the matchup win rate is below 60%, normalized to 100%."]
@@ -79,7 +79,7 @@ for x in R:
     chips=''.join(f'<span class="chip{" star" if t["z"]>=2 else ""}"><b>{e(t["name"])}</b> <em>({t["cost"]})</em><span class="l">+{t["lift"]:.1f}{"★" if t["z"]>=2 else ""}</span></span>' for t in [t for t in x['tech'] if t['lift']>=0.8][:6])
     if not chips:chips='<span class="note">No flex cards clear +0.8</span>'
     tiles+=f'''<div class="tile"><div class="th"><span class="rk2">{rank[x['slug']]}</span><span class="tn">{dots(x['colors'])}{e(x['n'])}</span><span class="ts">{x['share']:.1f}% of field</span></div>
-    <div class="stats"><div><b>{x['ev']:.1f}%</b><span>vs field</span></div><div><b>{x['wr']:.1f}%</b><span>raw win rate</span></div><div><b class="g">{x['otp']:.1f}%</b><span>on the play</span></div><div><b class="o">{x['otd']:.1f}%</b><span>on the draw</span></div></div>
+    <div class="stats"><div><b>{x['ev']:.1f}%</b><span>vs field</span></div><div><b>{x['wr']:.1f}%</b><span>{RAWL.lower()}</span></div><div><b class="g">{x['otp']:.1f}%</b><span>on the play</span></div><div><b class="o">{x['otd']:.1f}%</b><span>on the draw</span></div></div>
     <p class="how">{e(how(x))}</p>
     <p class="mu"><span class="lab">Struggles vs</span> {' · '.join(f'{e(m["name"])} <b class="r">{m["wr"]:.0f}%</b>' for m in wk3)}</p><p class="mu"><span class="lab">Beats</span> {' · '.join(f'{e(m["name"])} <b class="g">{m["wr"]:.0f}%</b>' for m in bt3)}</p>
     <div class="tl">Tech cards <small>(win-rate lift vs deck average; ★ = statistically solid)</small></div><div class="chips">{chips}</div></div>'''
@@ -104,7 +104,7 @@ table.hmt{{border-collapse:separate;border-spacing:2px;width:100%}}.hmt th{{heig
 <div class="sub">duels.ink community stats · {FMT} · two weeks from {F['wk'][0]} · {F['games']:,} games · variants combined · ranked by expected win rate vs the top-12 field</div>
 <div class="hero"><div><b>{top['n']}</b><span>best expected win rate vs the field ({top['ev']:.1f}%)</span></div><div><b>{R[1]['n']}</b><span>#2 at {R[1]['ev']:.1f}%</span></div><div><b>{most['n']}</b><span>most played ({most['share']:.1f}%) but #{rank[most['slug']]} vs the field ({most['ev']:.1f}%)</span></div><div><b>{F['otp']:.1f}% / {100-F['otp']:.1f}%</b><span>field win rate on the play / draw</span></div></div>
 <div class="panel"><h2>Deck ranking: expected win rate vs the field</h2><div class="d">Each matchup weighted by how often that opponent is played. Raw win rate shown for comparison. Share change = last 3 weeks.</div>
-<div class="hd"><div>#</div><div>Deck</div><div>Win rate vs field</div><div>Raw WR</div><div>Share (3-wk change)</div><div>WR on the play</div><div>WR on the draw</div><div>Swing</div></div>{rows}</div>
+<div class="hd"><div>#</div><div>Deck</div><div>Win rate vs field</div><div>{RAWL}</div><div>Share (3-wk change)</div><div>WR on the play</div><div>WR on the draw</div><div>Swing</div></div>{rows}</div>
 <div class="panel"><h2>Matchup grid</h2><div class="d">Row deck's win rate against the column deck (green = favored, red = unfavored; blank = under the minimum games). Last column is the row's expected win rate vs the field.</div>
 <table class="hmt"><tr><th></th>{th}<th></th></tr>{hm}</table></div>
 <div class="panel"><h2>Practice plan: where to spend your time</h2><div class="d">Share of the opponent × how far the matchup is below 60% win rate. Top three decks shown.</div><div class="pgrid">{prac}</div></div>
@@ -146,7 +146,7 @@ def pract(x,lim=99):
     return f'<table><tr><th>Opponent</th><th>Share</th><th>WR</th><th>Play / draw</th><th>Status</th><th></th><th>Practice time (of 10 h)</th></tr>{r}</table>'
 plan=''.join(f'<h3 style="font-size:11pt;margin-top:12pt">{dots(x["colors"])}{e(x["n"])} — {x["ev"]:.1f}% vs field ({x["share"]:.1f}% of field)</h3>{pract(x,9)}' for x in R[:3])
 pages=f'''<section class="first"><h1>Lorcana Core Set 14 {FMT} — Deck Selection &amp; Practice Notes</h1><div class="sub">duels.ink community stats · two weeks from {F['wk'][0]} · {F['games']:,} games · variants combined</div>
-<h2>Deck ranking</h2><table><tr><th>#</th><th>Deck</th><th>Win rate vs field</th><th>Raw WR</th><th>Share</th><th>3-wk change</th><th>On play</th><th>On draw</th><th>Swing</th></tr>{ov}</table>
+<h2>Deck ranking</h2><table><tr><th>#</th><th>Deck</th><th>Win rate vs field</th><th>{RAWL}</th><th>Share</th><th>3-wk change</th><th>On play</th><th>On draw</th><th>Swing</th></tr>{ov}</table>
 <h3>Takeaways</h3><ul class="m">{"".join("<li>"+e(t)+"</li>" for t in TK)}</ul><h3>Method and caveats</h3><ul class="m">{"".join("<li>"+e(t)+"</li>" for t in METHOD)}</ul></section>
 <section><h2>Matchup grid</h2><div class="sub">Row deck's win rate vs the column deck. Green = favored, red = unfavored; blank = too few games. Last column: expected win rate vs the field.</div>
 <table class="hmp"><tr><th></th>{hmh}<th><div>vs field</div></th></tr>{hmb}</table>
@@ -162,7 +162,7 @@ for x in R:
     note=f'<div class="note">Weak flex cards: {", ".join(e(t["name"])+f" ({t["lift"]:+.1f})" for t in cut)}.</div>' if cut else ''
     if len([t for t in x['tech'] if t['lift']>=0.8])<3:note+='<div class="note">Few flex cards clear +0.8, so the list is largely fixed.</div>'
     pages+=f'''<section class="deck"><h2><span class="rk2">{rank[x['slug']]}</span>{dots(x['colors'])}{e(x['n'])}</h2>
-    <div class="stats"><div><b>{x['ev']:.1f}%</b><span>vs field</span></div><div><b>{x['share']:.1f}%</b><span>share of field</span></div><div><b>{x['wr']:.1f}%</b><span>raw win rate</span></div><div><b>{x['otp']:.1f}%</b><span>on the play</span></div><div><b>{x['otd']:.1f}%</b><span>on the draw</span></div></div>
+    <div class="stats"><div><b>{x['ev']:.1f}%</b><span>vs field</span></div><div><b>{x['share']:.1f}%</b><span>share of field</span></div><div><b>{x['wr']:.1f}%</b><span>{RAWL.lower()}</span></div><div><b>{x['otp']:.1f}%</b><span>on the play</span></div><div><b>{x['otd']:.1f}%</b><span>on the draw</span></div></div>
     <h3>How it wins</h3><p>{e(how(x))}</p>
     <div class="two"><div><h3>Weakness (its win rate vs)</h3><ul>{weak}</ul></div><div><h3>Strong against</h3><ul>{beat}</ul></div></div>
     <h3>Best opening on the play</h3><p class="hand">{handtxt(x['play'])}</p><p class="why">{e(x['play']['why'])}</p>

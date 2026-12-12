@@ -4,17 +4,11 @@
 
 <section id="s-duels" class="js">
 <div class="c"><h3>Paste a game link</h3>
-<p class="m">Paste a duels.ink replay link (or just the id). You get a full review: what went well, what went poorly and how to improve.</p>
+<p class="m">Paste a duels.ink replay link. You get a full review: what went well, what went poorly and how to improve. Nothing to set up.</p>
 <div class="pl"><input id="url" placeholder="https://duels.ink/r/…" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="find">Review this game</button></div>
 <div id="found" class="m"></div>
-<details class="setup" id="setup"><summary>Replay helper (already set up)</summary>
-<ol class="m"><li>Open <a href="https://app.netlify.com/start" target="_blank" rel="noopener">app.netlify.com/start</a> and sign in with GitHub.</li>
-<li>Choose <b>Import an existing project</b>, then GitHub, then <b>oboeman123/lorcana-meta</b>. Leave the build command empty and click <b>Deploy</b>. (The repository already contains the settings.)</li>
-<li>Copy the address Netlify gives you (like <code>https://something.netlify.app</code>) and paste it here:</li></ol>
-<div class="pl"><input id="proxy" placeholder="https://something.netlify.app" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" id="proxysave">Save</button></div>
-<p class="m" id="proxymsg"></p>
-<p class="m">Without this, the page can still review any game from your Replay coach download, or any replay file you drop in below.</p></details>
-<details class="setup"><summary>Or add a replay file or your downloaded games</summary>
+
+<details class="setup"><summary>Game is private or the link failed? Add the replay file instead</summary>
 <div id="drop" class="drop" style="margin-top:10px"><p><b>Drop a replay or game log</b><br>.replay.gz, .logs.gz, .json or a ZIP</p><input type="file" id="file" multiple accept=".gz,.json,.zip"></div><p class="m" id="fstatus"></p></details></div>
 <div id="pick"></div><div id="rev"></div>
 </section>
@@ -76,7 +70,6 @@ const notesHtml=(n,pre)=>`<label class="blk"><span>What was the turning-point de
 const readNotes=pre=>({turning:$(pre+'t').value,unexpected:$(pre+'u').value,next:$(pre+'n').value,state:$(pre+'s').value});
 const pickedTags=root=>[...root.querySelectorAll('.tagpick input:checked')].map(x=>x.value);
 // ---- duels review
-const PROXY_K='replay-proxy';
 function archName(s){return(ARCH.find(a=>a.slug===s)||{}).name||''}
 const pbOf=id=>PB.find(p=>p.id===id);
 const pad2=n=>String(n).padStart(2,'0');
@@ -117,8 +110,7 @@ function saveReview(){const {A,url}=CUR;const m=A.meta;const E=jl();const id='d:
  js(E);$('r-msg').textContent='Saved. '+Object.keys(E).length+' entries in your journal.'}
 // find a game by link/id
 function idFrom(s){s=(s||'').trim();const m=s.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);if(m)return m[0];const t=s.match(/([A-Za-z0-9_-]{6,})\/?(?:[?#].*)?$/);return t?t[1]:null}
-const DEFAULT_PROXY='https://earnest-lokum-eae0a7.netlify.app';
-const getProxy=()=>(localStorage.getItem(PROXY_K)||DEFAULT_PROXY).replace(/\/+$/,'');
+const HELPER='https://earnest-lokum-eae0a7.netlify.app';
 function analyse(raw,meta,url){const A=analyzeGame(raw,meta||{},{LAD});if(!A){$('found').textContent='That file has no game events.';return null}showReview(A,url);return A}
 async function gunzip(buf){const s=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));return new Response(s).arrayBuffer()}
 $('find').onclick=async()=>{const raw=$('url').value.trim(),id=idFrom(raw);if(!id){$('found').textContent='Paste a replay link or a game id.';return}
@@ -126,13 +118,9 @@ $('find').onclick=async()=>{const raw=$('url').value.trim(),id=idFrom(raw);if(!i
  // 1. your downloaded games on this device
  try{const hit=await LS.get(id);if(hit){$('found').textContent='Found in your downloaded games.';analyse(hit.raw,hit.meta,raw);return}}catch(e){}
  // 2. the replay helper
- const px=getProxy();
- if(px&&/^[0-9a-f-]{36}$/i.test(id)){try{const r=await fetch(px+'/.netlify/functions/replay?id='+id);if(!r.ok)throw new Error('status '+r.status);let b=await r.arrayBuffer();const u=new Uint8Array(b);if(u[0]===0x1f&&u[1]===0x8b)b=await gunzip(b);const o=JSON.parse(new TextDecoder().decode(b));$('found').textContent='Fetched from duels.ink.';analyse(o,{replay_id:id},raw);return}catch(e){$('found').innerHTML='The replay helper could not fetch this game ('+esc(e.message)+'). The game may be private, or the helper address may be wrong.';return}}
- const link=/duels\.ink\/(r|g)\//.test(raw)?raw:'https://duels.ink/r/'+id;
- $('found').innerHTML=`This game is not on this device yet. <b>Easiest fix:</b> do the one-time setup below and you can paste links directly. For now, <a class="btn" href="${esc(link)}" target="_blank" rel="noopener">open the replay link</a> (it downloads a file) and add the file under "Or add a replay file".`;$('setup').open=true};
+ if(/^[0-9a-f-]{36}$/i.test(id)){try{const r=await fetch(HELPER+'/.netlify/functions/replay?id='+id);if(!r.ok)throw new Error('status '+r.status);let b=await r.arrayBuffer();const u=new Uint8Array(b);if(u[0]===0x1f&&u[1]===0x8b)b=await gunzip(b);const o=JSON.parse(new TextDecoder().decode(b));$('found').textContent='Fetched from duels.ink.';analyse(o,{replay_id:id},raw);return}catch(e){$('found').innerHTML='The replay helper could not fetch this game ('+esc(e.message)+'). The game may be private or the link may be wrong. You can add the replay file below instead.';return}}
+ $('found').innerHTML='That does not look like a replay link. Replay links look like https://duels.ink/r/… and the game id is a long code with dashes.'};
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')$('find').click()});
-$('proxy').value=getProxy();
-$('proxysave').onclick=()=>{let v=$('proxy').value.trim();if(v&&!/^https:\/\//.test(v)){$('proxymsg').textContent='The address must start with https://';return}localStorage.setItem(PROXY_K,v);$('proxymsg').textContent=v?'Saved. Paste a link above to try it.':'Cleared.'};
 async function docs(name,buf,out){const u=new Uint8Array(buf);if(u[0]===0x50&&u[1]===0x4b){const z=await JSZip.loadAsync(buf);for(const [n,f] of Object.entries(z.files)){if(!f.dir)await docs(n,await f.async('arraybuffer'),out)}return}
  if(u[0]===0x1f&&u[1]===0x8b)return docs(name,await gunzip(buf),out);try{out.push([name,JSON.parse(new TextDecoder().decode(buf))])}catch(e){}}
 async function takeFiles(files){$('fstatus').textContent='Reading…';const out=[];for(const f of files){try{await docs(f.name,await f.arrayBuffer(),out)}catch(e){}}

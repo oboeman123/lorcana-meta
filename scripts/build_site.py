@@ -55,15 +55,24 @@ idx=open(web+'/index_body.html').read().replace('{{DATE}}',wj['fetched']).replac
 d=json.load(open('data_bo1.json'));d3=json.load(open('data_bo3.json'))
 def top(dd):
     R=sorted(dd['decks'],key=lambda x:-x['ev']);return ' &gt; '.join(f'{x["n"]} ({x["ev"]:.1f})' for x in R[:4])
-def rk(dd):
-    R=sorted(dd['decks'],key=lambda x:-x['ev'])[:6];lo=min(x['ev'] for x in R)-1.5;hi=max(x['ev'] for x in R)
+def seat(x,k):
+    n=w=0
+    for m in x['mu']:
+        if m.get('mirror') or m.get(k) is None:continue
+        n+=m['share']*m[k];w+=m['share']
+    return n/w if w else None
+def rk(dd,key='ev'):
+    for x in dd['decks']:
+        x['evp']=seat(x,'otp');x['evd']=seat(x,'otd');x['floor']=min(x['evp'],x['evd'])
+    f={'ev':'ev','d':'evd','f':'floor'}[key]
+    R=sorted(dd['decks'],key=lambda x:-x[f])[:6];lo=min(x[f] for x in R)-1.5;hi=max(x[f] for x in R)
     INK={'amber':'#f2b134','amethyst':'#9b6bd1','emerald':'#2fa86a','ruby':'#d8434f','sapphire':'#3f86d6','steel':'#8a96a3'}
     h=''
     for i,x in enumerate(R,1):
         dots=''.join(f'<i style="background:{INK.get(c,"#888")}"></i>' for c in x['colors'])
-        h+=f'<div class="n">{i}</div><div class="nm"><span class="dots">{dots}</span><b>{x["n"]}</b></div><div class="v">{x["ev"]:.1f}%</div><span></span><div class="bar2"><i style="width:{100*(x["ev"]-lo)/(hi-lo):.0f}%"></i></div><span></span>'
+        h+=f'<div class="n">{i}</div><div class="nm"><span class="dots">{dots}</span><b>{x["n"]}</b></div><div class="v">{x[f]:.1f}%</div><div class="seat"><div class="bar2"><i style="width:{100*(x[f]-lo)/(hi-lo):.0f}%"></i></div><small>Play {x["evp"]:.1f} · Draw {x["evd"]:.1f}</small></div>'
     return h
-idx=idx.replace('{{RANK1}}',rk(d)).replace('{{RANK3}}',rk(d3)).replace('{{TOP1N}}',sorted(d['decks'],key=lambda x:-x['ev'])[0]['n']).replace('{{TOP3N}}',sorted(d3['decks'],key=lambda x:-x['ev'])[0]['n'])
+idx=idx.replace('{{RANK1}}',rk(d)).replace('{{RANK3}}',rk(d3)).replace('{{RANK1D}}',rk(d,'d')).replace('{{RANK3D}}',rk(d3,'d')).replace('{{RANK1F}}',rk(d,'f')).replace('{{RANK3F}}',rk(d3,'f')).replace('{{TOP1N}}',sorted(d['decks'],key=lambda x:-x['ev'])[0]['n']).replace('{{TOP3N}}',sorted(d3['decks'],key=lambda x:-x['ev'])[0]['n'])
 page('Lorcana Core – Tournament Prep',idx,'index.html')
 page('Community trends',open(f'{site}/trends_body.html').read(),'trends.html')
 page('History','<h1>History</h1><p class="lead">Daily snapshots of each deck\'s expected win rate and share. Lines fill in as nights accumulate.</p>'+open(f'{site}/history_body.html').read(),'history.html')

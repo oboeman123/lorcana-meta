@@ -4,7 +4,9 @@
 <p style="margin-top:18px"><a class="btn pri" href="planner.html">Open matchup planner</a> &nbsp; <a class="btn" href="tournament.html">Tournament mode</a></p>
 <p class="m" style="margin-top:14px">Data: duels.ink weeks of {{W1}} and {{W2}} · all ranks · {{DATE}}</p></div>
 <div><div class="tabs" id="tabs"><button class="on" data-t="r3">Best of 3</button><button data-t="r1">Best of 1</button></div>
-<div class="rank" id="r3">{{RANK3}}</div><div class="rank" id="r1" style="display:none">{{RANK1}}</div>
+<div class="tabs" id="mtabs"><button class="on" data-m="">Overall</button><button data-m="d">On the draw</button><button data-m="f">Worst seat</button></div>
+<div class="rank" id="r3">{{RANK3}}</div><div class="rank" id="r3d" style="display:none">{{RANK3D}}</div><div class="rank" id="r3f" style="display:none">{{RANK3F}}</div>
+<div class="rank" id="r1" style="display:none">{{RANK1}}</div><div class="rank" id="r1d" style="display:none">{{RANK1D}}</div><div class="rank" id="r1f" style="display:none">{{RANK1F}}</div>
 </div></section>
 <section id="mine" style="display:none"><h2>Your games, all decks</h2><div id="mine-body"></div></section>
 <script>(()=>{let G;try{G=Object.values(JSON.parse(localStorage.getItem('games-v1')||'{}'))}catch(e){return}
@@ -43,4 +45,6 @@ document.getElementById('mine-body').innerHTML='<div class="stats"><div class="s
 <div class="c"><h3>Best of 3</h3><p><a href="overview-bo3.html">Overview</a> · <a href="notes-bo3.html">Notes &amp; decklists</a> · <a href="pdf/core-bo3-notes.pdf">PDF</a></p></div></div>
 <h2>Infographics</h2>
 <div class="cards"><a href="img/core-bo3-infographic.png"><img src="img/core-bo3-infographic.png" alt="BO3 infographic" loading="lazy"></a><a href="img/core-bo1-infographic.png"><img src="img/core-bo1-infographic.png" alt="BO1 infographic" loading="lazy"></a></div>
-<script>document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));['r1','r3'].forEach(i=>document.getElementById(i).style.display=i===b.dataset.t?'grid':'none')})</script>
+<script>(function(){var F='r3',M='';function show(){['r1','r3'].forEach(function(f){['','d','f'].forEach(function(m){document.getElementById(f+m).style.display=(f+m)===F+M?'grid':'none'})})}
+function wire(id,set){document.querySelectorAll(id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll(id+' button').forEach(function(x){x.classList.toggle('on',x===b)});set(b);show()}})}
+wire('#tabs',function(b){F=b.dataset.t});wire('#mtabs',function(b){M=b.dataset.m})})()</script>

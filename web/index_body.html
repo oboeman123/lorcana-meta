@@ -1,12 +1,11 @@
 <section class="hero">
-<div><div class="kicker">Core Set 14 · refreshed nightly</div>
+<div><div class="kicker">Set 14 · updated nightly</div>
 <h1>What should you play?</h1>
-<p class="lead" style="font-size:16px">Decks ranked by expected win rate against the field, weighted by how often each opponent is played. The top group is a statistical tie, so pick by matchup profile and what you can pilot best.</p>
 <p style="margin-top:18px"><a class="btn pri" href="planner.html">Open matchup planner</a> &nbsp; <a class="btn" href="tournament.html">Tournament mode</a></p>
 <p class="m" style="margin-top:14px">Data: duels.ink weeks of {{W1}} and {{W2}} · all ranks · {{DATE}}</p></div>
 <div><div class="tabs" id="tabs"><button class="on" data-t="r3">Best of 3</button><button data-t="r1">Best of 1</button></div>
 <div class="rank" id="r3">{{RANK3}}</div><div class="rank" id="r1" style="display:none">{{RANK1}}</div>
-<p class="m" style="margin-top:12px">Expected win rate vs the top-12 field. Within ~1.5 points = tie.</p></div></section>
+</div></section>
 <section id="mine" style="display:none"><h2>Your games, all decks</h2><div id="mine-body"></div></section>
 <script>(()=>{let G;try{G=Object.values(JSON.parse(localStorage.getItem('games-v1')||'{}'))}catch(e){return}
 G=G.filter(g=>/^core-/.test(g.queue||'')&&g.win!=null&&g.nTurns>=2);const el=document.getElementById('mine');if(!G.length)return;el.style.display='';
@@ -26,17 +25,17 @@ document.getElementById('mine-body').innerHTML='<div class="stats"><div class="s
 <style>.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.chip{background:#0d1431;border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:13.5px;display:inline-flex;gap:8px;align-items:center;color:var(--text,#e8ecff)}.chip em{font-style:normal;background:var(--gold);color:#1a1200;border-radius:6px;font-size:11.5px;font-weight:800;padding:1px 6px}</style>
 <h2>Tools</h2>
 <div class="cards">
-<a class="c tool" href="planner.html" style="--accent:#74a8ff"><h3><span class="ic">🎯</span>Matchup planner</h3><p class="m">Pick your deck and an opponent: win rate, play or draw, openers, better picks, record forecast.</p><span class="go">Open →</span></a>
-<a class="c tool" href="replays.html" style="--accent:#44d19a"><h3><span class="ic">🎞</span>Replay coach</h3><p class="m">Drop your duels.ink game logs for a private breakdown of how you play and where you lose.</p><span class="go">Open →</span></a>
-<a class="c tool" href="tournament.html" style="--accent:#f2c14e"><h3><span class="ic">🏆</span>Tournament mode</h3><p class="m">Enter the field you expect. Decks re-rank for it. Includes a practice log.</p><span class="go">Open →</span></a>
-<a class="c tool" href="changes.html" style="--accent:#ff9d4d"><h3><span class="ic">🔔</span>What changed</h3><p class="m">Movers since yesterday and last week, flipped matchups, tech changes.</p><span class="go">Open →</span></a>
-<a class="c tool" href="trends.html" style="--accent:#b58cff"><h3><span class="ic">🧪</span>Community trends</h3><p class="m">Rising cards and surprise tech from public decklists, joke decks filtered out.</p><span class="go">Open →</span></a>
-<a class="c tool" href="history.html" style="--accent:#ff6f7a"><h3><span class="ic">📈</span>History</h3><p class="m">Daily trend lines for every deck as the nightly snapshots build up.</p><span class="go">Open →</span></a>
-<a class="c tool" href="mulligan.html" style="--accent:#44d19a"><h3><span class="ic">🃏</span>Mulligan trainer</h3><p class="m">Practice keeping and putting back opening hands from real ladder decks, scored against the best choice.</p></a>
-<a class="c tool" href="matchday.html" style="--accent:#f2c14e"><h3><span class="ic">🖨</span>Match-day card</h3><p class="m">One printable page: list, play or draw per matchup, mulligan rules.</p></a>
-<a class="c tool" href="compare.html" style="--accent:#74a8ff"><h3><span class="ic">⚖️</span>Compare decks</h3><p class="m">Two decks side by side: results, matchups and list differences.</p></a>
-<a class="c tool" href="journal.html" style="--accent:#44d19a"><h3><span class="ic">📓</span>Game journal</h3><p class="m">Review a duels game by link and log in-person games. Export and import your log.</p></a>
-<a class="c tool" href="playbook.html" style="--accent:#b58cff"><h3><span class="ic">📚</span>Playbook</h3><p class="m">Researched practice strategies with sources and drills, plus your own research log.</p></a>
+<a class="c tool" href="planner.html" style="--accent:#74a8ff"><h3><span class="ic">🎯</span>Matchup planner</h3><span class="go">Open →</span></a>
+<a class="c tool" href="replays.html" style="--accent:#44d19a"><h3><span class="ic">🎞</span>Replay coach</h3><span class="go">Open →</span></a>
+<a class="c tool" href="tournament.html" style="--accent:#f2c14e"><h3><span class="ic">🏆</span>Tournament mode</h3><span class="go">Open →</span></a>
+<a class="c tool" href="changes.html" style="--accent:#ff9d4d"><h3><span class="ic">🔔</span>What changed</h3><span class="go">Open →</span></a>
+<a class="c tool" href="trends.html" style="--accent:#b58cff"><h3><span class="ic">🧪</span>Community trends</h3><span class="go">Open →</span></a>
+<a class="c tool" href="history.html" style="--accent:#ff6f7a"><h3><span class="ic">📈</span>History</h3><span class="go">Open →</span></a>
+<a class="c tool" href="mulligan.html" style="--accent:#44d19a"><h3><span class="ic">🃏</span>Mulligan trainer</h3></a>
+<a class="c tool" href="matchday.html" style="--accent:#f2c14e"><h3><span class="ic">🖨</span>Match-day card</h3></a>
+<a class="c tool" href="compare.html" style="--accent:#74a8ff"><h3><span class="ic">⚖️</span>Compare decks</h3></a>
+<a class="c tool" href="journal.html" style="--accent:#44d19a"><h3><span class="ic">📓</span>Game journal</h3></a>
+<a class="c tool" href="playbook.html" style="--accent:#b58cff"><h3><span class="ic">📚</span>Playbook</h3></a>
 </div>
 <h2>Reports</h2>
 <div class="cards">

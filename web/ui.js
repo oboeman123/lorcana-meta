@@ -1,6 +1,6 @@
 (function(){
 const here=location.pathname.split('/').pop()||'index.html';
-document.querySelectorAll('.nav a,.menu a').forEach(a=>{if(a.getAttribute('href')===here){a.classList.add('on');const d=a.closest('.dd');if(d)d.classList.add('on')}});
+document.querySelectorAll('.nav a,.menu a,.btab a').forEach(a=>{if(a.getAttribute('href')===here){a.classList.add('on');const d=a.closest('.dd');if(d)d.classList.add('on')}});
 document.addEventListener('click',e=>{document.querySelectorAll('.dd[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
 document.querySelectorAll('.dd').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.dd[open]').forEach(o=>{if(o!==d)o.removeAttribute('open')})}));
 function stack(root){root.querySelectorAll('table:not(.nw):not(.st)').forEach(t=>{if(document.getElementById('rbar'))return;const hr=[...t.rows].find(r=>r.querySelector('th'));if(!hr)return;const hs=[...hr.cells].map(c=>c.textContent.trim());if(hs.length<4)return;t.classList.add('st');hr.classList.add('hd');[...t.rows].forEach(r=>{if(r===hr)return;[...r.cells].forEach((c,i)=>{if(hs[i])c.setAttribute('data-l',hs[i])})})})}

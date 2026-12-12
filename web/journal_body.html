@@ -1,10 +1,8 @@
 <h1>Game journal</h1>
-<p class="lead">Review a duels.ink game against the playbook, log an in-person game, and keep one personal log you can export and import. Everything stays in this browser until you export it.</p>
 <div class="tabs" id="jt"><button class="on" data-s="s-duels">Review a duels game</button><button data-s="s-person">Log an in-person game</button><button data-s="s-log">Journal</button><button data-s="s-ins">Insights</button><button data-s="s-bk">Backup</button></div>
 
 <section id="s-duels" class="js">
 <div class="c"><h3>Paste a game link</h3>
-<p class="m">Paste a duels.ink replay link. You get a full review: what went well, what went poorly and how to improve. Nothing to set up.</p>
 <div class="pl"><input id="url" placeholder="https://duels.ink/r/…" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn pri" id="find">Review this game</button></div>
 <div id="found" class="m"></div>
 
@@ -34,11 +32,11 @@
 <section id="s-ins" class="js" style="display:none"><div id="ins"></div></section>
 
 <section id="s-bk" class="js" style="display:none">
-<div class="c"><h3>Export</h3><p class="m">The JSON file has everything and can be imported back here, in another browser, or on another device. The CSV opens in a spreadsheet (one row per game).</p>
+<div class="c"><h3>Export</h3>
 <p><button class="btn pri" id="ex-j">Download journal (JSON)</button> <button class="btn" id="ex-c">Download journal (CSV)</button></p></div>
-<div class="c" style="margin-top:14px"><h3>Import</h3><p class="m">Choose a journal JSON file (from this site or one Claude made for you). Entries are merged by id; if the same entry exists in both, the most recently edited one wins.</p>
+<div class="c" style="margin-top:14px"><h3>Import</h3>
 <input type="file" id="im" accept=".json"> <span id="im-msg" class="m"></span></div>
-<div class="c" style="margin-top:14px"><h3>Delete everything</h3><p class="m">Removes the journal from this browser. Export first.</p><button class="btn" id="wipe">Delete journal</button></div>
+<div class="c" style="margin-top:14px"><h3>Delete everything</h3><button class="btn" id="wipe">Delete journal</button></div>
 </section>
 
 <style>.pl{display:flex;gap:8px;flex-wrap:wrap}.pl input{flex:1;min-width:0;width:100%;font-size:16px;padding:12px}.pl .btn{min-height:46px}.setup{margin-top:12px;background:#0d1431;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.setup summary{cursor:pointer;font-weight:600;min-height:32px}.setup ol{padding-left:20px;line-height:1.6}
@@ -88,15 +86,14 @@ function showReview(A,url){CUR={A,url};const m=A.meta,win=m.win;const wl=win==nu
  const fails=[...new Set(A.poor.map(f=>f.strategy).filter(Boolean))];
  $('rev').innerHTML=`<div class="rp"><div class="rh ${win?'w':win===false?'l':''}"><div class="gr"><b>${A.grade}</b><span>${A.score}</span></div><div><div class="wl">${wl}</div><div class="m">${esc(archName(A.myDeck.slug)||A.myDeck.arch||'Your deck')} vs ${esc(opp.deck||'unknown deck')}</div><div class="m">${m.first==null?'':(m.first?'On the play':'On the draw')} · ${m.turns} turns · ${m.finalLore[0]} to ${m.finalLore[1]}${m.reason?' · '+esc(m.reason):''}</div></div></div>
  <p class="quad">${esc(A.quad)}</p>
- <p class="m">The grade scores your decisions from the log with the playbook's rules. It is a guide to what to look at, not a verdict on every play.</p>
- <h2>What went well</h2>${goodH}
- <h2>What went poorly</h2>${poorH}
- <h2>How to improve</h2>${planH}
- <h2>Lore race</h2>${chart(A)}
- <h2>Opening hand</h2>${mu}
- <h2>Opponent</h2>${oppH}
- <h2>Turn by turn</h2><p class="m">Tap a turn to open it. Red edge: something to fix. Green: done well.</p><div class="rds">${rounds}</div>
- <h2>Your notes</h2>
+ <details class="acc"><summary>What went well<span class="ct">${A.good.length}</span></summary><div class="ab">${goodH}</div></details>
+ <details class="acc" open><summary>What went poorly<span class="ct">${A.poor.length}</span></summary><div class="ab">${poorH}</div></details>
+ <details class="acc" open><summary>How to improve<span class="ct">${A.plan.length}</span></summary><div class="ab">${planH}</div></details>
+ <details class="acc"><summary>Lore race</summary><div class="ab">${chart(A)}</div></details>
+ <details class="acc"><summary>Opening hand</summary><div class="ab">${mu}</div></details>
+ <details class="acc"><summary>Opponent</summary><div class="ab">${oppH}</div></details>
+ <details class="acc"><summary>Turn by turn</summary><div class="ab"><div class="rds">${rounds}</div></div></details>
+ <h2>Notes</h2>
  <div class="ctl"><label>My deck<input id="r-my" value="${esc(A.myDeck.arch||'')}" list="decks"></label><label>Opponent's deck<input id="r-opp" value="${esc(opp.deck||'')}" list="decks"></label><label>Rating of my play<select id="r-rate"><option value="">–</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label></div>
  ${notesHtml({turning:A.poor[0]&&A.poor[0].turn?`Turn ${A.poor[0].turn}: ${A.poor[0].title}. `:''},'r-')}
  <p class="m">Leaks to track (failing checks are pre-selected):</p><div id="r-tags">${tagPicker(fails)}</div>

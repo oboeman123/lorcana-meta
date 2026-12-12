@@ -1,5 +1,4 @@
 <h1>Matchup planner</h1>
-<p class="lead">Pick your deck and an opponent. Everything recalculates from the latest nightly ladder data (all ranks); the margin shows how much to trust each number.</p>
 <div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label>
 <label>You play<select id="me"></select></label><button id="swap" title="Swap decks" style="align-self:flex-end">⇄</button><label>Opponent<select id="opp"></select></label></div>
 <div id="head" class="cards" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"></div>
@@ -9,7 +8,6 @@
 <div class="tabs" id="dltabs"><button data-v="t">Text</button><button data-v="v">Visual</button></div><div id="dl"></div>
 <h2>Your deck against the whole field</h2><div id="field"></div>
 <h2>Tournament record forecast</h2>
-<p class="m">Uses the field you set on <a href="tournament.html">Tournament mode</a> (ladder share if you haven't set one).</p>
 <div class="ctl"><label>Rounds<input type="number" id="rounds" value="9" min="1" max="20"></label><label>Wins needed<input type="number" id="need" value="7" min="0" max="20"></label></div><div id="rec"></div>
 <h2>What has been placing at events <span class="tag">older snapshot</span></h2><div id="tour"></div>
 <script>

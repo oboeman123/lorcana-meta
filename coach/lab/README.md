@@ -42,3 +42,10 @@ non-fatal.
 4. When the player uploads new games, rerun `my_lab.js` and `mull_lab.js`. Update the claim table when a verdict changes,
    and fix the analyzer if a finding does not separate wins from losses.
 5. When new study material adds a claim, add a test for it here if the data can check it.
+
+## Assumptions not yet tested
+
+- **Swiss drift (Events page, Swiss odds):** each net win lowers your next-round win chance by 1.5 points,
+  because Swiss pairs equal records (2nd-edition compendium, Vol. 10 erratum; it gives the method but no
+  number). Check against a finished event's round-by-round results when one is cached in
+  `data/playhub/live/` and adjust `DL` in `web/tournament_body.html`.

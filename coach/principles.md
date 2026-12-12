@@ -252,8 +252,9 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
 - **Variance is big:** a 60% player goes 4–5 or worse in about a quarter of 9-round events. Grade events
   on result and decision quality separately; write a one-page post-mortem the Monday after; take two
   card-free weeks after nationals.
-- **Swiss:** rounds ≈ ceil(log2 players); with a 55% match win rate over 8 rounds, about 1 run in 5 ends
-  6-2 or better. Early wins help tiebreakers. Take an intentional draw only when you are mathematically
+- **Swiss:** rounds ≈ ceil(log2 players); with a 55% match win rate over 8 rounds, a little under 1 run in 5 ends
+  6-2 or better. Swiss pairs you with players on the same record, so each win makes the next round
+  harder; simple coin-flip math overstates your chance of a great record. Early wins help tiebreakers. Take an intentional draw only when you are mathematically
   locked into the cut. Never offer anything for a concession or decide a match randomly. Concede a
   hopeless game 1 early to leave time for games 2 and 3. The Events page computes the record you need
   and your odds for any field size and cut.

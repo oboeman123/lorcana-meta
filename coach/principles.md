@@ -5,7 +5,7 @@ translated to Lorcana, and merged by topic (no duplicates). Source notes live in
 Card text for the current meta decks is in `coach/cards.md`. Ladder numbers are on the site
 (`site/data/bo1.json`, `bo3.json`) and in `work/data_*.json`.
 
-Last merged source: `sources/2026-12-12-tcg-mastery-compendium.md`.
+Last merged source: `sources/2026-12-12-tcg-mastery-240-volumes.md`.
 
 ---
 
@@ -67,6 +67,12 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
 - **Lore buffer.** Your "life" is how far they are from 20. The safe buffer is (20 − their lore) − the
   most lore they can make next turn (questers, locations, lore from actions). While it is comfortable,
   you can let a quester live and develop; once you are inside it, every quester must be answered.
+- **Risk follows the score.** Ahead: refuse gambles, shorten the game, never risk a key quester for one
+  extra lore. Behind: high-variance lines are fine if they give a real chance.
+- **Plan backward from your win turn.** Pick the turn you reach 20 and list what must be ready by then.
+  "No-slack" plays (the turn-2 character a turn-3 Shift needs) delay the win if they slip: never spend
+  those turns on something that could wait. Remove *their* no-slack piece. A setup card (location,
+  engine, ramp) only pays if the game lasts long enough to pay it back.
 - Tall vs wide: one big character dies to one removal; a wide board quests fast but dies to a board wipe.
   Choose based on what the opponent's deck can answer.
 
@@ -83,15 +89,21 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
 4. **Sequence:** information first (draw and "look at the top" effects), then choose the ink, then
    removal and challenges (clear Bodyguards first), then play characters, then quest. Hold cards that do
    not change the board when holding them costs nothing.
-5. **Exposure:** before questing or challenging with a key character, check what can challenge it back.
+5. **Guaranteed lore:** your quests are certain (no blocking). The real check is next turn: if they
+   banish your 1 or 2 best exerted questers, do you still reach 20? Answer engines and snowball
+   characters now; value that will still be there next turn can wait.
+6. **Exposure:** before questing or challenging with a key character, check what can challenge it back.
    Sometimes the right play is to keep it ready.
-6. **Do not feed their engine:** do not banish a character whose "when banished" or discard value helps
+7. **Do not feed their engine:** do not banish a character whose "when banished" or discard value helps
    them more than it helps you, and do not overextend into a turn where they reach the ink for a sweeper.
-7. **Baiting:** with two threats, play the second-best first so removal goes there.
-8. **Key turns, look 4 steps ahead:** my line → their best punish from their 2–3 likeliest hands → my
+8. **Baiting:** with two threats, play the second-best first so removal goes there.
+9. **Key turns, look 4 steps ahead:** my line → their best punish from their 2–3 likeliest hands → my
    recovery → the resulting lore and board. Never commit before checking step 2. Work out your default
    line for your 3 likeliest draws during their turn.
-9. **When behind:** play to your outs. Count the cards that still win, and make the play that gives them
+10. **Ink plan:** at the start of each turn, plan ink and plays for the next 3 turns (including which
+   card to ink); do only this turn's part and re-plan after their turn. When two lines are equal, pick
+   the one that gives them the hardest decision.
+11. **When behind:** play to your outs. Count the cards that still win, and make the play that gives them
    the best chance instead of a safe play that only delays the loss. You cannot play around everything:
    make them have it. When every safe line loses anyway, ignore the "miss" branch and pick the line that
    maximizes chance of hitting × chance of winning if you hit.
@@ -107,9 +119,30 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
   same direction add up.
 - For any odd play, ask "which card makes this correct?" (a skipped challenge or unspent ink on their own
   turn often means a sweeper or a big play next turn, or a hand that can't use the ink).
+- **Assume their list early.** After 2 or 3 signature cards, assume the standard list and watch only for
+  flex changes; don't play around cards their deck doesn't run. Count their key answers: after 4 are
+  seen, that card is gone. Reads expire: they draw every turn, so re-check "empty hand" reads.
+- **Synergy decks:** banish the enabler that powers several cards, not the biggest body; take the second
+  piece of an engine early.
+- **Player types:** after 2 or 3 consistent signals, tag them greedy (race them), scared (quest freely,
+  they rarely trade) or impatient (let them overextend). Return to normal if they adjust.
 - **Perfect recall is free:** track what they have shown, bottomed, mulliganed and played.
 
-## 6. Practice (from the practice-method videos)
+## 5b. At the table
+
+- **Spend the clock where it matters.** Play routine turns fast. Force a slow-down at: the mulligan; the
+  first turn either player could reach 20; committing a wide board into sweeper ink; switching from
+  defense to racing.
+- **Same scan before every key play:** their ink next turn → discard → hand size → board (ready or
+  exerted, damage, drying, Bodyguards, locations) → both lore totals.
+- **Protect the game state.** Count 60 against your registered list each round; shuffle well (riffle or
+  mash; piles only count); cut their deck; say lore aloud after each quest and say "pass turn"; call a
+  judge for anything odd, never accept the opponent's ruling (floor rulings can be appealed). Write
+  notes and track lore on paper if event rules allow.
+- Concede a lost game 1 early to save time; never concede game 3. Your own simultaneous triggers: you
+  choose the order (resolve "look at the top" before draws).
+
+## 6. Practice
 
 - **Session goal, not game goal.** One game is noise. Pick one goal per session (one skill or one
   matchup) and judge it across the whole session.
@@ -140,6 +173,14 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
   matchups; proving a real 55% edge takes about 500 games. Use practice to find *why* a line wins
   (open-hand rewinds, scenarios), not to count wins. Swap decks with a partner to separate pilot skill
   from deck strength.
+- **Micro-drill first:** open each session with 20 minutes on your top leak (turns 1–3 only, choosing
+  ink and sequence; or keep rules for every top matchup from memory in 4 minutes), then full games.
+- **Practice from behind:** scenarios that start slightly behind, and "lethal this turn?" lore puzzles.
+- **Partners:** each tests a different matchup; one is the "red team" trying to break your deck. Test
+  secret flex cards in private games (ladder games show your list).
+- **Weight hours** by meta share × uncertainty: close matchups against top decks get the most.
+- **Estimate first:** write your own matchup estimates before reading ladder numbers or a teammate's view.
+  Before a match, write the win chance you expect and compare later (calibration).
 - **Coaching / watching:** prefer people who explain why, not just what. When watching a stronger player,
   predict their play before it happens.
 
@@ -148,6 +189,12 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
 - Assume there was a way to win; never blame the cards. Review wins as hard as losses.
 - Tag each mistake: mulligan, sequencing, role, reading the opponent, playing not to lose, mental game.
   Spend about 60% of practice on the top bucket until it shows up in fewer than 1 game in 5.
+- **Fix big leaks first** (mulligan, role, outs), small quibbles later; 1 or 2 mistake types a week.
+  Code a bad decision even in a won game. Review turns 1–3 first: many turn-7 losses started there.
+  Log the turn each loss was decided per matchup and aim answers at their peak lore turns.
+- **Mistakes become drills:** each real mistake becomes a board state you revisit after 1, 3, 7 and 14
+  days. Recall matchup plans from a blank sheet instead of rereading. Ask "which single card or ink
+  change would flip this decision?"; the answer is the rule to keep.
 - **Blind review:** about a day later, stop the replay before each real decision, write your move,
   then reveal what you did.
 - Beware results-oriented thinking (judging a line by the topdeck) and pet cards (remembering the one
@@ -167,6 +214,22 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
   played deck often underperforms because everyone prepares for it. Best of 3 amplifies small edges
   about 1.5× near 50–60% (55% games → 57.5% matches). Switch to an unfamiliar deck late only for a big,
   clear edge.
+- **Use Bo3 data for nationals** (Bo1 favors proactive decks). Shares from a small CCQ are noisy: pull
+  them toward ladder numbers. Choose for next week's field, only one step ahead of last week's winner;
+  a share jump after one win is hype until its win rate shows up, and a surprise list should convert a
+  second weekend before you switch. If a dominant deck keeps its win rate while everyone targets it,
+  play it or master the mirror.
+- **Effective number of decks** = 1 / Σ share² (Events page). Prepare that many matchups deeply.
+- **Variance vs edge:** if you are favored against the field, pick a steady deck with no very bad
+  matchup; an underdog can take a polarized deck. If one widely played card wrecks you, add a second
+  way to win in the main 60. Wide cut → consistency; tight cut from a big field → higher ceiling.
+- **Clean-slate test:** "with no hours sunk into it, would I register this deck today?"
+- **Mirror flex cards:** value = mirror share × gain − rest of field × cost (no sideboard, so they pay
+  every round). In the mirror, on the play be the aggressor, on the draw be the control.
+- **Deck math:** judge a deck by the turn it has its key pieces in 80% of games; a card that finds either
+  piece beats an extra copy of one. Count expensive uninkables, not just uninkables; bad-opening odds
+  rise faster and faster as you cut inkables. "Win rate when played" over-credits expensive finishers:
+  test with and without. Tune in two stages: 6–8 card packages early, one card at a time late.
 - **Flex slots: broad beats narrow.** Value ≈ share of field helped × win-rate gain. Rate each candidate
   when developing, at parity, ahead and behind; cut cards that only shine when ahead. Two-mode cards earn
   a premium. Linear (high-synergy) decks are strong but fragile to their key piece being removed;
@@ -177,10 +240,20 @@ These are the mechanics most strategic advice hangs on. Check exact card wording
 - Event day: eat and drink steadily (water every round, protein instead of sugar), walk away between
   rounds, do not replay losses out loud. After a bad-luck loss, put the cards down, breathe out slowly,
   call it variance if your process was sound, and start fresh.
+- **Taper:** heaviest testing 14 to 21 days out; about half the volume in the last 5 to 7 days; a day off
+  if you are irritable and making silly early errors. Have the paper 60 and spare sleeves 10 to 14
+  days out. Lock the list the evening before at the latest; sleep beats last-minute tweaks.
+- **If-then scripts:** rehearse 3 (e.g. "if they hit 15 lore by turn 5, I breathe twice and play to my
+  outs"). Practise under pressure (timer, watcher, win-and-in stakes). Phone in airplane mode during
+  rounds.
+- **Variance is big:** a 60% player goes 4–5 or worse in about a quarter of 9-round events. Grade events
+  on result and decision quality separately; write a one-page post-mortem the Monday after; take two
+  card-free weeks after nationals.
 - **Swiss:** rounds ≈ ceil(log2 players); with a 55% match win rate over 8 rounds, about 1 run in 5 ends
   6-2 or better. Early wins help tiebreakers. Take an intentional draw only when you are mathematically
   locked into the cut. Never offer anything for a concession or decide a match randomly. Concede a
-  hopeless game 1 early to leave time for games 2 and 3.
+  hopeless game 1 early to leave time for games 2 and 3. The Events page computes the record you need
+  and your odds for any field size and cut.
 - Take real breaks when the game stops being fun (not the week before an event). Other strategy games
   (chess, deckbuilders) keep the thinking sharp.
 - Feedback: separate yourself from your list. When a teammate questions a card, settle it with test

@@ -3,6 +3,21 @@
 <label>Rank by<select id="seat"><option value="ev">Overall</option><option value="evd">OTD</option></select></label>
 <label style="flex-direction:row;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px"><input type="checkbox" id="mir" checked> Include mirror (50%)</label><button id="reset" style="margin-left:auto">Reset to ladder</button></div>
 <div class="cards"><div class="c"><h3>Expected field</h3><div id="field"></div></div><div class="c"><h3>Best deck for that field</h3><div id="rank"></div></div></div>
+<p class="m" id="effn" style="margin:6px 0 0"></p>
+<h2>Swiss odds</h2>
+<div class="ctl"><label>Players<input type="number" id="sp" value="256" min="8" max="5000" inputmode="numeric"></label><label>Rounds<input type="number" id="sr" min="3" max="18" inputmode="numeric"></label><label>Top cut<select id="sc"><option>8</option><option>16</option><option selected>32</option><option>64</option><option>128</option></select></label><label>Your match win %<input type="number" id="sw" value="55" min="1" max="99" inputmode="numeric"></label></div>
+<div id="sout"></div>
+<script>(()=>{const g=i=>document.getElementById(i);let auto=true;
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+function sw(){const N=Math.max(8,+g('sp').value||8);if(auto)g('sr').value=Math.ceil(Math.log2(N));const R=Math.max(1,+g('sr').value||1),cut=+g('sc').value,p=Math.min(.99,Math.max(.01,(+g('sw').value||50)/100));
+ let cum=0,need=null,bub=null;for(let w=R;w>=0;w--){const n=N*C(R,w)/2**R;if(cum+n>=cut){need=w;bub={n,left:cut-cum};break}cum+=n}
+ if(need==null){g('sout').innerHTML='<p>Everyone makes the cut.</p>';return}
+ const P=k=>{let s=0;for(let i=k;i<=R;i++)s+=C(R,i)*p**i*(1-p)**(R-i);return s},safe=need+(bub.left>=bub.n-0.5?0:1),pl=x=>Math.round(100*x)+'%';
+ const rec=w=>`${w}-${R-w}`,ob=w=>w>=R?'':' or better',pp=x=>Math.round(x)+(Math.round(x)===1?' player':' players'),lw=Math.floor((R-1)/2);const sure=safe===need;
+ g('sout').innerHTML=`<p>${N} players, ${R} rounds, top ${cut}. About <b>${pp(cum)}</b> finish ${rec(need+1)}${ob(need+1)}, and about <b>${pp(bub.n)}</b> finish ${rec(need)}, so ${sure?`<b>${rec(need)}</b> should make it`:`<b>${rec(need+1)}</b> is safe and <b>${rec(need)}</b> is the bubble: about ${Math.max(1,Math.round(bub.left))} of those ${Math.round(bub.n)} get in on tiebreakers`}.</p>
+ <p>At a ${Math.round(p*100)}% match win rate you finish ${rec(safe)}${ob(safe)} ${pl(P(safe))} of the time${sure?'':`, and at least ${rec(need)} ${pl(P(need))}`}. Even a strong player has losing events: you end ${rec(lw)} or worse ${pl(1-P(lw+1))} of the time.</p>
+ <p class="m">Assumes no draws and even pairings. Early wins help tiebreakers. Take an intentional draw only when no result can push you out of the cut.</p>`}
+g('sr').oninput=()=>{auto=false;sw()};['sp','sc','sw'].forEach(i=>g(i).oninput=()=>{if(i==='sp')auto=true;sw()});sw()})()</script>
 <h2 class="dt">Practice log</h2>
 <div class="ctl"><label>Your deck<select id="mydeck"></select></label><button id="clear" style="margin-left:auto">Clear log</button></div><div id="plog"></div>
 <script>
@@ -11,7 +26,7 @@ async function load(){D=await (await fetch('data/'+$('q').value+'.json')).json()
 $('field').innerHTML=D.top12short.map((n,j)=>`<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><input type=number step=0.5 min=0 max=100 value="${share[j].toFixed(1)}" data-j=${j}><span>% ${n}</span></div>`).join('');
 document.querySelectorAll('#field input').forEach(el=>el.oninput=()=>{share[+el.dataset.j]=+el.value||0;localStorage.setItem('field-'+$('q').value,JSON.stringify(share));calc()});
 $('mydeck').innerHTML=D.decks.map((d,i)=>`<option value=${i}>${d.n}</option>`).join('');calc();log()}
-function calc(){const inc=$('mir').checked,by=$('seat').value;
+function calc(){const inc=$('mir').checked,by=$('seat').value;{const t=share.reduce((x,y)=>x+y,0);const e=t?1/share.reduce((x,y)=>x+(y/t)**2,0):0;$('effn').innerHTML=t?`This field plays like about <b>${e.toFixed(1)} decks</b>: prepare deeply for the top ${Math.round(e)} and keep short notes on the rest.`:''}
 const ws=(d,i,get)=>{let s=0,w=0;D.top12short.forEach((n,j)=>{const m=d.mu[j];const v=get(m,i,j);if(v==null)return;if(d.short===n&&!inc)return;s+=share[j]*v;w+=share[j]});return w?s/w:0};
 const r=D.decks.map((d,i)=>{const ev=ws(d,i,(m,i,j)=>D.mat[i][j]),evp=ws(d,i,m=>m.mirror?50:m.otp),evd=ws(d,i,m=>m.mirror?50:m.otd);return{n:d.n,ev,evp,evd,floor:Math.min(evp,evd)}}).sort((a,b)=>b[by]-a[by]);
 $('rank').innerHTML=r.map((x,k)=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:10px"><span>${k+1}. ${dots(D.decks.find(d=>d.n===x.n).colors)} ${x.n}</span><b>${x[by].toFixed(1)}%</b></div><div class=bar2 style="margin-top:4px"><i style="width:${Math.max(4,Math.min(100,(x[by]-44)*12))}%"></i></div><div class="m" style="font-size:12.5px;margin-top:3px">OTP ${x.evp.toFixed(1)} · OTD ${x.evd.toFixed(1)}</div></div>`).join('')}

@@ -2,6 +2,12 @@
 <h1>Match-day card</h1>
 <div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Your deck<select id="dk"></select></label></div>
 <div id="sheet" class="md"></div>
+<details class="mu md" id="rnd"><summary><div class="nm">Before and during each round<small>Checklist, scan order and reset</small></div></summary><div class="bd">
+<h4>Before the round</h4><ul><li>Count exactly 60 and check them against your registered list. Check sleeves.</li><li>Shuffle well (riffle or mash, not just piles) and cut or shuffle the opponent's deck.</li><li>Know the round time and the end-of-round rule; play routine turns fast so games 2 and 3 have time.</li></ul>
+<h4>Scan before every key play, same order</h4><ol><li>Their ink next turn (+1)</li><li>Their discard pile</li><li>Their hand size</li><li>Their board: ready or exerted, damage, drying, Bodyguards, locations</li><li>Both lore totals</li></ol>
+<h4>Slow down at these moments</h4><ul><li>The mulligan.</li><li>The first turn either player could reach 20.</li><li>Before playing wide into a turn they have the ink for a sweeper.</li><li>Switching from defending to racing.</li></ul>
+<h4>During the game</h4><ul><li>Say lore out loud after each quest ("questing for 2, I'm at 14, you're at 11") and say "pass turn" clearly.</li><li>Call a judge calmly for anything odd. Never argue a ruling with the opponent.</li></ul>
+<h4>After a loss</h4><ul><li>Sign the slip, stand up, walk, drink water.</li><li>Write one sentence if there was a real mistake. Full review after the event.</li><li>Check what record still makes the cut on the Events page.</li></ul></div></details>
 <details class="mu md" id="race"><summary><div class="nm">Lore race check<small>Who gets to 20 first if nothing changes</small></div></summary><div class="bd">
 <div class="rc"><label>Your lore<input type="number" id="ra" value="8" min="0" max="19" inputmode="numeric"></label><label>Their lore<input type="number" id="rb" value="11" min="0" max="19" inputmode="numeric"></label>
 <label>You quest per turn<input type="number" id="rr" value="4" min="0" max="20" inputmode="numeric"></label><label>They quest per turn<input type="number" id="rs" value="4" min="0" max="20" inputmode="numeric"></label>
@@ -15,12 +21,12 @@ function race(){const a=Math.min(g('ra'),19),b=Math.min(g('rb'),19),r=g('rr'),s=
  const win=me?km<=ko:km<ko;
  let h=`<p>You need <b>${f(km)}</b>. They need <b>${f(ko)}</b>. ${me?'You quest next.':'They quest next.'}</p>`;
  if(km===Infinity&&ko===Infinity)h+='<p>Neither side is questing yet.</p>';
- else if(win)h+=`<p><b style="color:var(--good,#44d19a)">You win the race</b> if nothing changes. Quest, and only challenge a character that would cut a full turn off their race.</p>`;
+ else if(win)h+=`<p><b style="color:var(--good,#44d19a)">You win the race</b> if nothing changes. Quest, and only challenge a character that would cut a full turn off their race. You are ahead, so take the safe line: do not risk a key quester for one extra lore.</p>`;
  else{const M=me?ko:ko-1,per=M>0?Math.ceil((20-a)/M):Infinity,N=me?km:km+1,keep=km===Infinity?0:Math.floor((20-b-1)/Math.max(1,N-1)),cut=Math.max(0,s-keep);
   h+=`<p><b style="color:var(--bad,#ff6f7a)">They win the race</b> if nothing changes, so you are the control player for now. ${per===Infinity||per>20?'Your way out':'Two ways out'}:</p><ul>`;
   h+=`<li>Slow them: take <b>${cut} lore per turn</b> off their board (banish or challenge their questers)${km===Infinity?'':`, so they need ${N} turns`}.</li>`;
   h+=per===Infinity||per>20?`<li>You cannot outrace them from here. Slowing them is the only plan.</li>`:`<li>Speed up: quest <b>${per} per turn</b> (${per-r>0?per-r+' more than now':'what you have'}) over your next ${M===1?'turn':M+' turns'}.</li>`;
-  h+=`</ul>`}
+  h+=`</ul><p>You are behind, so riskier lines are fine if they give you a real chance.</p>`}
  document.getElementById('rout').innerHTML=h}
 ['ra','rb','rr','rs','rn'].forEach(i=>document.getElementById(i).addEventListener('input',race));race()})()</script>
 <p><button class="btn" onclick="print()" id="pbtn">Print a one-page copy</button></p>

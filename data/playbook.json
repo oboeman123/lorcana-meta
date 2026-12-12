@@ -146,6 +146,22 @@
       ]
     },
     {
+      "id": "risk-score",
+      "cat": "The race",
+      "title": "Ahead: play safe. Behind: take risks",
+      "rule": "When you are ahead on the race, refuse gambles and shorten the game: do not risk a key quester into a challenge for one extra lore. When you are behind, a riskier line is right if it gives you a real chance to win.",
+      "drill": "Before each quest or challenge from turn 4, say \"ahead\" or \"behind\" first, then pick the safe or the risky line.",
+      "sources": []
+    },
+    {
+      "id": "plan-backward",
+      "cat": "The race",
+      "title": "Plan backward from your winning turn",
+      "rule": "Pick the turn you expect to reach 20 and work out what has to be on the board and ready by then. Some plays have no slack: if the turn-2 character your turn-3 Shift needs slips, the win slips a turn. Never spend those turns on a play that could wait. Against engine or ramp decks, remove their no-slack piece. Check guaranteed lore too: if they banish your one or two best questers next turn, do you still get there?",
+      "drill": "At the start of turn 3 in practice games, write the turn you plan to win and the three plays it depends on.",
+      "sources": []
+    },
+    {
       "id": "quest-safe",
       "cat": "The race",
       "title": "Quest when ahead or safe",
@@ -249,7 +265,23 @@
       "cat": "Before an event",
       "title": "Swiss and event-day rules",
       "rule": "Take an intentional draw only when no result can knock you out of the cut. Never offer anything for a concession or decide a match randomly; that is a disqualification. Concede a hopeless game 1 early to leave time for games 2 and 3. After a bad-luck loss, put the cards down, breathe out slowly, call it variance if you played it right, and start fresh.",
-      "drill": "Before the last Swiss round, count how many players could pass you if you drew.",
+      "drill": "Before an event, enter its size and cut on the Events page to see the record you need. Before the last Swiss round, count how many players could pass you if you drew.",
+      "sources": []
+    },
+    {
+      "id": "taper",
+      "cat": "Before an event",
+      "title": "Taper the last three weeks",
+      "rule": "Test hardest 14 to 21 days out. Have the paper 60 and spare sleeves 10 to 14 days out. In the last 5 to 7 days, cut volume to about half and keep sessions short and sharp. If you feel irritable and keep making silly early mistakes, take a full day off. Lock the list the evening before at the latest and sleep: rest beats last-minute tweaks. Rehearse three if-then scripts, such as \"if they hit 15 lore by turn 5, I breathe twice and play to my outs\".",
+      "drill": "Write your three if-then scripts and practise one game a day with a round timer running.",
+      "sources": []
+    },
+    {
+      "id": "round-routine",
+      "cat": "At the table",
+      "title": "Protect the game state",
+      "rule": "Every round, count your 60 against your registered list and check sleeves. Shuffle well (riffle or mash; piles only count cards) and cut the opponent's deck. Say lore out loud after each quest and say \"pass turn\" clearly. Call a judge calmly for anything odd and never accept the opponent's ruling. Concede a lost game 1 early to save time, never game 3.",
+      "drill": "Use the round checklist on the Match-day card at your next event.",
       "sources": []
     },
     {
@@ -294,6 +326,14 @@
       "sources": []
     },
     {
+      "id": "scan",
+      "cat": "At the table",
+      "title": "Same scan, same slow-downs",
+      "rule": "Before every key play, scan in the same order: their ink next turn, their discard, their hand size, their board (ready or exerted, damage, drying, Bodyguards, locations), then both lore totals. Play routine turns fast and slow down at four moments: the mulligan, the first turn anyone could reach 20, before playing wide into sweeper ink, and when switching from defending to racing.",
+      "drill": "For one session, say the scan out loud before every quest or challenge.",
+      "sources": []
+    },
+    {
       "id": "play-around",
       "cat": "The race",
       "title": "Know the field and play around the big cards",
@@ -329,7 +369,7 @@
       "id": "mistake-type",
       "cat": "Review",
       "title": "Name the mistake, never blame the cards",
-      "rule": "Assume there was a way to win. Review wins as hard as losses. Put each mistake in one bucket: mulligan, sequencing, role, reading the opponent, playing not to lose, or mental game. Spend most of your practice on the biggest bucket until it shows up in fewer than 1 game in 5, then move to the next. Do not change a card until the same problem has shown up at least three times.",
+      "rule": "Assume there was a way to win. Review wins as hard as losses. Put each mistake in one bucket: mulligan, sequencing, role, reading the opponent, playing not to lose, or mental game. Spend most of your practice on the biggest bucket until it shows up in fewer than 1 game in 5, then move to the next. Do not change a card until the same problem has shown up at least three times. Tag a bad decision even in a game you won, and fix the big leaks (mulligan, role, outs) before small ones.",
       "drill": "After each game, tag one mistake type in the journal. The journal shows your practice target and how often it comes up.",
       "sources": []
     },
@@ -411,6 +451,14 @@
       "title": "Review with the opponent's hand hidden",
       "rule": "Spend about a third of practice time reviewing, not just playing. Review about a day later, when you no longer remember the game well. Stop at each turn where you had two real options, write what you would do now, then compare with what you did. Review wins as well: they hide mistakes a better opponent would punish.",
       "drill": "Review one win and one loss this way after every practice session.",
+      "sources": []
+    },
+    {
+      "id": "error-drills",
+      "cat": "Review",
+      "title": "Turn mistakes into drills",
+      "rule": "Every real mistake you find in review becomes a board state you set up and replay after 1, 3, 7 and 14 days. Recall each matchup plan from a blank page (role, keep rule, their three punish cards) instead of rereading notes. Ask which single card or ink change would flip the decision; that is the rule worth keeping. Review turns 1 to 3 first: many turn-7 losses started there.",
+      "drill": "Start each practice session with 20 minutes on your top mistake type before playing full games.",
       "sources": []
     },
     {

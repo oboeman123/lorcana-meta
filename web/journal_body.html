@@ -53,8 +53,8 @@
 .book input,.book textarea,.book select{background:var(--pg2);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px;font:inherit;width:100%;box-sizing:border-box}
 .book details.acc{background:var(--pg2);border:1px solid var(--rule);border-radius:12px;backdrop-filter:none;box-shadow:none}.book details.acc>summary{color:var(--ink);min-height:48px;font-size:15.5px}.book details.acc>summary::after{color:var(--mut)}.book .ab{padding:0 14px 12px}
 .book .ct{background:#e9dfcb;color:var(--ink);border-radius:9px;padding:1px 8px;font-size:12px;margin-left:8px}
-.runh{display:flex;align-items:center;justify-content:space-between;gap:8px;font:italic 13px Georgia,serif;color:var(--mut);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:14px}
-.runh a{color:var(--mut);text-decoration:none;font-style:normal;font-weight:700;padding:6px 10px;border-radius:8px;background:#ece3d1;white-space:nowrap}.runh a.off{opacity:.3;pointer-events:none}.runh .mid{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.runh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.runh a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:8px;background:#ece3d1;white-space:nowrap}.runh a.off{opacity:.3;pointer-events:none}.runh a.home{background:#2f3b36;color:#fff;padding:8px 16px}.runh .mid{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .folio{text-align:center;font:italic 13px Georgia,serif;color:var(--mut);margin-top:22px}
 .ttl{font-size:30px;line-height:1.1;margin:4px 0 6px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.kpis div{background:var(--pg2);border:1px solid var(--rule);border-radius:12px;padding:10px 6px;text-align:center}.kpis b{display:block;font-size:22px}.kpis span{font-size:12px;color:var(--mut)}
@@ -207,10 +207,8 @@ function contents(R){const bk=$('bk');
  if(!R.length&&Object.keys(loadG()).length){bk.innerHTML=`<div class="empty"><div class="ttl">No games in this range</div><p class="m">${esc(rangeName())}. Pick a wider range above.</p></div>`+cmp(rows(true));return}
  if(!R.length){bk.innerHTML=`<div class="empty"><div class="ttl">Your journal is empty</div><p class="m">Tap <b>+ Add games</b> and drop your duels.ink game-logs ZIP. Every game is graded and filed by deck.</p></div>`;if(!Object.keys(loadG()).length)showAdd(true);return}
  const st=stats(R),C=chapters(R,ORG);
- bk.innerHTML=`<div class="runh"><span></span><span class="mid">Contents · by ${ORGS[ORG].n.toLowerCase()}</span><span></span></div>
- <div class="ttl">My games</div><p class="m">${esc(rangeName())} · ${R.length} games · last played ${dfmt(st.last)}</p>${cmp(rows(true))}${seasons(rows(true))}${tiltBox(R)}${focusBox(R)}
- <h2>Chapters</h2><ol class="toc">${C.map((c,i)=>`<li><a href="#/c/${ORG}/${encodeURIComponent(c.key)}"><span class="sp" style="background:${spineBg(c.col)}"></span><span class="t"><b>${esc(c.title)}</b><span>${c.rows.length} game${c.rows.length===1?'':'s'}${c.sub?' · '+esc(c.sub):' · last '+dfmt(c.st.last)}${(b=>b?' · '+esc((pbOf(b.k)||{}).title||''):'')(worstLeak(c.rows))}</span></span><span class="r"><b>${pc(c.st.all)}</b><br><span>${c.st.all.w}-${c.st.all.l} · ${pc(c.st.otp)} / ${pc(c.st.otd)}</span></span>${gb(c.st.gl,'Average grade')}</a></li>`).join('')}</ol>
- <div class="folio">— i —</div>`}
+ bk.innerHTML=` <div class="ttl">My games</div><p class="m">${esc(rangeName())} · ${R.length} games · last played ${dfmt(st.last)}</p>${cmp(rows(true))}${seasons(rows(true))}${tiltBox(R)}${focusBox(R)}
+ <ol class="toc" style="margin-top:16px">${C.map((c,i)=>`<li><a href="#/c/${ORG}/${encodeURIComponent(c.key)}"><span class="sp" style="background:${spineBg(c.col)}"></span><span class="t"><b>${esc(c.title)}</b><span>${c.rows.length} game${c.rows.length===1?'':'s'}${c.sub?' · '+esc(c.sub):' · last '+dfmt(c.st.last)}${(b=>b?' · '+esc((pbOf(b.k)||{}).title||''):'')(worstLeak(c.rows))}</span></span><span class="r"><b>${pc(c.st.all)}</b><br><span>${c.st.all.w}-${c.st.all.l} · ${pc(c.st.otp)} / ${pc(c.st.otd)}</span></span>${gb(c.st.gl,'Average grade')}</a></li>`).join('')}</ol>`}
 let CF={res:'',seat:'',opp:''},SHOW=15;
 function chapter(R,org,key){$('bk').classList.remove('mall');const C=chapters(R,org),c=C.find(x=>x.key===key);const bk=$('bk');if(!c){location.hash='';return}
  sessionStorage.setItem('j-ctx',JSON.stringify({org,key,ids:c.rows.map(r=>r.id)}));
@@ -220,7 +218,7 @@ function chapter(R,org,key){$('bk').classList.remove('mall');const C=chapters(R,
  const mrows=Object.entries(MU).sort((a,b)=>b[1].length-a[1].length).map(([k,v],ix)=>{const w=wr(v);const lw=org==='opp'?null:ladderWR(v,k);return`<tr data-mu="${esc(k)}" style="cursor:pointer" class="${ix>=8?'mx':''}"><td>${esc(k)}</td><td>${w.w}-${w.l}</td><td class="${w.p>=55?'up':w.p!=null&&w.p<45?'dn':''}">${pc(w)}</td><td class="dt">${pc(wr(v.filter(r=>r.first)))} / ${pc(wr(v.filter(r=>r.first===false)))}</td><td class="dt">${lw==null?'–':Math.round(lw)+'%'}</td></tr>`}).join('');
  const P=c.rows.filter(r=>(!CF.res||(CF.res==='W'?r.win===true:r.win===false))&&(!CF.seat||(CF.seat==='p'?r.first===true:r.first===false))&&(!CF.opp||mk(r)===CF.opp));
  const ins=duels.length>=6?insightsFor(duels):[];
- bk.innerHTML=`<div class="runh"><a href="${prev?`#/c/${org}/${encodeURIComponent(prev.key)}`:'#'}" class="${prev?'':'off'}">‹</a><span class="mid"><a href="#" style="background:none;padding:0;font-weight:400;font-style:italic">Contents</a> · chapter ${ci+1} of ${C.length}</span><a href="${next?`#/c/${org}/${encodeURIComponent(next.key)}`:'#'}" class="${next?'':'off'}">›</a></div>
+ bk.innerHTML=`<div class="runh"><a href="${prev?`#/c/${org}/${encodeURIComponent(prev.key)}`:'#'}" class="${prev?'':'off'}">‹</a><a class="home" href="#" aria-label="Journal home">⌂ Home</a><a href="${next?`#/c/${org}/${encodeURIComponent(next.key)}`:'#'}" class="${next?'':'off'}">›</a></div>
  <div class="ttl"><span class="spine" style="background:${spineBg(c.col)}"></span>${esc(c.title)}</div><p class="m">${c.rows.length} games${c.sub?' · '+esc(c.sub):''} · last ${dfmt(st.last)}</p>
  <p class="m" style="margin:6px 0 0">${esc(rangeName())}</p>${kpis(st)}${(()=>{const A=rows(true),O=ORGS[org];const all=org==='list'?A.filter(r=>r.list===key):A.filter(r=>O.k(r)===key);return all.length>c.rows.length||$('pf').value!=='all'?cmp(all):''})()}${spark(c.rows)}${focusBox(c.rows)}${mtBox(c.rows)}
  ${ins.length?`<h2>What to work on</h2>${ins.slice(0,6).map((x,i)=>`<div class="ins ${i>1?'dt':''}"><i>${i+1}</i><p>${x[1]}</p></div>`).join('')}`:''}
@@ -228,8 +226,7 @@ function chapter(R,org,key){$('bk').classList.remove('mall');const C=chapters(R,
  <h2>Games <span class="m" style="font:14px system-ui">${P.length}</span></h2>
  <div class="chips2"><button data-f="res" data-v="" class="${!CF.res?'on':''}">All</button><button data-f="res" data-v="W" class="${CF.res==='W'?'on':''}">Wins</button><button data-f="res" data-v="L" class="${CF.res==='L'?'on':''}">Losses</button><button data-f="seat" data-v="${CF.seat==='p'?'':'p'}" class="${CF.seat==='p'?'on':''}">On the play</button><button data-f="seat" data-v="${CF.seat==='d'?'':'d'}" class="${CF.seat==='d'?'on':''}">On the draw</button>${CF.opp?`<button data-f="opp" data-v="" class="on">${esc(CF.opp)} ✕</button>`:''}</div>
  <div class="pages">${P.slice(0,SHOW).map(r=>pageRow(r,org)).join('')||'<p class="m">No games match.</p>'}</div>${P.length>SHOW?`<p><button class="btn" id="more">Show more</button></p>`:''}
- ${org==='list'||org==='arch'?deckCards(duels):''}
- <div class="folio">— ${ci+1} —</div>`;
+ ${org==='list'||org==='arch'?deckCards(duels):''}`;
  bk.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{CF[b.dataset.f]=b.dataset.v;route()});
  bk.querySelectorAll('[data-mu]').forEach(t=>t.onclick=()=>{CF.opp=CF.opp===t.dataset.mu?'':t.dataset.mu;route();setTimeout(()=>bk.querySelector('.pages').scrollIntoView({behavior:'smooth',block:'start'}),0)});
  if($('mall'))$('mall').onclick=()=>{bk.classList.add('mall');$('mall').remove()};if($('more'))$('more').onclick=()=>{SHOW+=30;route()}}
@@ -261,7 +258,7 @@ function insightsFor(A){const out=[];const add=(s,t)=>out.push([s,t]);const W=a=
 async function page(R,id){const bk=$('bk');const r=R.find(x=>x.id===id);const ctx=JSON.parse(sessionStorage.getItem('j-ctx')||'null');
  let ids=ctx&&ctx.ids&&ctx.ids.includes(id)?ctx.ids:R.map(x=>x.id);const i=ids.indexOf(id),pv=ids[i-1],nx=ids[i+1];
  const back=ctx&&ctx.ids.includes(id)?`#/c/${ctx.org}/${encodeURIComponent(ctx.key)}`:'#';const backName=ctx&&ctx.ids.includes(id)?(chapters(R,ctx.org).find(c=>c.key===ctx.key)||{}).title||'Chapter':'Contents';
- const head=`<div class="runh"><a href="${pv?'#/g/'+encodeURIComponent(pv):'#'}" class="${pv?'':'off'}">‹</a><span class="mid"><a href="${back}" style="background:none;padding:0;font-weight:400;font-style:italic">${esc(backName)}</a> · page ${i+1} of ${ids.length}</span><a href="${nx?'#/g/'+encodeURIComponent(nx):'#'}" class="${nx?'':'off'}">›</a></div>`;
+ const head=`<div class="runh"><a href="${pv?'#/g/'+encodeURIComponent(pv):'#'}" class="${pv?'':'off'}">‹</a><a class="home" href="#" aria-label="Journal home">⌂ Home</a><a href="${nx?'#/g/'+encodeURIComponent(nx):'#'}" class="${nx?'':'off'}">›</a></div>`;
  if(!r){bk.innerHTML=head+'<p class="m">This game is outside the current filters. Set the period to All time.</p>';return}
  const J=jl();const jid=r.j?r.j.id:(r.src==='duels'?'d:'+r.id:r.id);const e=J[jid]||{};const n=e.notes||{};
  let A=null;if(r.src==='duels'){bk.innerHTML=head+'<p class="m">Opening the game…</p>';try{const hit=await LS.get(r.g.id)||(r.g.rid&&await LS.get(r.g.rid));if(hit)A=analyzeGame(hit.raw,hit.meta||{},{LAD})}catch(err){}}
@@ -299,8 +296,7 @@ async function page(R,id){const bk=$('bk');const r=R.find(x=>x.id===id);const ct
  <span class="lbl">How well did I play?</span><div class="stars" id="stars">${[1,2,3,4,5].map(k=>`<button data-r="${k}" class="${+e.rating>=k?'on':''}" aria-label="${k} of 5">★</button>`).join('')}</div>
  <span class="lbl">How I felt</span><select id="n-s">${['','calm','focused','tired','rushed','tilted'].map(s=>`<option ${s===(n.state||'')?'selected':''}>${s}</option>`).join('')}</select>
  <span class="lbl">Leaks</span><div class="tagpick" id="n-tags">${PB.map(p=>`<label><input type="checkbox" value="${p.id}" ${tags.includes(p.id)?'checked':''}>${esc(p.title)}</label>`).join('')}</div>
- ${r.src!=='duels'?`<p style="margin-top:16px"><button class="btn" id="del">Delete this page</button></p>`:''}
- <div class="folio">— ${i+1} —</div>`;
+ ${r.src!=='duels'?`<p style="margin-top:16px"><button class="btn" id="del">Delete this page</button></p>`:''}`;
  const save=(patch)=>{const J=jl();const base=J[jid]||{id:jid,kind:'duels',source:'journal',gid:r.id,date:r.date,myDeck:r.my,oppDeck:r.opp,result:r.win==null?'':r.win?'W':'L',first:r.first,createdAt:new Date().toISOString()};
   base.notes=Object.assign(base.notes||{},patch.notes||{});if(patch.rating!=null)base.rating=patch.rating;base.tags=patch.tags||base.tags||[...bk.querySelectorAll('#n-tags input:checked')].map(x=>x.value);base.updatedAt=new Date().toISOString();J[jid]=base;js(J);$('svd').textContent='Saved'};
  $('n-t').onchange=()=>save({notes:{turning:$('n-t').value}});$('n-n').onchange=()=>save({notes:{next:$('n-n').value}});$('n-o').onchange=()=>save({notes:{opp:$('n-o').value}});$('n-role').onchange=()=>save({notes:{role:$('n-role').value}});

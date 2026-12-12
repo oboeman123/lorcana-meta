@@ -1,4 +1,5 @@
-<div class="jhd"><h1>Journal</h1><button class="btn pri" id="addb">+ Add games</button></div>
+<div class="ptabs"><a class="on" href="journal.html">Journal</a><a href="mulligan.html">Mulligan trainer</a><a href="playbook.html">Playbook</a><a href="matchday.html">Match-day card</a></div>
+<div class="jhd"><h1>Practice</h1><button class="btn pri" id="addb">+ Add games</button></div>
 
 <div id="add" class="addp" hidden>
 <div class="tabs" id="at"><button class="on" data-a="a-up">Upload files</button><button data-a="a-link">Game link</button><button data-a="a-ip">In person</button></div>
@@ -24,7 +25,8 @@
 
 <div class="jbar">
 <div class="seg" id="org" role="group" aria-label="Organize by"><button data-o="ink">Ink</button><button data-o="arch">Deck</button><button data-o="list">My lists</button><button data-o="opp">Opponent</button></div>
-<div class="jf"><select id="ff" aria-label="Format"><option value="all">All formats</option><option value="bo1">BO1</option><option value="bo3">BO3</option><option value="ip">In person</option></select><select id="pf" aria-label="Period"><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="all">All time</option></select></div>
+<div class="jf"><select id="ff" aria-label="Format"><option value="all">All formats</option><option value="bo1">BO1</option><option value="bo3">BO3</option><option value="ip">In person</option></select><select id="pf" aria-label="Dates"><option value="7">This week</option><option value="meta">Current meta</option><option value="30">30 days</option><option value="90">90 days</option><option value="all">All time</option><option value="custom">Pick dates…</option></select></div>
+<div class="jf" id="cust" hidden><label class="m">From <input type="date" id="d0"></label><label class="m">To <input type="date" id="d1"></label></div>
 </div>
 <p id="bgst" class="m"></p>
 <div id="bk" class="book"></div>
@@ -40,7 +42,8 @@
 .pl{display:flex;gap:8px}.pl input{flex:1;min-width:0;font-size:16px;padding:12px}
 .jbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;flex:1 1 300px}.seg button{flex:1;background:none;border:0;color:var(--muted);font:600 14px inherit;padding:9px 6px;border-radius:9px;cursor:pointer;white-space:nowrap}.seg button.on{background:var(--gold);color:#04241a}
-.jf{display:flex;gap:8px}.jf select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+.jf{display:flex;gap:8px}#cust[hidden]{display:none}.jf input{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px}.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.cmp div{background:var(--pg2);border:1px solid var(--rule);border-radius:12px;padding:10px 8px;text-align:center}.cmp .h{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.cmp b{display:block;font-size:22px;margin:2px 0}.cmp span{font-size:12px;color:var(--mut);display:block}.cmp div.cur{border-color:#2f3b36;box-shadow:inset 0 0 0 1px #2f3b36}
+.jf select{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
 /* the book */
 .book{--ink:#2a2418;--mut:#76695a;--rule:#e2d8c4;--pg:#f6f0e3;--pg2:#fbf8f1;background:var(--pg);color:var(--ink);border-radius:6px 16px 16px 6px;padding:22px 20px 26px 30px;position:relative;min-height:300px;
  box-shadow:0 18px 40px #0009,inset 10px 0 0 #2f3b36,inset 12px 0 0 #c9bea8,inset 14px 0 12px -8px #0004;font-size:15px}
@@ -148,7 +151,12 @@ let BF=false;async function backfill(){if(BF)return;const G=loadG();const todo=O
  saveG(G);$('bgst').textContent='';BF=false;route()}
 
 /* ---------- unified rows ---------- */
-function rows(){const G=Object.values(loadG()),J=jl(),used=new Set();const per=$('pf').value,ff=$('ff').value;const cut=per==='all'?'':new Date(Date.now()-(+per)*864e5).toISOString();
+let ERAS=[];
+function range(v){v=v||$('pf').value;const day=864e5;if(v==='all')return['',''];if(v==='meta')return[ERAS[0]?ERAS[0].start:'',''];
+ if(v==='custom')return[$('d0').value||'',$('d1').value?$('d1').value+'T23:59:59':''];return[new Date(Date.now()-(+v)*day).toISOString(),'']}
+const inRange=(r,[a,b])=>(!a||String(r.date)>=a)&&(!b||String(r.date)<=b);
+function rangeName(v){v=v||$('pf').value;return v==='all'?'All time':v==='meta'?(ERAS[0]?ERAS[0].name+' meta':'Current meta'):v==='7'?'This week':v==='custom'?`${$('d0').value||'start'} to ${$('d1').value||'today'}`:'Last '+v+' days'}
+function rows(all){const G=Object.values(loadG()),J=jl(),used=new Set();const ff=$('ff').value;const RG=range();
  const R=[];
  G.forEach(g=>{if(g.nTurns<2)return;const fmt=/bo1/i.test(g.queue||'')?'bo1':/bo3/i.test(g.queue||'')?'bo3':'bo1';const j=J['d:'+g.id]||(g.gid&&J['d:'+g.gid]);if(j)used.add(j.id);
   const a=archBy(g.myA),o=archBy(g.opA);const col=inksOf(g.deck&&g.deck.col).length?inksOf(g.deck&&g.deck.col):a?a.colors:[];const oc=inksOf(g.oc).length?inksOf(g.oc):o?o.colors:[];
@@ -160,7 +168,7 @@ function rows(){const G=Object.values(loadG()),J=jl(),used=new Set();const per=$
   const fmt=e.kind==='in-person'?'ip':/1/.test(e.format||'')?'bo1':'bo3';
   R.push({id:e.id,src:e.kind==='in-person'?'ip':'entry',date:e.date,win:e.result==='W'?true:e.result==='L'?false:null,first:e.first,fmt,col,oc,my:a?a.name:(e.myDeck||'Unknown deck'),opp:o?o.name:(e.oppDeck||'Unknown deck'),
    list:'n:'+(e.myDeck||'').toLowerCase(),gr:e.analysis?{l:e.analysis.grade,s:+String(e.analysis.score).replace(/\D/g,'')||null,p:(e.analysis.poor||[]).slice(0,3).map(f=>[f.title,f.strategy||''])}:null,j:e})});
- return R.filter(r=>(!cut||String(r.date)>=cut)&&(ff==='all'||r.fmt===ff)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
+ return R.filter(r=>(all||inRange(r,RG))&&(ff==='all'||r.fmt===ff)).sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
 const ORGS={ink:{n:'Ink colors',k:r=>inkName(r.col),c:r=>r.col},arch:{n:'Deck',k:r=>r.my,c:r=>r.col},list:{n:'My lists',k:r=>r.list,c:r=>r.col},opp:{n:'Opponent',k:r=>r.opp,c:r=>r.oc}};
 function chapters(R,org){const O=ORGS[org],M={};R.forEach(r=>{const k=O.k(r);(M[k]=M[k]||{key:k,rows:[],col:O.c(r)}).rows.push(r)});
@@ -189,12 +197,18 @@ function mtBox(R){const c={};R.forEach(r=>((r.j&&r.j.notes&&r.j.notes.mt)||[]).f
  return`<p class="m" style="margin:8px 0">Your mistake tags: ${t.map(([k,v])=>`<span class="lk">${esc((MT.find(m=>m[0]===k)||[,k])[1])} ${v}</span>`).join('')}</p>`}
 function tiltBox(R){const t=R.filter(r=>r.win!=null).slice(0,3);if(t.length<2||t[0].win!==false||t[1].win!==false)return'';const h=(Date.now()-new Date(t[0].date))/36e5;if(!(h<4))return'';
  return`<div class="focus" style="background:#fde9e4;border-color:#f0b9ab"><b>${t[2]&&t[2].win===false?'Three':'Two'} losses in a row today</b><p>Take 15 minutes away before the next game. Then pick one thing from the last game to try.</p></div>`}
+function cmp(A,cur){const L=[['All time',A],[ERAS[0]?ERAS[0].name+' meta':'Current meta',A.filter(r=>inRange(r,range('meta')))],['This week',A.filter(r=>inRange(r,range('7')))]];const base=wr(A);
+ const cv=$('pf').value;const ci=cv==='all'?0:cv==='meta'?1:cv==='7'?2:-1;
+ return`<div class="cmp">${L.map(([n,v],i)=>{const w=wr(v),st=stats(v),d=w.p!=null&&base.p!=null&&i?Math.round(w.p-base.p):null;return`<div class="${i===ci?'cur':''}"><span class="h">${esc(n)}</span><b>${pc(w)}</b><span>${w.w}-${w.l}${d?` · <span class="${d>0?'up':'dn'}" style="display:inline">${d>0?'▲':'▼'}${Math.abs(d)}</span>`:''}</span><span>${pc(wr(v.filter(r=>r.first===true)))} / ${pc(wr(v.filter(r=>r.first===false)))}</span><span>grade ${st.gl||'–'}</span></div>`}).join('')}</div>`}
+function seasons(A){if(!ERAS.length)return'';const t=ERAS.map(e=>[e,A.filter(r=>String(r.date)>=e.start&&(!e.end||String(r.date)<e.end))]).filter(x=>x[1].length);if(t.length<2)return'';
+ return`<details class="acc dt"><summary>By season</summary><div class="ab"><table class="nw"><tr><th>Season</th><th>Games</th><th>Win</th><th>Play / draw</th><th>Grade</th></tr>${t.map(([e,v])=>`<tr><td>${esc(e.name)}</td><td>${v.length}</td><td>${pc(wr(v))}</td><td>${pc(wr(v.filter(r=>r.first===true)))} / ${pc(wr(v.filter(r=>r.first===false)))}</td><td>${stats(v).gl||'–'}</td></tr>`).join('')}</table></div></details>`}
 function kpis(st){return`<div class="kpis"><div><b>${pc(st.all)}</b><span>${st.all.w}-${st.all.l}</span></div><div><b class="up">${pc(st.otp)}</b><span>On the play</span></div><div><b class="dn">${pc(st.otd)}</b><span>On the draw</span></div><div><b>${st.gl||'–'}</b><span>Avg grade${st.avg!=null?' ('+Math.round(st.avg)+')':''}</span></div></div>`}
 function contents(R){const bk=$('bk');
+ if(!R.length&&Object.keys(loadG()).length){bk.innerHTML=`<div class="empty"><div class="ttl">No games in this range</div><p class="m">${esc(rangeName())}. Pick a wider range above.</p></div>`+cmp(rows(true));return}
  if(!R.length){bk.innerHTML=`<div class="empty"><div class="ttl">Your journal is empty</div><p class="m">Tap <b>+ Add games</b> and drop your duels.ink game-logs ZIP. Every game is graded and filed by deck.</p></div>`;if(!Object.keys(loadG()).length)showAdd(true);return}
  const st=stats(R),C=chapters(R,ORG);
  bk.innerHTML=`<div class="runh"><span></span><span class="mid">Contents · by ${ORGS[ORG].n.toLowerCase()}</span><span></span></div>
- <div class="ttl">My games</div><p class="m">${R.length} games · last played ${dfmt(st.last)}</p>${kpis(st)}${tiltBox(R)}${focusBox(R)}
+ <div class="ttl">My games</div><p class="m">${esc(rangeName())} · ${R.length} games · last played ${dfmt(st.last)}</p>${cmp(rows(true))}${seasons(rows(true))}${tiltBox(R)}${focusBox(R)}
  <h2>Chapters</h2><ol class="toc">${C.map((c,i)=>`<li><a href="#/c/${ORG}/${encodeURIComponent(c.key)}"><span class="sp" style="background:${spineBg(c.col)}"></span><span class="t"><b>${esc(c.title)}</b><span>${c.rows.length} game${c.rows.length===1?'':'s'}${c.sub?' · '+esc(c.sub):' · last '+dfmt(c.st.last)}${(b=>b?' · '+esc((pbOf(b.k)||{}).title||''):'')(worstLeak(c.rows))}</span></span><span class="r"><b>${pc(c.st.all)}</b><br><span>${c.st.all.w}-${c.st.all.l} · ${pc(c.st.otp)} / ${pc(c.st.otd)}</span></span>${gb(c.st.gl,'Average grade')}</a></li>`).join('')}</ol>
  <div class="folio">— i —</div>`}
 let CF={res:'',seat:'',opp:''},SHOW=15;
@@ -208,7 +222,7 @@ function chapter(R,org,key){$('bk').classList.remove('mall');const C=chapters(R,
  const ins=duels.length>=6?insightsFor(duels):[];
  bk.innerHTML=`<div class="runh"><a href="${prev?`#/c/${org}/${encodeURIComponent(prev.key)}`:'#'}" class="${prev?'':'off'}">‹</a><span class="mid"><a href="#" style="background:none;padding:0;font-weight:400;font-style:italic">Contents</a> · chapter ${ci+1} of ${C.length}</span><a href="${next?`#/c/${org}/${encodeURIComponent(next.key)}`:'#'}" class="${next?'':'off'}">›</a></div>
  <div class="ttl"><span class="spine" style="background:${spineBg(c.col)}"></span>${esc(c.title)}</div><p class="m">${c.rows.length} games${c.sub?' · '+esc(c.sub):''} · last ${dfmt(st.last)}</p>
- ${kpis(st)}${spark(c.rows)}${focusBox(c.rows)}${mtBox(c.rows)}
+ <p class="m" style="margin:6px 0 0">${esc(rangeName())}</p>${kpis(st)}${(()=>{const A=rows(true),O=ORGS[org];const all=org==='list'?A.filter(r=>r.list===key):A.filter(r=>O.k(r)===key);return all.length>c.rows.length||$('pf').value!=='all'?cmp(all):''})()}${spark(c.rows)}${focusBox(c.rows)}${mtBox(c.rows)}
  ${ins.length?`<h2>What to work on</h2>${ins.slice(0,6).map((x,i)=>`<div class="ins ${i>1?'dt':''}"><i>${i+1}</i><p>${x[1]}</p></div>`).join('')}`:''}
  <h2>${org==='opp'?'With my decks':'Matchups'}</h2><table class="nw"><tr><th>${org==='opp'?'My deck':'Opponent'}</th><th>W-L</th><th>Win</th><th class="dt">Play / draw</th><th class="dt">Ladder</th></tr>${mrows}</table>${Object.keys(MU).length>8?`<p><button class="btn" id="mall">All ${Object.keys(MU).length}</button></p>`:''}
  <h2>Games <span class="m" style="font:14px system-ui">${P.length}</span></h2>
@@ -324,12 +338,14 @@ $('wipe').onclick=()=>{if(confirm('Delete all games and notes from this browser?
 /* ---------- wiring ---------- */
 document.querySelectorAll('#org button').forEach(b=>b.onclick=()=>{setOrg(b.dataset.o);CF={res:'',seat:'',opp:''};if(location.hash&&location.hash!=='#')location.hash='#';else route()});
 ['ff','pf'].forEach(k=>{const v=localStorage.getItem('j-'+k);if(v)$(k).value=v;$(k).onchange=()=>{localStorage.setItem('j-'+k,$(k).value);route()}});
-if(!localStorage.getItem('j-pf'))$('pf').value='90';
+if(!localStorage.getItem('j-pf'))$('pf').value='meta';
+['d0','d1'].forEach(k=>{const v=localStorage.getItem('j-'+k);if(v)$(k).value=v;$(k).onchange=()=>{localStorage.setItem('j-'+k,$(k).value);route()}});
+const custUI=()=>{$('cust').hidden=$('pf').value!=='custom'};custUI();$('pf').addEventListener('change',custUI);
 let lastH='';window.addEventListener('hashchange',()=>{const h=location.hash;if(/^#\/c\//.test(h)&&!/^#\/c\//.test(lastH)){CF={res:'',seat:'',opp:''};SHOW=15}if(/^#\/c\//.test(h)&&/^#\/c\//.test(lastH)&&h!==lastH){CF={res:'',seat:'',opp:''};SHOW=15}lastH=h;route()});
 let tx=null;$('bk').addEventListener('touchstart',e=>{tx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
 $('bk').addEventListener('touchend',e=>{if(!tx)return;const dx=e.changedTouches[0].clientX-tx[0],dy=e.changedTouches[0].clientY-tx[1];tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)&&!e.target.closest('textarea,input,select,svg,table')){const a=$('bk').querySelectorAll('.runh a')[dx<0?2:0];if(a&&!a.classList.contains('off')&&a.getAttribute('href')!=='#')location.hash=a.getAttribute('href')}},{passive:true});
 (async()=>{setOrg(ORG);CARDS=await (await fetch('data/cards.json')).json();for(const [id,c] of Object.entries(CARDS))NAME2ID[c[0].toLowerCase()]=id;ARCH=await (await fetch('data/archetypes.json')).json();
- for(const q of['bo1','bo3'])LAD[q]=await (await fetch('data/'+q+'.json')).json();PB=(await (await fetch('data/playbook.json')).json()).strategies;
+ for(const q of['bo1','bo3'])LAD[q]=await (await fetch('data/'+q+'.json')).json();PB=(await (await fetch('data/playbook.json')).json()).strategies;try{ERAS=await (await fetch('data/eras.json')).json()}catch(e){}
  $('decks').innerHTML=ARCH.map(a=>`<option>${esc(a.name)}</option>`).join('');ipInit();
  const m=location.hash.match(/^#id=(.+)$/);if(m){showAdd(true);document.querySelector('#at [data-a="a-link"]').click();$('url').value=decodeURIComponent(m[1]);byLink()}
  lastH=location.hash;route();backfill()})();

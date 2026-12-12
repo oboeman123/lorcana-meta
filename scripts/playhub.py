@@ -102,6 +102,62 @@ for r in sorted(done,key=lambda r:r['start_datetime']):
             if x['era']!=eras['currentEra']['name']:arch=ink  # older seasons: ladder decks differ, use ink pair
             x['decks'].append(dict(place=s[0],rec=f"{s[1]}-{s[2]}-{s[3]}",arch=arch,ov=ov,inks=ink,url=f"https://tcg.ravensburgerplay.com/decks/{s[4]}",cards=cards))
     out.append(x)
+
+# ---- live events: ink colours are visible on pairings while an event runs; keep them and the results
+os.makedirs(cache+'/live',exist_ok=True)
+def round_matches(rid):
+    out=[];page=1
+    while page<=40:
+        d=jget(f"{API}/tournament-rounds/{rid}/matches/paginated/?page_size=50&page={page}")
+        if not d:break
+        out+=d.get('results',[])
+        if not d.get('next'):break
+        page+=1
+    return out
+LIVE=[]
+watch={r['id']:r for r in EV if r['display_status']=='inProgress' and max(r.get('starting_player_count') or 0,r.get('registered_user_count') or 0)>=MINP}
+for f in os.listdir(cache+'/live'):
+    i=int(f.split('.')[0])
+    if i not in watch:
+        x=json.load(open(f"{cache}/live/{f}"))
+        if x.get('status')!='complete':
+            r=jget(f"{API}/events/{i}/")
+            if r:watch[i]=r
+        else:LIVE.append(x)
+for i,r in watch.items():
+    f=f"{cache}/live/{i}.json";x=json.load(open(f)) if os.path.exists(f) else dict(id=i,inks={},res={})
+    ev_=jget(f"{API}/events/{i}/") or r
+    rounds=[(ph.get('phase_name'),rd) for ph in ev_.get('tournament_phases',[]) for rd in ph.get('rounds',[]) if rd.get('status')!='UPCOMING']
+    for pn,rd in rounds:
+        key=str(rd['id'])
+        if x['res'].get(key,{}).get('done'):continue
+        ms=round_matches(rd['id']);rr=[]
+        for m in ms:
+            for pm in m['player_match_relationships']:
+                lab=(pm['user_event_status'].get('deck_descriptor_label') or {}).get('label')
+                if lab:x['inks'][str(pm['player']['id'])]=lab
+            if m.get('status')=='COMPLETE' and len(m.get('players') or [])==2:
+                rr.append([m['players'][0],m['players'][1],m.get('winning_player')])
+        x['res'][key]=dict(n=rd.get('round_number'),phase=pn,done=rd.get('status')=='COMPLETE',m=rr)
+    x.update(name=ev_.get('name'),date=(ev_.get('start_datetime') or '')[:10],players=ev_.get('starting_player_count') or ev_.get('registered_user_count'),
+             rounds=ev_.get('number_of_rounds'),status='complete' if ev_.get('display_status')=='complete' else 'live',url=f"https://tcg.ravensburgerplay.com/events/{i}")
+    json.dump(x,open(f,'w'),separators=(',',':'))
+    LIVE.append(x)
+def live_summary(x):
+    inks=x['inks'];P=collections.Counter(inks.values());W=collections.defaultdict(lambda:[0,0]);rec=collections.defaultdict(lambda:[0,0])
+    for k,r in sorted(x['res'].items(),key=lambda kv:kv[1]['n'] or 0):
+        for a,b,w in r['m']:
+            for me,op in ((a,b),(b,a)):
+                rec[me][0 if w==me else 1]+=(w is not None)
+                ia,ib=inks.get(str(me)),inks.get(str(op))
+                if ia and ib and ia!=ib and w is not None:W[ia][0 if w==me else 1]+=1
+    played=max([r['n'] or 0 for r in x['res'].values() if r['done'] and r['phase']!='Phase 2']+[0])
+    top=[p for p,(w,l) in rec.items() if l<=1 and w+l>=max(1,played)]
+    T=collections.Counter(inks.get(str(p)) for p in top if inks.get(str(p)))
+    rows=[[k.replace(', ','/'),P[k],W[k][0],W[k][1],T.get(k,0)] for k in P]
+    rows.sort(key=lambda r:-r[1])
+    return dict(id=x['id'],name=x['name'],date=x['date'],url=x['url'],status=x['status'],players=x['players'],withInks=len(inks),rounds=x['rounds'],played=played,topn=len(top),rows=rows)
+LIVE=[live_summary(x) for x in sorted(LIVE,key=lambda x:x.get('date',''),reverse=True)[:4] if x.get('inks')]
 # ---- summaries
 ev=[];trend=collections.defaultdict(lambda:collections.defaultdict(lambda:[0,0,0]))  # era -> arch -> [top32 lists, top8, wins]
 for x in sorted(out,key=lambda x:x['date'],reverse=True):
@@ -114,5 +170,5 @@ for x in sorted(out,key=lambda x:x['date'],reverse=True):
 ERAS=[e['name'] for e in [eras['currentEra']]+eras['pastEras']]
 tr=[dict(era=e,events=sum(1 for x in out if x['era']==e and x['decks']),lists=sum(v[0] for v in trend[e].values()),
          rows=sorted(([a]+v for a,v in trend[e].items()),key=lambda r:(-r[1],-r[2]))) for e in ERAS if trend.get(e)]
-json.dump(dict(updated=today,current=eras['currentEra']['name'],events=ev,trend=tr,upcoming=upcoming,topn=TOPN),open(f'{site}/data/playhub.json','w'),separators=(',',':'),ensure_ascii=False)
+json.dump(dict(updated=today,current=eras['currentEra']['name'],events=ev,trend=tr,upcoming=upcoming,topn=TOPN,live=LIVE),open(f'{site}/data/playhub.json','w'),separators=(',',':'),ensure_ascii=False)
 print('playhub ok majors',len(out),'with decks',sum(1 for x in out if x['decks']),'decks',ndeck,'upcoming',len(upcoming),file=sys.stderr)

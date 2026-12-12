@@ -22,6 +22,16 @@ return `<tr><td>${n}</td><td>${v==null?'–':v.toFixed(0)+'%'}</td><td>${l[0]}-$
 function bump(k,x){const L=JSON.parse(localStorage.getItem(key())||'{}');L[k]=L[k]||[0,0];L[k][x]++;localStorage.setItem(key(),JSON.stringify(L));log()}
 $('q').onchange=load;$('seat').onchange=calc;$('mir').onchange=calc;$('mydeck').onchange=log;$('reset').onclick=()=>{localStorage.removeItem('field-'+$('q').value);load()};$('clear').onclick=()=>{localStorage.removeItem(key());log()};load();
 </script>
+<div id="live"></div>
+<script>(async()=>{let D,L;try{D=await (await fetch('data/playhub.json')).json();L=await (await fetch('data/bo3.json')).json()}catch(e){return}const V=(D.live||[]).filter(x=>x.rows.length);if(!V.length)return;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const decks=k=>{const c=k.toLowerCase().split('/');return L.decks.filter(d=>d.colors.length===2&&c.every(x=>d.colors.includes(x))).map(d=>d.short||d.n)};
+const pc=(w,l)=>w+l?Math.round(100*w/(w+l))+'%':'–';
+document.getElementById('live').innerHTML=V.map(x=>{const R=x.rows,tot=x.withInks,best=R.filter(r=>r[2]+r[3]>=6).sort((a,b)=>b[2]/(b[2]+b[3])-a[2]/(a[2]+a[3]))[0];const show=x.played>=3;
+ return`<h2>${x.status==='live'?'Live now':'Recent event'} · ${esc(x.name)}</h2>
+ <p class="sm easy">${tot} of ${x.players} players have ink colors listed. Most played: ${R.slice(0,3).map(r=>`<b>${esc(r[0])}</b> (${Math.round(100*r[1]/tot)}%)`).join(', ')}.${best?` Best record against other inks so far: <b>${esc(best[0])}</b> ${best[2]}-${best[3]}.`:''}</p>
+ <div class="tw dt"><table class="nw"><tr><th>Inks</th><th>Players</th><th>W-L</th>${show?'<th>≤1 loss</th>':''}</tr>${R.map(r=>`<tr><td>${esc(r[0])}${(d=>d&&d!==r[0]?`<br><small class="m">${esc(d)}</small>`:'')(decks(r[0]).join(', '))}</td><td>${r[1]} <small class="m">${Math.round(100*r[1]/tot)}%</small></td><td>${r[2]}-${r[3]} <small class="m">${pc(r[2],r[3])}</small></td>${show?`<td>${r[4]}</td>`:''}</tr>`).join('')}</table></div>
+ <p class="m dt">${x.status==='live'?`Rounds finished: ${x.played}. `:''}Match results, mirrors left out. Ink colors are what players entered at registration; decklists are not public. <a href="${esc(x.url)}" target="_blank" rel="noopener">Event on PlayHub</a></p>`}).join('')})()</script>
 <h2>Major events · PlayHub</h2>
 <div id="ph"></div>
 <script>(async()=>{let D;try{D=await (await fetch('data/playhub.json')).json()}catch(e){return}if(!D||!D.events)return;

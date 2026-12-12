@@ -13,6 +13,11 @@ Checks whether the coaching advice actually holds up. Not part of the site.
   - whether field-weighted matchup EV beats raw win rate at ranking next week's decks.
 
   Output: `results/ladder.json`.
+- `scripts/lab/mull_lab.js`: checks the Mulligan trainer. It reads the trainer's scoring straight from
+  `web/mulligan_body.html`, replays each of the player's mulligans through it (private part, written to
+  `my-games/lab/mulligan.json`) and pools ladder keep/put-back results by cost (`results/mulligan.json`). To try a
+  scoring change, copy the page, edit `val()`, and run with `MULL_PAGE=<copy>`; keep the change only if
+  "matched trainer" still wins clearly more than "off by a lot".
 - `scripts/lab/my_lab.js`: tests claims on the player's own games in `my-games/` (git-ignored). It
   checks inkables kept, missed and unspent ink, the lore lead after turn 4 and mulligan size. It also
   checks whether games flagged by the analyzer's findings really lose more. Results stay private in
@@ -34,6 +39,6 @@ non-fatal.
    to the ledger with a probability and the basis, before the outcome is known.
 3. After an event or week resolves, resolve the forecasts and run `score`. Adjust confidence if the
    calibration table drifts (e.g. "said 70%, happened 50%").
-4. When the player uploads new games, rerun `my_lab.js`. Update the claim table when a verdict changes,
+4. When the player uploads new games, rerun `my_lab.js` and `mull_lab.js`. Update the claim table when a verdict changes,
    and fix the analyzer if a finding does not separate wins from losses.
 5. When new study material adds a claim, add a test for it here if the data can check it.

@@ -1,4 +1,4 @@
-<style>.mcr{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 4px}.mcr.tiny{margin:0;gap:3px;flex-wrap:nowrap;flex:none}li.tl{display:flex;align-items:center;gap:9px;list-style:none;margin:5px 0 5px -18px}.mcw{position:relative;display:inline-block;line-height:0}.mc{width:50px;height:auto;aspect-ratio:5/7;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.35);background:#0d1431;cursor:zoom-in}.mcr.tiny .mc{width:38px;border-radius:3px}
+<style>.plc{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 10px}.plc label{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12px;color:#7a6c55;font-weight:600}.plc select{box-sizing:border-box;min-width:0;background:#fffdf7;color:#2a2418;border:1px solid #d9ccb0;border-radius:8px;padding:8px;font-size:15px;width:100%}.why{margin:6px 0 10px;padding-left:20px;line-height:1.5}.why li{margin:8px 0}.mcr{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 4px}.mcr.tiny{margin:0;gap:3px;flex-wrap:nowrap;flex:none}li.tl{display:flex;align-items:center;gap:9px;list-style:none;margin:5px 0 5px -18px}.mcw{position:relative;display:inline-block;line-height:0}.mc{width:50px;height:auto;aspect-ratio:5/7;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.35);background:#0d1431;cursor:zoom-in}.mcr.tiny .mc{width:38px;border-radius:3px}
 .mcw.dim .mc{opacity:.38;filter:grayscale(.6)}.mcw i,.mcx i{position:absolute;left:2px;right:2px;bottom:2px;font:700 9px/1.3 system-ui;font-style:normal;background:rgba(0,0,0,.72);color:#fff;border-radius:3px;text-align:center;padding:1px 0}
 .mcx{position:relative;display:inline-flex;align-items:center;justify-content:center;width:50px;aspect-ratio:5/7;font-size:9px;line-height:1.15;text-align:center;padding:3px;border:1px solid rgba(0,0,0,.25);border-radius:4px;background:#efe6d2;color:#333;overflow:hidden}.mcr.tiny .mcx{width:38px;font-size:7.5px}.mcx.dim{opacity:.4}
 .mcz{position:fixed;inset:0;background:rgba(5,8,20,.82);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}.mcz img{max-width:min(92vw,420px);max-height:86vh;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.6)}</style>
@@ -205,6 +205,28 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));const R=rows
  if(m2)return page(R,m2[1]);return contents(R)}
 function worstLeak(R){const lk={};R.forEach(r=>{const s=new Set([...(r.gr&&r.gr.p||[]).map(p=>p[1]),...(r.j&&r.j.tags||[])].filter(Boolean));s.forEach(k=>(lk[k]=lk[k]||new Set()).add(r))});
  let best=null;const OUTC=new Set(['lore-race','review-why','turning-point','tilt']);Object.entries(lk).forEach(([k,set])=>{if(OUTC.has(k))return;const w=wr([...set]),o=wr(R.filter(r=>!set.has(r)));if(w.n<3||o.n<3)return;const imp=w.n*(o.p-w.p);if(imp>0&&(!best||imp>best.imp))best={k,w,o,imp}});return best}
+
+/* Practice plan: which matchups to practice, from field share, the ladder matchup and your own record (shrunk toward the ladder, 25 games; see coach/lab). */
+function planBox(A){const q=localStorage.getItem('j-plan-fmt')||'bo3',L=LAD[q];if(!L||!L.decks)return'';
+ /* games are matched to a ladder deck by archetype, or by inks when only one ladder deck has those inks */
+ const ck=c=>(c||[]).slice().sort().join('/'),byInk={};L.decks.forEach(d=>{const k=ck(d.colors);byInk[k]=byInk[k]===undefined?d.slug:null});
+ const myOf=r=>r.g&&r.g.myA&&L.decks.some(d=>d.slug===r.g.myA)?r.g.myA:byInk[ck(r.col)]||null;
+ const oppOf=r=>{const d=L.decks.find(d=>d.n===r.opp);if(d)return d.n;const sl=byInk[ck(r.oc)];const e=sl&&L.decks.find(d=>d.slug===sl);return e?e.n:L.top12.includes(r.opp)?r.opp:null};
+ const last=Math.max(...A.map(r=>+new Date(r.date)||0)),cnt={};A.filter(r=>last-new Date(r.date)<30*864e5).forEach(r=>{const k=myOf(r);if(k)cnt[k]=(cnt[k]||0)+1});
+ const fav=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0];
+ const sl=localStorage.getItem('j-plan-dk')||fav||L.decks[0].slug,D=L.decks.find(d=>d.slug===sl)||L.decks[0];
+ const sp=d=>!d?'':d.avgc<2.9?'fast':d.avgc>3.6?'slow':'';
+ const items=D.mu.filter(m=>!m.mirror&&m.wr!=null).map(m=>{const v=A.filter(r=>r.win!=null&&myOf(r)===D.slug&&oppOf(r)===m.name),w=v.filter(r=>r.win).length,n=v.length;
+  const p=(w+25*m.wr/100)/(n+25)*100,od=L.decks.find(d=>d.n===m.name);
+  return{m,n,w,p,sp:sp(od),pri:m.share*(Math.max(0,55-p)+(n<10?3:0))}}).sort((a,b)=>b.pri-a.pri);
+ const top=items.filter(x=>x.pri>0).slice(0,3),ok=items.filter(x=>x.p>=55&&x.m.share>=4).map(x=>x.m.name);
+ const games=x=>x.p<45?12:x.p<50?10:8;
+ const tip=x=>x.sp==='fast'?'It is a fast deck: mulligan hard for turn 1 to 3 plays and keep your characters safe from early challenges.':x.sp==='slow'?'It is a slow deck: get ahead on lore early and make them answer you.':'';
+ const li=x=>`<li><b>${esc(x.m.name)}</b>, about ${Math.round(x.m.share)}% of the field. ${x.p<47?'This matchup is against you':x.p<53?'This matchup is close':'You are slightly ahead'}${x.n?`, and you are ${x.w}-${x.n-x.w} against it`:', and you have not played it yet'}. Play ${games(x)} games. ${tip(x)} <a href="mulligan.html?q=${q}&dk=${encodeURIComponent(D.slug)}&op=${encodeURIComponent(x.m.o)}">Mulligan drill</a></li>`;
+ return`<details class="acc" id="plan"><summary>Practice plan</summary><div class="ab"><div class="plc"><label>My deck<select id="pl-dk">${L.decks.map(d=>`<option value="${d.slug}" ${d.slug===D.slug?'selected':''}>${esc(d.n)}</option>`).join('')}</select></label><label>Format<select id="pl-q"><option value="bo3" ${q==='bo3'?'selected':''}>Best of 3</option><option value="bo1" ${q==='bo1'?'selected':''}>Best of 1</option></select></label></div>
+ ${top.length?`<p>Practice these, in this order:</p><ol class="why">${top.map(li).join('')}</ol>`:'<p>No matchup in the main field stands out as a problem. Keep playing your usual games.</p>'}
+ <p class="m">Play at least half of these games on the draw. Going second is harder in almost every matchup.</p>
+ ${ok.length?`<p class="m">You can spend less time on ${ok.slice(0,4).map(esc).join(', ')}: you are favored there.</p>`:''}</div></details>`}
 function focusBox(R){const b=worstLeak(R);if(!b)return'';const p=pbOf(b.k);
  return`<div class="focus"><b>Work on: ${esc(p?p.title:b.k)}</b><p>In the ${b.w.n} games where this came up you won ${pc(b.w)}, against ${pc(b.o)} in the others.${p&&p.drill?' '+esc(p.drill):''}</p>${p?`<p><a href="playbook.html#${p.id}">Playbook entry</a></p>`:''}</div>`}
 const MT=[['mull','Mulligan','mull-curve'],['seq','Sequencing','sequence'],['role','Race or control','role'],['read','Reading the opponent','read-opp'],['outs','Playing not to lose','outs'],['mental','Mental game','tilt'],['none','No real mistake','']];
@@ -223,7 +245,7 @@ function contents(R){const bk=$('bk');
  if(!R.length&&Object.keys(loadG()).length){bk.innerHTML=`<div class="empty"><div class="ttl">No games in this range</div><p class="m">${esc(rangeName())}. Pick a wider range above.</p></div>`+cmp(rows(true));return}
  if(!R.length){bk.innerHTML=`<div class="empty"><div class="ttl">Your journal is empty</div><p class="m">Tap <b>+ Add games</b> and drop your duels.ink game-logs ZIP. Every game is graded and filed by deck.</p></div>`;if(!Object.keys(loadG()).length)showAdd(true);return}
  const st=stats(R),C=chapters(R,ORG);
- bk.innerHTML=` <div class="ttl">My games</div><p class="m">${esc(rangeName())} · ${R.length} games · last played ${dfmt(st.last)}</p>${cmp(rows(true))}${seasons(rows(true))}${tiltBox(R)}${focusBox(R)}
+ bk.innerHTML=` <div class="ttl">My games</div><p class="m">${esc(rangeName())} · ${R.length} games · last played ${dfmt(st.last)}</p>${cmp(rows(true))}${seasons(rows(true))}${tiltBox(R)}${focusBox(R)}${planBox(rows(true))}
  <ol class="toc" style="margin-top:16px">${C.map((c,i)=>`<li><a href="#/c/${ORG}/${encodeURIComponent(c.key)}"><span class="sp" style="background:${spineBg(c.col)}"></span><span class="t"><b>${esc(c.title)}</b><span>${c.rows.length} game${c.rows.length===1?'':'s'}${c.sub?' · '+esc(c.sub):' · last '+dfmt(c.st.last)}${(b=>b?' · '+esc((pbOf(b.k)||{}).title||''):'')(worstLeak(c.rows))}</span></span><span class="r"><b>${pc(c.st.all)}</b><br><span>${c.st.all.w}-${c.st.all.l} · ${pc(c.st.otp)} / ${pc(c.st.otd)}</span></span>${gb(c.st.gl,'Average grade')}</a></li>`).join('')}</ol>`}
 let CF={res:'',seat:'',opp:''},SHOW=15;
 function chapter(R,org,key){$('bk').classList.remove('mall');const C=chapters(R,org),c=C.find(x=>x.key===key);const bk=$('bk');if(!c){location.hash='';return}
@@ -364,5 +386,6 @@ $('bk').addEventListener('touchend',e=>{if(!tx)return;const dx=e.changedTouches[
  const m=location.hash.match(/^#id=(.+)$/);if(m){showAdd(true);document.querySelector('#at [data-a="a-link"]').click();$('url').value=decodeURIComponent(m[1]);byLink()}
  lastH=location.hash;route();backfill();
  try{ART=await (await fetch('data/cardart.json')).json();ARTN=Object.keys(ART).filter(n=>n.length>=5).sort((a,b)=>b.length-a.length);if(/^#\/g\//.test(location.hash))route()}catch(e){}})();
+document.addEventListener('change',e=>{if(e.target.id==='pl-dk'){localStorage.setItem('j-plan-dk',e.target.value);route();setTimeout(()=>{const d=$('plan');if(d)d.open=true})}if(e.target.id==='pl-q'){localStorage.setItem('j-plan-fmt',e.target.value);localStorage.removeItem('j-plan-dk');route();setTimeout(()=>{const d=$('plan');if(d)d.open=true})}});
 document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img.mc');if(im){e.preventDefault();const o=document.createElement('div');o.className='mcz';o.innerHTML=`<img src="${im.dataset.big}" alt="${im.alt}">`;o.onclick=()=>o.remove();document.body.appendChild(o);return}});
 </script>

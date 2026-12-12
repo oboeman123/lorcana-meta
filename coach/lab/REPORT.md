@@ -67,6 +67,9 @@ Keep vs bottom, on the play (kept win % − bottomed win %, by card cost). Confo
 | Missing an ink drop in turns 1-4 loses games | Player's own games: games with a skipped drop won slightly more | Not supported; skips are often deliberate. Do not flag a skip unless the hand had nothing better to do |
 | Keep 3-4 inkable cards; 5+ is risky | Most kept hands have 5+ inkables (decks are ~77% inkable) and they win about as often | Revised: 5+ is normal; worry about 0-2 |
 | Bottom expensive and uninkable cards first | Ladder keep/bottom data is confounded | Untested |
+| Following the Mulligan trainer's choice wins more | Player's own games, each mulligan replayed through the trainer (`scripts/lab/mull_lab.js`): matching it won clearly more than being far off | Supported. The trainer's score of the final hand predicts little; trust its keep/put-back choice, not the number |
+| One expensive card is fine on the draw, not on the play | Ladder: keeping a 5+ card looks about 6 points better on the draw than on the play (confounded). Adding this rule made the trainer agree less with the player's wins | Rejected for the trainer |
+| Mulligan harder for early plays against fast decks | Player's own games against fast decks: small sample, leans supported | Leans supported; used only when an opponent is picked |
 | Quest only when it is safe from a profitable challenge | Flagged games win far less in the player's games, but partly because losing positions create these spots | Leans supported (confounded) |
 
 ## 3. Forecast record

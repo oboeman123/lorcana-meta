@@ -1,6 +1,6 @@
 <div class="ptabs"><a href="journal.html">Journal</a><a class="on" href="mulligan.html">Mulligan trainer</a><a href="playbook.html">Playbook</a><a href="matchday.html">Match-day card</a></div>
 <h1>Mulligan trainer</h1>
-<div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Deck<select id="dk"></select></label><button class="btn pri" id="deal">Deal a hand</button><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tm"> 15-second clock</label><b id="tmr" style="align-self:center;min-width:3ch"></b></div>
+<div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Deck<select id="dk"></select></label><label>Opponent<select id="op"></select></label><button class="btn pri" id="deal">Deal a hand</button><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tm"> 15-second clock</label><b id="tmr" style="align-self:center;min-width:3ch"></b></div>
 <div id="stage"></div>
 <p class="m" id="audit">Before you choose: 1. Does it play on turns 1 to 3 without a lucky draw? 2. What is its plan? 3. Does it survive a fast start? Two "no" answers: put cards back. <a href="playbook.html#hand-audit">More</a></p>
 <h2>Your training record</h2><div id="rec"></div>
@@ -10,17 +10,19 @@ const $=i=>document.getElementById(i);let D={},CARDS={},IMG={},CUR=null;
 const RK='mull-v1',rec=()=>{try{return JSON.parse(localStorage.getItem(RK)||'{}')}catch(e){return{}}};
 function pool(d){const p=[];d.dl.forEach(r=>{const c=CARDS[r.id]||[r.name,r.cost,r.type,1];for(let k=0;k<r.cnt;k++)p.push({id:r.id,name:c[0],cost:r.cost,ink:!!c[3],type:r.type})});return p}
 function val(h,key){const ink=h.filter(c=>c.ink).length,cheap=h.filter(c=>c.cost>=1&&c.cost<=3).length,two=h.some(c=>c.cost<=2)?1:0,k=h.filter(c=>key.has(c.name)).length,ex=h.filter(c=>c.cost>=5).length;
- return 7*Math.min(ink,4)-3*Math.max(0,ink-5)+5*Math.min(cheap,4)+6*two+3*Math.min(k,3)-4*Math.max(0,ex-1)}
+ /* Checked in coach lab (scripts/lab/mull_lab.js). A play/draw rule for expensive cards was tested and made advice worse. Against a fast deck, early plays count more. */
+ const fast=key.vs==='fast';
+ return 7*Math.min(ink,4)-3*Math.max(0,ink-5)+(fast?6:5)*Math.min(cheap,4)+(fast?8:6)*two+3*Math.min(k,3)-(fast?2:0)*ex-4*Math.max(0,ex-1)}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function ev(hand,mask,rest,key,N=300){const keep=hand.filter((_,i)=>!(mask>>i&1)),n=7-keep.length;if(!n)return val(keep,key);const r=rng(1234+n);let s=0;for(let t=0;t<N;t++){const idx=new Set();while(idx.size<n)idx.add(Math.floor(r()*rest.length));s+=val(keep.concat([...idx].map(i=>rest[i])),key)}return s/N}
 const sig=(hand,mask)=>hand.filter((_,i)=>mask>>i&1).map(c=>c.id).sort().join('|');
 const pop=m=>m.toString(2).split('1').length-1;
 function deal(){tstart();const d=D[$('q').value].decks[+$('dk').value],p=pool(d);const first=Math.random()<0.5;const idx=new Set();while(idx.size<7)idx.add(Math.floor(Math.random()*p.length));
- const hand=[...idx].map(i=>p[i]),rest=p.filter((_,i)=>!idx.has(i));const key=new Set((first?d.play:d.draw).hand.map(x=>x[0]));
+ const hand=[...idx].map(i=>p[i]),rest=p.filter((_,i)=>!idx.has(i));const key=new Set((first?d.play:d.draw).hand.map(x=>x[0]));key.first=first;const op=$('op').value?D[$('q').value].decks.find(x=>x.slug===$('op').value):null;key.vs=op?speed(op):'';key.opn=op?op.short||op.n:'';
  CUR={d,hand,rest,key,first,mask:0,done:false};draw()}
 function tile(c,i,o={}){const im=IMG[c.id];return`<div class="hc ${o.cls||''}" data-i="${i}">${im?`<img loading="lazy" src="${im[1]}" alt="${c.name}">`:`<div class="ph"><b>${c.name}</b></div>`}${o.tag||''}</div>`}
 function draw(){const S=CUR;if(!S){$('stage').innerHTML='<p class="m">Pick a deck and press <b>Deal a hand</b>.</p>';return}
- const n=S.hand.length;let h=`<p class="m">${S.first?'On the play':'On the draw'} · ${S.d.n} · tap the cards you want to <b>put back</b>.</p><div class="hand">`;
+ const n=S.hand.length;let h=`<p class="m">${S.first?'On the play':'On the draw'} · ${S.d.n}${S.key.opn?' vs '+S.key.opn:''} · tap the cards you want to <b>put back</b>.</p><div class="hand">`;
  S.hand.forEach((c,i)=>{const out=S.mask>>i&1;let tag='';if(S.done){const b=S.best>>i&1;tag=b?'<span class="tg3">best: put back</span>':'<span class="tg2">best: keep</span>'}h+=tile(c,i,{cls:(out?'out ':'')+(S.done&&!(S.best>>i&1)?'best':''),tag})});
  h+='</div>';
  if(!S.done)h+=`<p>Putting back <b>${bits(S.mask)}</b> card${bits(S.mask)===1?'':'s'}. <button class="btn pri" id="lock">Lock in</button></p>`;
@@ -34,25 +36,25 @@ const bits=m=>m.toString(2).split('1').length-1;
 /* Plain-language reasons for each card where your choice differs from the best one. Mirrors val(). */
 function explain(S,best){const H=S.hand,inB=i=>!(best>>i&1),inU=i=>!(S.mask>>i&1),K=H.filter((_,i)=>inB(i));
  const ink=K.filter(c=>c.ink).length,early=K.filter(c=>c.cost>=1&&c.cost<=3).length,low=K.filter(c=>c.cost<=2).length,big=K.filter(c=>c.cost>=5).length;
- const seat=S.first?'on the play':'on the draw',R=S.rest,few=x=>x<=0?'no':x===1?'only one':'only '+(['','','two','three'][x]||x);
+ const fast=S.key.vs==='fast',seat=S.first?'on the play':'on the draw',R=S.rest,few=x=>x<=0?'no':x===1?'only one':'only '+(['','','two','three'][x]||x);
  const share=f=>{const n=R.filter(f).length/R.length;return n>=.75?'most':n>=.5?'about half':n>=.3?'about a third':'few'};
  const out=[],seen=new Set();
  H.forEach((c,i)=>{if(inB(i)===inU(i))return;const key=c.id+(inB(i)?'k':'t');if(seen.has(key))return;seen.add(key);const nm=`<b>${c.name}</b>`,r=[];
   if(inB(i)){/* you put it back; keep it */
    if(c.ink&&ink<=4)r.push(ink<=3?`you need it as ink. Without it you have ${few(ink-1)} card${ink-1===1?'':'s'} you can ink`:`with it you can ink every turn through turn 4`);
    if(c.cost<=2&&low===1)r.push(`it is your only card that costs 2 or less, so without it turn 2 is empty`);
-   else if(c.cost>=1&&c.cost<=3&&early<=4)r.push(`it is your turn ${c.cost} play`);
+   else if(c.cost>=1&&c.cost<=3&&early<=4)r.push(fast?`it is your turn ${c.cost} play, and against a fast deck like ${S.key.opn} you need it`:`it is your turn ${c.cost} play`);
    if(S.key.has(c.name))r.push(`strong players with this deck keep it ${seat}`);
    if(!r.length&&c.cost>=5)r.push(`one expensive card is fine when the rest of your hand plays early, and this is your only one`);
    if(!r.length&&c.cost>=1&&c.cost<=3)r.push(`it is an early play. Your hand is already good, so a new card would not be better`);
    out.push(`Keep ${nm}: `+(r.length?r.slice(0,2).join(', and ')+'.':'it does no harm here, and a new card could just as easily be worse.'));
   }else{/* you kept it; put it back */
-   if(c.cost>=5)r.push(big>=1?`you already keep another card that costs 5 or more. Two expensive cards leave you with nothing to do early`:`it costs ${c.cost}, so it sits in your hand until turn ${c.cost}. A new card is more likely to give you an early play`);
-   else if(c.ink&&ink>=4&&c.cost>3)r.push(`you already have ${ink} cards you can ink. A fifth adds little, and a new card might be an early play`);
+   if(c.cost>=5)r.push(big>=1?`you already keep another card that costs 5 or more. Two expensive cards leave you with nothing to do early`:fast?`against a fast deck like ${S.key.opn} you cannot wait until turn ${c.cost}`:`it costs ${c.cost}, so it sits in your hand until turn ${c.cost}. A new card is more likely to give you an early play`);
    else if(c.cost<=3&&early>=4)r.push(`you already have ${early} plays for turns 1 to 3. Another one adds little`);
    else if(!c.ink&&c.cost>3)r.push(`you cannot ink it and cannot play it before turn ${c.cost}, so it does nothing in your first three turns`);
    else if(c.cost===4)r.push(`it costs 4, so it does not help on turns 1 to 3, and ${share(x=>x.cost>=1&&x.cost<=3)} of the cards left in your deck do`);
    if(!c.ink&&c.cost<=3&&!r.length)r.push(`you cannot ink it, and your hand is short on ink`);
+   if(fast&&c.cost>=4&&r.length&&c.cost<5)r.push(`against a fast deck like ${S.key.opn} you need turn 1 to 3 plays most`);
    if(!r.length)r.push(`a new card is worth more here: ${share(x=>x.ink)} of the cards left in your deck can be inked and ${share(x=>x.cost>=1&&x.cost<=3)} cost 3 or less`);
    out.push(`Put back ${nm}: `+r.slice(0,2).join(', and ')+'.');
   }});
@@ -70,10 +72,11 @@ function lock(){const S=CUR;const cache={};const vs=[];let bv=-1e9;for(let m=0;m
  const R=rec();R.n=(R.n||0)+1;R.reg=(R.reg||0)+regret;R.put=(R.put||0)+bits(S.mask);R.bput=(R.bput||0)+bits(best);R.a=(R.a||0)+(grade==='A'?1:0);localStorage.setItem(RK,JSON.stringify(R));draw();showRec()}
 function showRec(){const R=rec();let mine='';try{const G=Object.values(JSON.parse(localStorage.getItem('games-v1')||'{}')).filter(g=>g.mull&&g.mull.n!=null);if(G.length>=15)mine=` In your real games you average <b>${(G.reduce((a,g)=>a+g.mull.n,0)/G.length).toFixed(1)}</b> cards put back.`}catch(e){}
  $('rec').innerHTML=R.n?`<div class="stats"><div class="stat"><b>${R.n}</b><span>Hands</span></div><div class="stat"><b>${Math.round(100*R.a/R.n)}%</b><span>Graded A</span></div><div class="stat"><b>${(R.put/R.n).toFixed(1)}</b><span>You put back (avg)</span></div><div class="stat"><b>${(R.bput/R.n).toFixed(1)}</b><span>Best would put back (avg)</span></div></div><p class="m">The ladder average is about 3.9 cards put back.${mine} <button class="btn" id="rs">Reset record</button></p>`:'<p class="m">Deal a few hands to build your record.</p>';if($('rs'))$('rs').onclick=()=>{localStorage.removeItem(RK);showRec()}}
-function fill(){const d=D[$('q').value].decks;$('dk').innerHTML=d.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('')}
-$('q').onchange=()=>{fill();CUR=null;draw()};$('dk').onchange=()=>{CUR=null;draw()};$('deal').onclick=deal;
+const speed=d=>d.avgc<2.9?'fast':d.avgc>3.6?'slow':'';
+function fill(){const d=D[$('q').value].decks;$('dk').innerHTML=d.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');$('op').innerHTML='<option value="">Unknown</option>'+d.map(x=>`<option value="${x.slug}">${x.short||x.n}${speed(x)?' ('+speed(x)+')':''}</option>`).join('')}
+$('q').onchange=()=>{fill();CUR=null;draw()};$('dk').onchange=()=>{CUR=null;draw()};$('op').onchange=()=>{CUR=null;draw()};$('deal').onclick=deal;
 let TM=null;function tstop(){clearInterval(TM);TM=null;$('tmr').textContent=''}
 function tstart(){tstop();if(!$('tm').checked)return;let t=15;$('tmr').style.color='';$('tmr').textContent=t+'s';TM=setInterval(()=>{t--;if(t>0){$('tmr').textContent=t+'s'}else{clearInterval(TM);TM=null;$('tmr').textContent='Time';$('tmr').style.color='var(--bad,#ff6f7a)'}},1000)}
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='lock')tstop()},true);
-(async()=>{for(const q of['bo1','bo3'])D[q]=await (await fetch('data/'+q+'.json')).json();CARDS=await (await fetch('data/cards.json')).json();try{IMG=await (await fetch('data/cardimg.json')).json()}catch(e){}fill();showRec();draw()})();
+(async()=>{for(const q of['bo1','bo3'])D[q]=await (await fetch('data/'+q+'.json')).json();CARDS=await (await fetch('data/cards.json')).json();try{IMG=await (await fetch('data/cardimg.json')).json()}catch(e){}fill();const U=new URLSearchParams(location.search);if(U.get('q')&&D[U.get('q')]){$('q').value=U.get('q');fill()}const dl=D[$('q').value].decks;if(U.get('dk')){const i=dl.findIndex(x=>x.slug===U.get('dk'));if(i>=0)$('dk').value=i}if(U.get('op')&&dl.some(x=>x.slug===U.get('op')))$('op').value=U.get('op');showRec();draw()})();
 </script>

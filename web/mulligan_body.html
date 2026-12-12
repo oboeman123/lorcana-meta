@@ -4,7 +4,7 @@
 <div id="stage"></div>
 <p class="m" id="audit">Before you choose: 1. Does it play on turns 1 to 3 without a lucky draw? 2. What is its plan? 3. Does it survive a fast start? Two "no" answers: put cards back. <a href="playbook.html#hand-audit">More</a></p>
 <h2>Your training record</h2><div id="rec"></div>
-<style>.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:14px 0}.hc{position:relative;cursor:pointer;border-radius:10px;transition:transform .12s,opacity .15s;border:2px solid transparent;background:#0d1431;min-height:182px;overflow:hidden}.hc:hover{transform:translateY(-3px)}.hc img{width:100%;display:block;aspect-ratio:5/7;object-fit:cover}.hc .ph{padding:10px;font-size:13px;min-height:182px}.hc.out{opacity:.35;border-color:var(--bad,#ff6f7a)}.hc.best{border-color:var(--good,#44d19a)}.hc .tg{position:absolute;left:6px;top:6px;background:#0a0f1fcc;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}.hc .tg2{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px;background:var(--good,#44d19a);color:#04170e}.hc .tg3{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px;background:var(--bad,#ff6f7a);color:#2b0509}</style>
+<style>.mv{font-size:17px;margin:14px 0 6px}.gr{display:inline-block;min-width:34px;text-align:center;border-radius:8px;padding:2px 8px;margin-right:6px;color:#04170e;background:var(--good,#44d19a)}.gr.gB{background:#9fd36a}.gr.gC{background:#f0c05a}.gr.gD{background:var(--bad,#ff6f7a);color:#2b0509}.why{margin:6px 0 10px;padding-left:20px;line-height:1.5}.why li{margin:6px 0}.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:14px 0}.hc{position:relative;cursor:pointer;border-radius:10px;transition:transform .12s,opacity .15s;border:2px solid transparent;background:#0d1431;min-height:182px;overflow:hidden}.hc:hover{transform:translateY(-3px)}.hc img{width:100%;display:block;aspect-ratio:5/7;object-fit:cover}.hc .ph{padding:10px;font-size:13px;min-height:182px}.hc.out{opacity:.35;border-color:var(--bad,#ff6f7a)}.hc.best{border-color:var(--good,#44d19a)}.hc .tg{position:absolute;left:6px;top:6px;background:#0a0f1fcc;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}.hc .tg2{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px;background:var(--good,#44d19a);color:#04170e}.hc .tg3{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:800;border-radius:8px;padding:2px 7px;background:var(--bad,#ff6f7a);color:#2b0509}</style>
 <script>
 const $=i=>document.getElementById(i);let D={},CARDS={},IMG={},CUR=null;
 const RK='mull-v1',rec=()=>{try{return JSON.parse(localStorage.getItem(RK)||'{}')}catch(e){return{}}};
@@ -24,22 +24,49 @@ function draw(){const S=CUR;if(!S){$('stage').innerHTML='<p class="m">Pick a dec
  S.hand.forEach((c,i)=>{const out=S.mask>>i&1;let tag='';if(S.done){const b=S.best>>i&1;tag=b?'<span class="tg3">best: put back</span>':'<span class="tg2">best: keep</span>'}h+=tile(c,i,{cls:(out?'out ':'')+(S.done&&!(S.best>>i&1)?'best':''),tag})});
  h+='</div>';
  if(!S.done)h+=`<p>Putting back <b>${bits(S.mask)}</b> card${bits(S.mask)===1?'':'s'}. <button class="btn pri" id="lock">Lock in</button></p>`;
- else{const r=S.res;h+=`<div class="stats"><div class="stat"><b>${r.grade}</b><span>Grade</span></div><div class="stat"><b>${bits(S.mask)}</b><span>You put back</span></div><div class="stat"><b>${bits(S.best)}</b><span>Best choice puts back</span></div><div class="stat"><b>${r.regret.toFixed(1)}</b><span>Points lost vs best</span></div></div>`;
-  h+=`<div class="insight"><div class="i">✓</div><p>${r.why}</p></div>`;
-  if(r.lad.length)h+=`<div class="insight"><div class="i">📊</div><p>${r.lad.join(' ')}</p></div>`;
+ else{const r=S.res;h+=`<p class="mv"><b class="gr g${r.grade}">${r.grade}</b> ${r.head}</p>`;
+  if(r.diff.length)h+=`<ul class="why">${r.diff.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  h+=`<p class="m">${r.why}</p>`;
   h+='<p><button class="btn pri" id="next">Next hand</button></p>'}
  $('stage').innerHTML=h;document.querySelectorAll('.hc').forEach(e=>e.onclick=()=>{if(S.done)return;S.mask^=1<<(+e.dataset.i);draw()});if($('lock'))$('lock').onclick=lock;if($('next'))$('next').onclick=deal}
 const bits=m=>m.toString(2).split('1').length-1;
+
+/* Plain-language reasons for each card where your choice differs from the best one. Mirrors val(). */
+function explain(S,best){const H=S.hand,inB=i=>!(best>>i&1),inU=i=>!(S.mask>>i&1),K=H.filter((_,i)=>inB(i));
+ const ink=K.filter(c=>c.ink).length,early=K.filter(c=>c.cost>=1&&c.cost<=3).length,low=K.filter(c=>c.cost<=2).length,big=K.filter(c=>c.cost>=5).length;
+ const seat=S.first?'on the play':'on the draw',R=S.rest,few=x=>x<=0?'no':x===1?'only one':'only '+(['','','two','three'][x]||x);
+ const share=f=>{const n=R.filter(f).length/R.length;return n>=.75?'most':n>=.5?'about half':n>=.3?'about a third':'few'};
+ const out=[],seen=new Set();
+ H.forEach((c,i)=>{if(inB(i)===inU(i))return;const key=c.id+(inB(i)?'k':'t');if(seen.has(key))return;seen.add(key);const nm=`<b>${c.name}</b>`,r=[];
+  if(inB(i)){/* you put it back; keep it */
+   if(c.ink&&ink<=4)r.push(ink<=3?`you need it as ink. Without it you have ${few(ink-1)} card${ink-1===1?'':'s'} you can ink`:`with it you can ink every turn through turn 4`);
+   if(c.cost<=2&&low===1)r.push(`it is your only card that costs 2 or less, so without it turn 2 is empty`);
+   else if(c.cost>=1&&c.cost<=3&&early<=4)r.push(`it is your turn ${c.cost} play`);
+   if(S.key.has(c.name))r.push(`strong players with this deck keep it ${seat}`);
+   if(!r.length&&c.cost>=5)r.push(`one expensive card is fine when the rest of your hand plays early, and this is your only one`);
+   if(!r.length&&c.cost>=1&&c.cost<=3)r.push(`it is an early play. Your hand is already good, so a new card would not be better`);
+   out.push(`Keep ${nm}: `+(r.length?r.slice(0,2).join(', and ')+'.':'it does no harm here, and a new card could just as easily be worse.'));
+  }else{/* you kept it; put it back */
+   if(c.cost>=5)r.push(big>=1?`you already keep another card that costs 5 or more. Two expensive cards leave you with nothing to do early`:`it costs ${c.cost}, so it sits in your hand until turn ${c.cost}. A new card is more likely to give you an early play`);
+   else if(c.ink&&ink>=4&&c.cost>3)r.push(`you already have ${ink} cards you can ink. A fifth adds little, and a new card might be an early play`);
+   else if(c.cost<=3&&early>=4)r.push(`you already have ${early} plays for turns 1 to 3. Another one adds little`);
+   else if(!c.ink&&c.cost>3)r.push(`you cannot ink it and cannot play it before turn ${c.cost}, so it does nothing in your first three turns`);
+   else if(c.cost===4)r.push(`it costs 4, so it does not help on turns 1 to 3, and ${share(x=>x.cost>=1&&x.cost<=3)} of the cards left in your deck do`);
+   if(!c.ink&&c.cost<=3&&!r.length)r.push(`you cannot ink it, and your hand is short on ink`);
+   if(!r.length)r.push(`a new card is worth more here: ${share(x=>x.ink)} of the cards left in your deck can be inked and ${share(x=>x.cost>=1&&x.cost<=3)} cost 3 or less`);
+   out.push(`Put back ${nm}: `+r.slice(0,2).join(', and ')+'.');
+  }});
+ return out}
 function lock(){const S=CUR;const cache={};const vs=[];let bv=-1e9;for(let m=0;m<128;m++){const g=sig(S.hand,m);if(!(g in cache))cache[g]=ev(S.hand,m,S.rest,S.key);vs[m]=cache[g];if(vs[m]>bv)bv=vs[m]}
  /* identical cards are interchangeable: among the best choices, show the one that matches your taps most closely */
- let best=0,bo=-1;for(let m=0;m<128;m++){if(vs[m]>=bv-1e-9){const o=pop(m&S.mask)*10-pop(m^S.mask);if(o>bo){bo=o;best=m}}}
+ let best=0,bo=-Infinity;for(let m=0;m<128;m++){if(vs[m]>=bv-1e-9){const o=pop(m&S.mask)*10-pop(m^S.mask);if(o>bo){bo=o;best=m}}}
  const mine=vs[S.mask],regret=Math.max(0,bv-mine);const grade=regret<=1.5?'A':regret<=4?'B':regret<=8?'C':'D';
  const reasons=[];S.hand.forEach((c,i)=>{if(best>>i&1){reasons.push(`<b>${c.name}</b> (cost ${c.cost}${c.ink?'':', cannot be inked'})`)}});
  const keepInk=S.hand.filter((c,i)=>!(best>>i&1)&&c.ink).length,keepCheap=S.hand.filter((c,i)=>!(best>>i&1)&&c.cost<=3&&c.cost>=1).length;
- let why=(best?`Best: put back ${reasons.join(', ')}.`:'Best: keep all seven.')+` That leaves ${keepInk} inkable card${keepInk===1?'':'s'} and ${keepCheap} play${keepCheap===1?'':'s'} costing 3 or less. `+(regret<=1.5?'Your choice is as good as the best, within noise.':`Your choice scored about ${regret.toFixed(1)} points lower on average.`);
- const lad=[],txt=((S.first?S.d.play:S.d.draw).why||''),seg=txt.split('Mulligan:')[1]||'';
- S.hand.forEach(c=>{const m=seg.match(new RegExp(c.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+' \\((\\d+)% kept vs (\\d+)% tossed\\)'));if(m)lad.push(`${c.name}: players who kept it won ${m[1]}% vs ${m[2]}% when they put it back.`)});
- S.best=best;S.done=true;S.res={grade,regret,why,lad};
+ let why=(best?`Best: put back ${reasons.join(', ')}.`:'Best: keep all seven.')+(best?` You keep ${keepInk} card${keepInk===1?'':'s'} you can ink and ${keepCheap} play${keepCheap===1?'':'s'} for turns 1 to 3; the new cards fill in the rest.`:'');
+ const head=grade==='A'?(S.mask===best||!explain(S,best).length?'You made the best choice.':'Your choice is as good as the best one.'):grade==='B'?'Close. Here is what to change.':grade==='C'?'This hand plays worse than it should. Here is why.':'This choice hurts your start. Here is why.';
+ const diff=grade==='A'?[]:explain(S,best);
+  S.best=best;S.done=true;S.res={grade,regret,why,head,diff};
  const R=rec();R.n=(R.n||0)+1;R.reg=(R.reg||0)+regret;R.put=(R.put||0)+bits(S.mask);R.bput=(R.bput||0)+bits(best);R.a=(R.a||0)+(grade==='A'?1:0);localStorage.setItem(RK,JSON.stringify(R));draw();showRec()}
 function showRec(){const R=rec();let mine='';try{const G=Object.values(JSON.parse(localStorage.getItem('games-v1')||'{}')).filter(g=>g.mull&&g.mull.n!=null);if(G.length>=15)mine=` In your real games you average <b>${(G.reduce((a,g)=>a+g.mull.n,0)/G.length).toFixed(1)}</b> cards put back.`}catch(e){}
  $('rec').innerHTML=R.n?`<div class="stats"><div class="stat"><b>${R.n}</b><span>Hands</span></div><div class="stat"><b>${Math.round(100*R.a/R.n)}%</b><span>Graded A</span></div><div class="stat"><b>${(R.put/R.n).toFixed(1)}</b><span>You put back (avg)</span></div><div class="stat"><b>${(R.bput/R.n).toFixed(1)}</b><span>Best would put back (avg)</span></div></div><p class="m">The ladder average is about 3.9 cards put back.${mine} <button class="btn" id="rs">Reset record</button></p>`:'<p class="m">Deal a few hands to build your record.</p>';if($('rs'))$('rs').onclick=()=>{localStorage.removeItem(RK);showRec()}}

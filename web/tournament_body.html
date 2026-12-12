@@ -22,6 +22,21 @@ return `<tr><td>${n}</td><td>${v==null?'–':v.toFixed(0)+'%'}</td><td>${l[0]}-$
 function bump(k,x){const L=JSON.parse(localStorage.getItem(key())||'{}');L[k]=L[k]||[0,0];L[k][x]++;localStorage.setItem(key(),JSON.stringify(L));log()}
 $('q').onchange=load;$('seat').onchange=calc;$('mir').onchange=calc;$('mydeck').onchange=log;$('reset').onclick=()=>{localStorage.removeItem('field-'+$('q').value);load()};$('clear').onclick=()=>{localStorage.removeItem(key());log()};load();
 </script>
+<h2>World Championship 2026 · Core</h2>
+<div id="wc"></div>
+<script>(async()=>{let W;try{W=await (await fetch('data/worlds2026.json')).json()}catch(e){return}
+const P=W.players,by={};P.forEach(p=>by[p.id]=p);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const A={};P.forEach(p=>{const a=A[p.arch]=A[p.arch]||{n:0,w:0,l:0,t8:0};a.n++;a.w+=p.cw;a.l+=p.cl;if(p.rank<=8)a.t8++});
+const rows=Object.entries(A).sort((x,y)=>y[1].t8-x[1].t8||y[1].n-x[1].n);
+const t8=P.filter(p=>p.rank<=8).sort((a,b)=>a.rank-b.rank);
+const t8c={};t8.forEach(p=>t8c[p.arch]=(t8c[p.arch]||0)+1);
+const most=[...rows].sort((x,y)=>y[1].n-x[1].n)[0];
+const qf={};(W.top8||[]).forEach(m=>{[m.pA,m.pB].forEach(id=>qf[id]=m.winner==null?'playing':m.winner===id?'won QF '+m.score:'lost QF')});
+const sm=`<p class="sm easy">Top 8 Core decks at Worlds: ${Object.entries(t8c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<b>${esc(k)}</b>${v>1?' ×'+v:''}`).join(', ')}. ${esc(most[0])} was the most played (${most[1].n} of ${P.length}) and went ${most[1].w}-${most[1].l} in Core rounds.</p>`;
+const list=p=>`<details class="rd"><summary><b>#${p.rank} ${esc(p.name)}</b> · ${esc(p.arch)} · ${p.w}-${p.l}${qf[p.id]?' · '+qf[p.id]:''}</summary><div style="padding:8px 14px">${p.url?`<p><a href="${esc(p.url)}" target="_blank" rel="noopener">Decklist on PlayHub</a></p>`:''}<p class="m" style="columns:2;column-gap:18px">${p.cards.map(c=>`${c[0]} ${esc(c[1])}`).join('<br>')}</p></div></details>`;
+document.getElementById('wc').innerHTML=sm+`<div class="dt"><table><tr><th>Core deck</th><th>Players</th><th>Core rounds</th><th>Top 8</th></tr>${rows.map(([k,a])=>`<tr><td>${esc(k)}</td><td>${a.n}</td><td>${a.w}-${a.l}</td><td>${a.t8||'–'}</td></tr>`).join('')}</table>
+<h3 style="margin-top:16px">Top 8 lists</h3>${t8.map(list).join('')}
+<p class="m">${P.length} players, 4 Core Swiss rounds each, Top 8 in Core. Small sample: one round is one match. ${esc(W.status)}, ${esc(W.updated)}. Source: <a href="${W.source}" target="_blank" rel="noopener">Worlds tracker</a>.</p></div>`})()</script>
 <h2>Real event results</h2>
 <div id="ibf"></div>
 <script>(async()=>{let D;try{D=await (await fetch('data/inkborn.json')).json()}catch(e){return}if(!D||!D.rows||!D.rows.length)return;

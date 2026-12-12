@@ -1,4 +1,4 @@
-# Lorcana Prep
+# Glimmer Lab
 
 A static site (GitHub Pages) that helps one Disney Lorcana player choose a deck for a national event and
 practice efficiently. Live: https://oboeman123.github.io/lorcana-meta/

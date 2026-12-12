@@ -242,30 +242,6 @@
     {
      "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
      "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
-    },
-    {
-     "t": "ClydeTCG: [OP9] Shanks vs Lucci, webcam battle (One Piece TCG gameplay) (video, not reviewed here)",
-     "u": "https://www.youtube.com/watch?v=GKFuhhxKBHk"
-    },
-    {
-     "t": "iKailaKai: The Best Ways to Practice to Improve in Card Games (video, not reviewed here)",
-     "u": "https://www.youtube.com/watch?v=EqRwdm1Mh04"
-    },
-    {
-     "t": "GinJTCG: You Can Become a Higher-Level TCG Player in a Year (video, not reviewed here)",
-     "u": "https://www.youtube.com/watch?v=vtIEmZI6t20"
-    },
-    {
-     "t": "adakai tcg: Improve Your Gameplay, Let's Talk about Practice (One Piece TCG) (video, not reviewed here)",
-     "u": "https://www.youtube.com/watch?v=Ln_sQk3fS24"
-    },
-    {
-     "t": "OptimusTomTV: Tips To Improve Your Game, Practicing With A Purpose (video, not reviewed here)",
-     "u": "https://www.youtube.com/watch?v=WT1v-7vGjjU"
-    },
-    {
-     "t": "The Vv Theory: Taking Your Game to the Next Level (One Piece TCG playlist) (video, not reviewed here)",
-     "u": "https://youtube.com/playlist?list=PLieufNHd5180dUmvEfKWtJ3mFRwcuzDLk"
     }
    ]
   },
@@ -275,12 +251,7 @@
    "title": "Know your deck's game plan",
    "rule": "Start from a list that won an event and learn why each card is there. Know the engine your deck wins with and build your turns around it. Then make your own version and test why the winning list is better.",
    "drill": "Write one line: how this deck wins, and the two cards it most wants by turn 4. Check it against 5 games.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "role",
@@ -288,12 +259,7 @@
    "title": "Decide if you are the beatdown or the control",
    "rule": "Each turn, decide whether you win the faster race (quest and pressure) or the long game (remove their questers and build the board). Getting the role wrong is a common way to lose a game in the middle turns.",
    "drill": "For one session, say \"race\" or \"control\" out loud at the start of each of your turns.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "sequence",
@@ -301,12 +267,7 @@
    "title": "Sequence: information first, commit last",
    "rule": "Do the things that show you more cards first (draw, look at the top), then choose what to ink. Clear Bodyguards and threats with challenges and removal before you quest. Hold cards that do not change the board until after combat so the opponent has to guess.",
    "drill": "Before acting, list the turn's actions, then order them: draw or look, ink, remove or challenge, play, quest.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "play-around",
@@ -314,12 +275,7 @@
    "title": "Know the field and play around the big cards",
    "rule": "Learn what the top decks do and their punishing cards (board wipes, removal songs, bounce). When ahead, do not overcommit into a wipe; two threats on board is often enough. When behind, you cannot play around everything: make them have it.",
    "drill": "For each top-5 deck, write the 3 cards that punish you and what you do differently against them.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "read-opp",
@@ -327,12 +283,7 @@
    "title": "Read the opponent's turn",
    "rule": "At the start of their turn, ask what you would do with their ink and cards. When they skip a play or leave ink open, narrow what they could hold. When they pick a line, ask why they chose it.",
    "drill": "In one session, predict each opponent turn before it happens and count how often you were right.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "board-vs-lore",
@@ -340,12 +291,7 @@
    "title": "Fight for the board when even, quest when ahead",
    "rule": "Count cards in hand plus characters on board for both players. When that is about even, challenge their questers and win the board. When you are clearly ahead, ignore their board and quest to close the game. Before going for the win, ask whether you need to this turn.",
    "drill": "At turn 5 of each game, count both sides and write \"board\" or \"lore\" before you act.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "outs",
@@ -353,12 +299,7 @@
    "title": "Play to your outs",
    "rule": "When behind, a safe play that only delays losing gives the opponent more draws. Count the cards that win or save the game and make the play that gives them the best chance, even if it is a long shot.",
    "drill": "When you are behind at turn 6, write the cards that still win and how many copies are left.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "mistake-type",
@@ -366,12 +307,7 @@
    "title": "Name the mistake, never blame the cards",
    "rule": "Assume there was a way to win. Review wins as hard as losses. Put each mistake in one bucket: mulligan, sequencing, role, reading the opponent, or mental game. Do not change a card until the same problem has shown up at least three times.",
    "drill": "After each game, tag one mistake type in the journal. Every 20 games, look at which bucket is biggest.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "process",
@@ -379,12 +315,7 @@
    "title": "Judge the process, not the result",
    "rule": "A good play can lose to a topdeck and a bad play can win because the opponent stumbled. Ask what was most likely to work given what you knew, not what happened. Do not change a card or a line until the same situation has gone wrong at least three times.",
    "drill": "For each loss this week, write one line: \"right play, bad result\" or \"wrong play\". Count both.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "pause",
@@ -392,12 +323,7 @@
    "title": "Pause before you act",
    "rule": "At the start of every turn, wait five seconds before touching a card. Look at the opponent's ink, hand size and discard, and ask what the worst card they could have is.",
    "drill": "One session where you do the five-second pause every turn, including easy ones.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "hand-audit",
@@ -405,12 +331,7 @@
    "title": "Three questions before you keep",
    "rule": "1. Does this hand play on turns 1 to 3 without drawing a specific card? 2. What is its plan? 3. If the opponent has their fastest start, does it stop you losing before turn 4? Two or more \"no\" answers: put cards back. Watch for trap hands with strong late cards that do nothing early.",
    "drill": "Mulligan trainer: 50 hands in one sitting. For each, say the three answers out loud before you decide.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "goldfish",
@@ -418,12 +339,7 @@
    "title": "Practice alone with friction",
    "rule": "Play your deck solo, but script setbacks: your best character is banished on turn 3, you lose a card on turn 4, the board is wiped on turn 5. Practice rebuilding. Also count missed ink drops over 20 solo hands: missing more than about 15% of the time points to too few inkable cards or loose mulligans.",
    "drill": "Play 15 solo hands with one scripted setback each and note the turn you would reach 20 lore.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "two-handed",
@@ -431,12 +347,7 @@
    "title": "Play both sides and replay the hard turns",
    "rule": "Play two decks against each other, each as well as you can. When a turn has two good lines, take a photo of the board, play out one line, reset, and play out the other. Notice which turns feel awkward for the other deck: that is where to pressure it.",
    "drill": "Pick your worst matchup and play it from both sides 5 times.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "bait",
@@ -444,12 +355,7 @@
    "title": "Bait the answer, then play the threat",
    "rule": "When you hold two threats, play the second-best one first. If they use their removal on it, your best card lands safely. Leaving ink open for a trick you could have makes careful opponents slow down.",
    "drill": "In 5 games, note each time you led with a weaker threat and what the opponent did.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "fog-review",
@@ -457,12 +363,7 @@
    "title": "Review with the opponent's hand hidden",
    "rule": "Spend about a third of practice time reviewing, not just playing. In a replay, stop at each turn where you had two real options, decide what you would do now, then compare with what you did. Review wins as well: they hide mistakes a better opponent would punish.",
    "drill": "Review one win and one loss this way after every practice session.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   },
   {
    "id": "deck-core",
@@ -470,12 +371,7 @@
    "title": "Keep the core, tune only the flex slots",
    "rule": "About 48 of your 60 cards are the engine; do not cut them for narrow answers. Tune the last 10 to 12. Cut cards that only help when you are already winning. Lorcana has no sideboard, so those flex slots are your plan for the field. Lock the list about 72 hours before the event and spend the rest on games with it. Check what beats last weekend's winners in Tournament mode.",
    "drill": "Mark your 48 core cards. For each flex card, write which matchup it is for.",
-   "sources": [
-    {
-     "t": "Card game coaching notes you shared (Dec 2026), adapted to Lorcana",
-     "u": ""
-    }
-   ]
+   "sources": []
   }
  ]
 }

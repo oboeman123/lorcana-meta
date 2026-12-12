@@ -22,6 +22,19 @@ return `<tr><td>${n}</td><td>${v==null?'–':v.toFixed(0)+'%'}</td><td>${l[0]}-$
 function bump(k,x){const L=JSON.parse(localStorage.getItem(key())||'{}');L[k]=L[k]||[0,0];L[k][x]++;localStorage.setItem(key(),JSON.stringify(L));log()}
 $('q').onchange=load;$('seat').onchange=calc;$('mir').onchange=calc;$('mydeck').onchange=log;$('reset').onclick=()=>{localStorage.removeItem('field-'+$('q').value);load()};$('clear').onclick=()=>{localStorage.removeItem(key());log()};load();
 </script>
+<h2>Major events · PlayHub</h2>
+<div id="ph"></div>
+<script>(async()=>{let D;try{D=await (await fetch('data/playhub.json')).json()}catch(e){return}if(!D||!D.events)return;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cur=D.trend.find(t=>t.era===D.current)||D.trend[0];
+let sm='';if(cur){const r=cur.rows.slice(0,3);sm=`<p class="sm easy">In ${esc(cur.era)} majors with public decklists (${cur.events} events), the decks finishing top ${D.topn} most often were ${r.map(x=>`<b>${esc(x[0])}</b>`).join(', ')}.${r[0]&&r[0][3]?` ${esc(r[0][0])} also has ${r[0][3]} win${r[0][3]>1?'s':''}.`:''}</p>`}
+const era=e=>`<div class="tw" style="padding:10px 14px">${e.rows.slice(0,10).map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #ffffff12"><span>${esc(r[0])}</span><span class="m" style="white-space:nowrap">${r[1]} top ${D.topn} · ${r[2]} top 8${r[3]?' · '+r[3]+' won':''}</span></div>`).join('')}</div>`;
+const sel=`<div class="ctl"><label>Season<select id="phe">${D.trend.map((t,i)=>`<option value="${i}">${esc(t.era)} · ${t.events} events · ${t.lists} lists</option>`).join('')}</select></label></div><div id="pht"></div>`;
+const top=e=>e.top.length?e.top.map(d=>`<details class="rd"><summary><b>#${d.p}</b> ${esc(d.a)} · ${esc(d.r)}</summary><div style="padding:8px 14px"><p><a href="${esc(d.u)}" target="_blank" rel="noopener">Decklist on PlayHub</a></p><p class="m" style="columns:2;column-gap:18px">${d.c.map(c=>c[0]+' '+esc(c[1])).join('<br>')}</p></div></details>`).join(''):'<p class="m">No public decklists for this event.</p>';
+const wl=D.events.filter(e=>e.decks),nl=D.events.filter(e=>!e.decks).length;const evs=wl.map(e=>`<details class="acc"><summary><span>${esc(e.date)} · ${esc(e.name)}<br><span class="m">${e.players} players${e.winner?' · won by '+esc(e.winner):''}${e.decks?'':' · no lists'}</span></span></summary><div class="ab"><p><a href="${esc(e.url)}" target="_blank" rel="noopener">Event on PlayHub</a></p>${top(e)}</div></details>`).join('');
+const up=D.upcoming.length?`<h3 style="margin-top:16px">Upcoming majors</h3><ul>${D.upcoming.map(u=>`<li>${esc(u.date)} · <a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.name)}</a> <span class="m">· ${u.reg||0}/${u.cap||'?'} registered</span></li>`).join('')}</ul>`:'';
+document.getElementById('ph').innerHTML=sm+`<div class="dt">${sel}<h3 style="margin-top:16px">Majors with decklists</h3>${evs}<p class="m">${nl} more majors had no public decklists.</p>${up}<p class="m">Disney Lorcana Challenges and CCQs in Core Constructed with ${64}+ players. Lists are the top ${D.topn} where players' decklists are public on PlayHub, matched to the closest duels.ink ladder deck (“(other)” = no close match). Updated ${esc(D.updated)}.</p></div>`;
+const draw=()=>{const s=document.getElementById('phe');if(s)document.getElementById('pht').innerHTML=era(D.trend[+s.value])};const s=document.getElementById('phe');if(s){s.onchange=draw;draw()}})()</script>
 <h2>World Championship 2026 · Core</h2>
 <div id="wc"></div>
 <script>(async()=>{let W;try{W=await (await fetch('data/worlds2026.json')).json()}catch(e){return}

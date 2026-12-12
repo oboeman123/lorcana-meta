@@ -1,6 +1,6 @@
 <div class="ptabs"><a href="journal.html">Journal</a><a class="on" href="mulligan.html">Mulligan trainer</a><a href="playbook.html">Playbook</a><a href="matchday.html">Match-day card</a></div>
 <h1>Mulligan trainer</h1>
-<div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Deck<select id="dk"></select></label><button class="btn pri" id="deal">Deal a hand</button></div>
+<div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Deck<select id="dk"></select></label><button class="btn pri" id="deal">Deal a hand</button><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="tm"> 15-second clock</label><b id="tmr" style="align-self:center;min-width:3ch"></b></div>
 <div id="stage"></div>
 <p class="m" id="audit">Before you choose: 1. Does it play on turns 1 to 3 without a lucky draw? 2. What is its plan? 3. Does it survive a fast start? Two "no" answers: put cards back. <a href="playbook.html#hand-audit">More</a></p>
 <h2>Your training record</h2><div id="rec"></div>
@@ -15,7 +15,7 @@ function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t
 function ev(hand,mask,rest,key,N=300){const keep=hand.filter((_,i)=>!(mask>>i&1)),n=7-keep.length;if(!n)return val(keep,key);const r=rng(1234+n);let s=0;for(let t=0;t<N;t++){const idx=new Set();while(idx.size<n)idx.add(Math.floor(r()*rest.length));s+=val(keep.concat([...idx].map(i=>rest[i])),key)}return s/N}
 const sig=(hand,mask)=>hand.filter((_,i)=>mask>>i&1).map(c=>c.id).sort().join('|');
 const pop=m=>m.toString(2).split('1').length-1;
-function deal(){const d=D[$('q').value].decks[+$('dk').value],p=pool(d);const first=Math.random()<0.5;const idx=new Set();while(idx.size<7)idx.add(Math.floor(Math.random()*p.length));
+function deal(){tstart();const d=D[$('q').value].decks[+$('dk').value],p=pool(d);const first=Math.random()<0.5;const idx=new Set();while(idx.size<7)idx.add(Math.floor(Math.random()*p.length));
  const hand=[...idx].map(i=>p[i]),rest=p.filter((_,i)=>!idx.has(i));const key=new Set((first?d.play:d.draw).hand.map(x=>x[0]));
  CUR={d,hand,rest,key,first,mask:0,done:false};draw()}
 function tile(c,i,o={}){const im=IMG[c.id];return`<div class="hc ${o.cls||''}" data-i="${i}">${im?`<img loading="lazy" src="${im[1]}" alt="${c.name}">`:`<div class="ph"><b>${c.name}</b></div>`}${o.tag||''}</div>`}
@@ -45,5 +45,8 @@ function showRec(){const R=rec();let mine='';try{const G=Object.values(JSON.pars
  $('rec').innerHTML=R.n?`<div class="stats"><div class="stat"><b>${R.n}</b><span>Hands</span></div><div class="stat"><b>${Math.round(100*R.a/R.n)}%</b><span>Graded A</span></div><div class="stat"><b>${(R.put/R.n).toFixed(1)}</b><span>You put back (avg)</span></div><div class="stat"><b>${(R.bput/R.n).toFixed(1)}</b><span>Best would put back (avg)</span></div></div><p class="m">The ladder average is about 3.9 cards put back.${mine} <button class="btn" id="rs">Reset record</button></p>`:'<p class="m">Deal a few hands to build your record.</p>';if($('rs'))$('rs').onclick=()=>{localStorage.removeItem(RK);showRec()}}
 function fill(){const d=D[$('q').value].decks;$('dk').innerHTML=d.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('')}
 $('q').onchange=()=>{fill();CUR=null;draw()};$('dk').onchange=()=>{CUR=null;draw()};$('deal').onclick=deal;
+let TM=null;function tstop(){clearInterval(TM);TM=null;$('tmr').textContent=''}
+function tstart(){tstop();if(!$('tm').checked)return;let t=15;$('tmr').style.color='';$('tmr').textContent=t+'s';TM=setInterval(()=>{t--;if(t>0){$('tmr').textContent=t+'s'}else{clearInterval(TM);TM=null;$('tmr').textContent='Time';$('tmr').style.color='var(--bad,#ff6f7a)'}},1000)}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='lock')tstop()},true);
 (async()=>{for(const q of['bo1','bo3'])D[q]=await (await fetch('data/'+q+'.json')).json();CARDS=await (await fetch('data/cards.json')).json();try{IMG=await (await fetch('data/cardimg.json')).json()}catch(e){}fill();showRec();draw()})();
 </script>

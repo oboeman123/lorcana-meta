@@ -2,6 +2,27 @@
 <h1>Match-day card</h1>
 <div class="ctl"><label>Format<select id="q"><option value="bo3">Best of 3</option><option value="bo1">Best of 1</option></select></label><label>Your deck<select id="dk"></select></label></div>
 <div id="sheet" class="md"></div>
+<details class="mu md" id="race"><summary><div class="nm">Lore race check<small>Who gets to 20 first if nothing changes</small></div></summary><div class="bd">
+<div class="rc"><label>Your lore<input type="number" id="ra" value="8" min="0" max="19" inputmode="numeric"></label><label>Their lore<input type="number" id="rb" value="11" min="0" max="19" inputmode="numeric"></label>
+<label>You quest per turn<input type="number" id="rr" value="4" min="0" max="20" inputmode="numeric"></label><label>They quest per turn<input type="number" id="rs" value="4" min="0" max="20" inputmode="numeric"></label>
+<label>Next to quest<select id="rn"><option value="me">You</option><option value="them">Them</option></select></label></div>
+<div id="rout"></div>
+<p class="m">Count only characters that will still be there to quest each turn. Lore that does not cut a full turn off your race changes nothing.</p></div></details>
+<style>.rc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}.rc label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}.rc input,.rc select{font-size:16px;padding:8px;border-radius:9px;border:1px solid var(--line);background:#10193d;color:inherit}#rout p{margin:6px 0}@media print{#race{display:none!important}}</style>
+<script>(()=>{const g=i=>Math.max(0,+document.getElementById(i).value||0);
+function race(){const a=Math.min(g('ra'),19),b=Math.min(g('rb'),19),r=g('rr'),s=g('rs'),me=document.getElementById('rn').value==='me';
+ const T=(d,x)=>x>0?Math.ceil(d/x):Infinity,km=T(20-a,r),ko=T(20-b,s),f=t=>t===Infinity?'never at this rate':t===1?'1 more turn':t+' more turns';
+ const win=me?km<=ko:km<ko;
+ let h=`<p>You need <b>${f(km)}</b>. They need <b>${f(ko)}</b>. ${me?'You quest next.':'They quest next.'}</p>`;
+ if(km===Infinity&&ko===Infinity)h+='<p>Neither side is questing yet.</p>';
+ else if(win)h+=`<p><b style="color:var(--good,#44d19a)">You win the race</b> if nothing changes. Quest, and only challenge a character that would cut a full turn off their race.</p>`;
+ else{const M=me?ko:ko-1,per=M>0?Math.ceil((20-a)/M):Infinity,N=me?km:km+1,keep=km===Infinity?0:Math.floor((20-b-1)/Math.max(1,N-1)),cut=Math.max(0,s-keep);
+  h+=`<p><b style="color:var(--bad,#ff6f7a)">They win the race</b> if nothing changes, so you are the control player for now. ${per===Infinity||per>20?'Your way out':'Two ways out'}:</p><ul>`;
+  h+=`<li>Slow them: take <b>${cut} lore per turn</b> off their board (banish or challenge their questers)${km===Infinity?'':`, so they need ${N} turns`}.</li>`;
+  h+=per===Infinity||per>20?`<li>You cannot outrace them from here. Slowing them is the only plan.</li>`:`<li>Speed up: quest <b>${per} per turn</b> (${per-r>0?per-r+' more than now':'what you have'}) over your next ${M===1?'turn':M+' turns'}.</li>`;
+  h+=`</ul>`}
+ document.getElementById('rout').innerHTML=h}
+['ra','rb','rr','rs','rn'].forEach(i=>document.getElementById(i).addEventListener('input',race));race()})()</script>
 <p><button class="btn" onclick="print()" id="pbtn">Print a one-page copy</button></p>
 <style>.md .hd2{display:flex;align-items:center;gap:12px;margin:6px 0 12px}.md .hd2 h2{margin:0;font-size:24px}.md .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 16px}.md .big div{background:#0d1431;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.md .big b{display:block;font-size:24px}.md .big span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .md .blk{background:#0d1431;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}.md .blk h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.md .blk h4{margin:10px 0 6px;font-size:14px}

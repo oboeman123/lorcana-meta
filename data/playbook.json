@@ -1,393 +1,425 @@
 {
- "updated": "2026-12-12",
- "strategies": [
-  {
-   "id": "mull-ink",
-   "cat": "Opening hand",
-   "title": "Count your inkable cards",
-   "rule": "3 to 4 inkable cards in a seven-card hand is a healthy keep. 2 or fewer is the danger zone. 5 or more is ink-rich: only keep it if the rest of the hand plays. Bottom uninkable cards first when you are short on ink.",
-   "drill": "Mulligan trainer: deal 10 hands and say aloud the inkable count before you choose.",
-   "sources": [
+  "updated": "2026-12-12",
+  "strategies": [
     {
-     "t": "Geeky Domain: Lorcana Mulligan Guide (May 2026)",
-     "u": "https://geekydomain.com/blogs/guides/lorcana-mulligan-guide"
+      "id": "mull-ink",
+      "cat": "Opening hand",
+      "title": "Count your inkable cards",
+      "rule": "3 to 4 inkable cards in a seven-card hand is a healthy keep. 2 or fewer is the danger zone. 5 or more is ink-rich: only keep it if the rest of the hand plays. Bottom uninkable cards first when you are short on ink.",
+      "drill": "Mulligan trainer: deal 10 hands and say aloud the inkable count before you choose.",
+      "sources": [
+        {
+          "t": "Geeky Domain: Lorcana Mulligan Guide (May 2026)",
+          "u": "https://geekydomain.com/blogs/guides/lorcana-mulligan-guide"
+        },
+        {
+          "t": "The 3 Layers of Mulligan Decisions (note.com, Feb 2026; machine-translated from Japanese)",
+          "u": "https://note.com/lorcanajp_gg/n/n88f56b75782b?hl=en"
+        },
+        {
+          "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
+          "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
+        }
+      ],
+      "note": "Karsten (2023) suggests bottoming some uninkables when you have more than 2 and avoiding aggressive mulligans if your deck is over 25% uninkable. The Japanese guide treats 3 or more inkless cards as high risk and suggests running about 11 to 13 in 60."
     },
     {
-     "t": "The 3 Layers of Mulligan Decisions (note.com, Feb 2026; machine-translated from Japanese)",
-     "u": "https://note.com/lorcanajp_gg/n/n88f56b75782b?hl=en"
+      "id": "mull-curve",
+      "cat": "Opening hand",
+      "title": "Have a real play by turn 3",
+      "rule": "Ask two questions: can I ink every turn, and do I have a meaningful play by turn 3? A hand whose cheapest card costs 5 is a likely mulligan. Aim for a curve: a 1-drop, a 2-drop, a 3-drop. Bottom duplicate costs.",
+      "drill": "Before you lock a keep, name your turn 1, 2 and 3 plays.",
+      "sources": [
+        {
+          "t": "Geeky Domain: Lorcana Mulligan Guide (May 2026)",
+          "u": "https://geekydomain.com/blogs/guides/lorcana-mulligan-guide"
+        },
+        {
+          "t": "The 3 Layers of Mulligan Decisions (note.com, Feb 2026; machine-translated from Japanese)",
+          "u": "https://note.com/lorcanajp_gg/n/n88f56b75782b?hl=en"
+        },
+        {
+          "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
+          "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
+        },
+        {
+          "t": "Deck Insider: 30-Day Plan to Your First Local Tournament (Mar 2026)",
+          "u": "https://deckinsider.com/lorcana-for-complete-beginners-a-30-day-plan-to-reach-your-first-local-tournament/"
+        }
+      ]
     },
     {
-     "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
-     "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
+      "id": "mull-seat",
+      "cat": "Opening hand",
+      "title": "Adjust the keep for play or draw, deck and matchup",
+      "rule": "On the play you skip a draw, so favour proactive, ink-rich hands. On the draw you can keep slightly greedier hands. Aggro decks mulligan hard for a low curve; control and midrange can keep slower hands with ink and early defence. In best of three, use what you learned in game 1 about the opponent; in best of one you cannot.",
+      "drill": "In the trainer, flip the seat and see if your keep changes.",
+      "sources": [
+        {
+          "t": "Geeky Domain: Lorcana Mulligan Guide (May 2026)",
+          "u": "https://geekydomain.com/blogs/guides/lorcana-mulligan-guide"
+        },
+        {
+          "t": "The 3 Layers of Mulligan Decisions (note.com, Feb 2026; machine-translated from Japanese)",
+          "u": "https://note.com/lorcanajp_gg/n/n88f56b75782b?hl=en"
+        }
+      ]
+    },
+    {
+      "id": "mull-plan",
+      "cat": "Opening hand",
+      "title": "Offensive or stable mulligan",
+      "rule": "Decide whether this deck should hunt for an ideal opener (low-power or key-card decks) or keep any hand that functions (high-power decks with many ways to win). Check every keep for a Plan B if the key card does not come.",
+      "drill": "Write down which style your deck is, once, and follow it.",
+      "sources": [
+        {
+          "t": "The 3 Layers of Mulligan Decisions (note.com, Feb 2026; machine-translated from Japanese)",
+          "u": "https://note.com/lorcanajp_gg/n/n88f56b75782b?hl=en"
+        }
+      ]
+    },
+    {
+      "id": "mull-reps",
+      "cat": "Opening hand",
+      "title": "Mulligan reps against one matchup",
+      "rule": "Keep a hand only if it is better than an average redraw in this matchup and seat. Against fast decks, mulligan harder for early plays; in slow mirrors, keep more. You can bottom any number of cards, so a partial mulligan is cheap.",
+      "drill": "Mulligan trainer: 30 hands against one top deck with the 15-second clock on. Say keep or bottom and your turn 1 to 3 plan before time runs out.",
+      "sources": []
+    },
+    {
+      "id": "ink-curve",
+      "cat": "Tempo",
+      "title": "Ink early, then stop",
+      "rule": "Plan your first turns ahead of time. Ink every turn for roughly the first five turns, then stop if you do not need more. A missed early drop compounds: missing turn 2 costs about three times as much ink over the game as missing turn 6. Ink left unspent in turns 1 to 4 is as bad as a missed drop.",
+      "drill": "Replay coach: look at the turn-by-turn \"inked a card\" column.",
+      "sources": [
+        {
+          "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
+          "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
+        },
+        {
+          "t": "Geeky Domain: Lorcana Mulligan Guide (May 2026)",
+          "u": "https://geekydomain.com/blogs/guides/lorcana-mulligan-guide"
+        }
+      ]
+    },
+    {
+      "id": "tempo-curve",
+      "cat": "Tempo",
+      "title": "Play on curve",
+      "rule": "Use your ink every turn. Warning signs in deck and in play are no turn-2 or turn-3 play, too many 5+ cost cards, and too few cheap plays.",
+      "drill": "Audit your list for turn-2 and turn-3 plays; test against four archetypes.",
+      "sources": [
+        {
+          "t": "Deck Insider: 30-Day Plan to Your First Local Tournament (Mar 2026)",
+          "u": "https://deckinsider.com/lorcana-for-complete-beginners-a-30-day-plan-to-reach-your-first-local-tournament/"
+        },
+        {
+          "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
+          "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
+        }
+      ]
+    },
+    {
+      "id": "stage-shift",
+      "cat": "Tempo",
+      "title": "Early board, late cards",
+      "rule": "In turns 1 to 4, board and lore matter more than cards in hand; spending two cards to keep up pressure can be right. From about turn 6, cards matter more: draw and characters with \"when you play\" or \"when banished\" value decide long games, and cheap \"return to hand\" effects lose value. Cheap removal only gains you anything if you spend the leftover ink that turn.",
+      "drill": "In review, mark the turn the game switched from a board fight to a card fight and check whether you switched with it.",
+      "sources": []
+    },
+    {
+      "id": "lore-race",
+      "cat": "The race",
+      "title": "Do the race math",
+      "rule": "The only win condition is 20 lore. Count turns to 20 for both players, rounded up: lore still needed divided by lore per turn. If your number is no bigger than theirs and you quest next, race. Otherwise you are the control player: remove their questers until the race flips. Extra lore that does not take a full turn off your race changes nothing; going from 4 turns to 3 is worth spending cards for.",
+      "drill": "Each turn from turn 4, say \"I need X turns, they need Y\" before you act. Check close spots with the Lore race check on the Match-day card.",
+      "sources": [
+        {
+          "t": "Geeky Domain: Lorcana Tempo Strategy, Winning the Lore Race (May 2026)",
+          "u": "https://geekydomain.com/blogs/guides/lorcana-tempo-lore-race"
+        },
+        {
+          "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
+          "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
+        }
+      ]
+    },
+    {
+      "id": "quest-safe",
+      "cat": "The race",
+      "title": "Quest when ahead or safe",
+      "rule": "Leave a character ready rather than quest when the opponent could challenge it with a favourable trade. Value evasion and bodyguards: do not waste them on challenges, mulligans or ink.",
+      "drill": "Before each quest, ask \"can this be challenged profitably?\"",
+      "sources": [
+        {
+          "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
+          "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
+        },
+        {
+          "t": "Geeky Domain: Lorcana Tempo Strategy, Winning the Lore Race (May 2026)",
+          "u": "https://geekydomain.com/blogs/guides/lorcana-tempo-lore-race"
+        }
+      ]
+    },
+    {
+      "id": "review-why",
+      "cat": "Review",
+      "title": "Review in the right order",
+      "rule": "After a game ask why, in this order: technical mistakes and judgment calls, then mental-game leaks, then sideboarding and deckbuilding, then whether the deck itself is wrong. Treat luck as the last explanation, not the first. Review wins too: most mistakes do not change results, but the ones that do are worth finding.",
+      "drill": "The journal asks these questions in this order.",
+      "sources": [
+        {
+          "t": "Reid Duke: Becoming a Better Player (Magic: The Gathering, Sep 2015)",
+          "u": "https://magic.wizards.com/en/news/feature/becoming-better-player-2015-09-28"
+        },
+        {
+          "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
+          "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
+        }
+      ]
+    },
+    {
+      "id": "turning-point",
+      "cat": "Review",
+      "title": "Three notes after every match",
+      "rule": "After every match, wins included, write: the turning-point decision, the opponent move you did not expect, and one thing to try next time. It takes one to two minutes. Before the next match, skim recent notes and test the \"try next\" idea on purpose. Look for repeated patterns across a few dozen games.",
+      "drill": "Fill the three note boxes in the journal for every entry.",
+      "sources": [
+        {
+          "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
+          "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
+        },
+        {
+          "t": "EvyOS: How to learn card games (Oct 2025; generic, vendor blog)",
+          "u": "https://evyos.com/blog/how-to-learn-card-games"
+        }
+      ]
+    },
+    {
+      "id": "one-focus",
+      "cat": "Practice",
+      "title": "One skill per session",
+      "rule": "Play deliberately, not just more. Pick one concept per practice session and execute it. No multi-queuing and no playing tired. Study strategy 30 to 60 minutes a week, separate from playing.",
+      "drill": "Pick the focus on the journal Insights tab and keep it for the whole session.",
+      "sources": [
+        {
+          "t": "Reid Duke: Becoming a Better Player (Magic: The Gathering, Sep 2015)",
+          "u": "https://magic.wizards.com/en/news/feature/becoming-better-player-2015-09-28"
+        },
+        {
+          "t": "EvyOS: How to learn card games (Oct 2025; generic, vendor blog)",
+          "u": "https://evyos.com/blog/how-to-learn-card-games"
+        }
+      ]
+    },
+    {
+      "id": "tilt",
+      "cat": "Mental game",
+      "title": "Separate games and judge decisions, not results",
+      "rule": "Keep each game separate from the next. Judge a decision by its reasoning, not the outcome. Step away after a losing streak, and stop when it stops being enjoyable. After a loss, reflect honestly and move on. A good rule: after two frustrating losses in a row, stop for at least 15 minutes.",
+      "drill": "Log your state (calm, tilted, tired) on each entry and compare win rates.",
+      "sources": [
+        {
+          "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
+          "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
+        },
+        {
+          "t": "Reid Duke: Becoming a Better Player (Magic: The Gathering, Sep 2015)",
+          "u": "https://magic.wizards.com/en/news/feature/becoming-better-player-2015-09-28"
+        }
+      ],
+      "note": "The advice to hide the outcome while practising and to grade rules followed rather than results comes from trading-education sites found by search; it is adapted here as a principle, not a Lorcana source."
+    },
+    {
+      "id": "pre-event",
+      "cat": "Before an event",
+      "title": "Event rehearsal",
+      "rule": "Aim for 20 to 30 focused games with notes before the event and keep 3 to 5 actionable corrections. Run a 3 to 4 round simulation in one sitting. Freeze the list (change only for cards that are consistently stranded or duplicated), write a one-page matchup guide, and drill five scenarios. Draw seven ten times and judge each keep. A deck you have played many deliberate games with usually beats a stronger deck picked up days before, so switch late only for a big, clear edge. Eat and drink steadily, and walk away from the table between rounds instead of replaying the loss.",
+      "drill": "Use the Match-day card page and the Mulligan trainer.",
+      "sources": [
+        {
+          "t": "Deck Insider: 30-Day Plan to Your First Local Tournament (Mar 2026)",
+          "u": "https://deckinsider.com/lorcana-for-complete-beginners-a-30-day-plan-to-reach-your-first-local-tournament/"
+        }
+      ]
+    },
+    {
+      "id": "swiss",
+      "cat": "Before an event",
+      "title": "Swiss and event-day rules",
+      "rule": "Take an intentional draw only when no result can knock you out of the cut. Never offer anything for a concession or decide a match randomly; that is a disqualification. Concede a hopeless game 1 early to leave time for games 2 and 3. After a bad-luck loss, put the cards down, breathe out slowly, call it variance if you played it right, and start fresh.",
+      "drill": "Before the last Swiss round, count how many players could pass you if you drew.",
+      "sources": []
+    },
+    {
+      "id": "study-others",
+      "cat": "Practice",
+      "title": "Learn from stronger players",
+      "rule": "Play stronger opponents, ask questions, and watch games. When watching, predict the play before it happens, then compare. Use decklists and coverage to fix misconceptions, then test them yourself.",
+      "drill": "Log one watched game a week as an entry of type \"research\".",
+      "sources": [
+        {
+          "t": "Reid Duke: Becoming a Better Player (Magic: The Gathering, Sep 2015)",
+          "u": "https://magic.wizards.com/en/news/feature/becoming-better-player-2015-09-28"
+        },
+        {
+          "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
+          "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
+        }
+      ]
+    },
+    {
+      "id": "game-plan",
+      "cat": "Practice",
+      "title": "Know your deck's game plan",
+      "rule": "Start from a list that won an event and learn why each card is there. Know the engine your deck wins with and build your turns around it. Then make your own version and test why the winning list is better.",
+      "drill": "Write one line: how this deck wins, and the two cards it most wants by turn 4. Check it against 5 games.",
+      "sources": []
+    },
+    {
+      "id": "role",
+      "cat": "The race",
+      "title": "Decide if you are the beatdown or the control",
+      "rule": "Each turn, decide whether you win the faster race (quest and pressure) or the long game (remove their questers and build the board). Getting the role wrong is a common way to lose a game in the middle turns.",
+      "drill": "For one session, say \"race\" or \"control\" out loud at the start of each of your turns.",
+      "sources": []
+    },
+    {
+      "id": "sequence",
+      "cat": "Tempo",
+      "title": "Sequence: information first, commit last",
+      "rule": "Do the things that show you more cards first (draw, look at the top), then choose what to ink. Clear Bodyguards and threats with challenges and removal before you quest. Hold cards that do not change the board until after combat so the opponent has to guess.",
+      "drill": "Before acting, list the turn's actions, then order them: draw or look, ink, remove or challenge, play, quest.",
+      "sources": []
+    },
+    {
+      "id": "play-around",
+      "cat": "The race",
+      "title": "Know the field and play around the big cards",
+      "rule": "Learn what the top decks do and their punishing cards (board wipes, removal songs, bounce), and the turn they reach the ink for them. When ahead, do not overcommit into that turn; two threats on board is often enough. Do not banish a character whose \"when banished\" value helps them more than you. When behind, you cannot play around everything: make them have it.",
+      "drill": "For each top-5 deck, write the 3 cards that punish you and what you do differently against them.",
+      "sources": []
+    },
+    {
+      "id": "read-opp",
+      "cat": "The race",
+      "title": "Read the opponent's turn",
+      "rule": "At the start of their turn, ask what you would do with their ink and cards. When they pick an odd line, ask which card makes it correct. What they do not do counts too: if your engine survives two of their turns while they have ink, they probably have no answer for it, so push.",
+      "drill": "In one session, predict each opponent turn before it happens and count how often you were right.",
+      "sources": []
+    },
+    {
+      "id": "board-vs-lore",
+      "cat": "The race",
+      "title": "Fight for the board when even, quest when ahead",
+      "rule": "Count cards in hand plus characters on board for both players. When that is about even, challenge their questers and win the board. When you are clearly ahead, ignore their board and quest to close the game. Before going for the win, ask whether you need to this turn.",
+      "drill": "At turn 5 of each game, count both sides and write \"board\" or \"lore\" before you act.",
+      "sources": []
+    },
+    {
+      "id": "outs",
+      "cat": "The race",
+      "title": "Play to your outs",
+      "rule": "When behind, a safe play that only delays losing gives the opponent more draws. Count the cards that win or save the game and make the play that gives them the best chance, even if it is a long shot.",
+      "drill": "When you are behind at turn 6, write the cards that still win and how many copies are left.",
+      "sources": []
+    },
+    {
+      "id": "mistake-type",
+      "cat": "Review",
+      "title": "Name the mistake, never blame the cards",
+      "rule": "Assume there was a way to win. Review wins as hard as losses. Put each mistake in one bucket: mulligan, sequencing, role, reading the opponent, playing not to lose, or mental game. Spend most of your practice on the biggest bucket until it shows up in fewer than 1 game in 5, then move to the next. Do not change a card until the same problem has shown up at least three times.",
+      "drill": "After each game, tag one mistake type in the journal. The journal shows your practice target and how often it comes up.",
+      "sources": []
+    },
+    {
+      "id": "sample-size",
+      "cat": "Review",
+      "title": "Small records are noise",
+      "rule": "Ten games tell you almost nothing: 6-4 fits a true win rate anywhere from about 31% to 83%, and even 13-7 does not prove a deck is favored. Do not change your deck or give up on a matchup because of a short streak. Use practice to learn why a line wins (open-hand rewinds, scenario drills), not to count wins. To tell your skill from the deck's strength, swap decks with your partner.",
+      "drill": "In the journal's Detailed mode, read the \"likely\" range before you trust a matchup number.",
+      "sources": []
+    },
+    {
+      "id": "process",
+      "cat": "Mental game",
+      "title": "Judge the process, not the result",
+      "rule": "A good play can lose to a topdeck and a bad play can win because the opponent stumbled. Ask what was most likely to work given what you knew, not what happened. Do not change a card or a line until the same situation has gone wrong at least three times. Keep the match log: after a bad streak, your long-term numbers stop you scrapping a deck that is still good.",
+      "drill": "For each loss this week, write one line: \"right play, bad result\" or \"wrong play\". Count both.",
+      "sources": []
+    },
+    {
+      "id": "pause",
+      "cat": "Practice",
+      "title": "Pause before you act",
+      "rule": "At the start of every turn, wait five seconds before touching a card. Look at the opponent's ink, hand size and discard, and ask what the worst card they could have is.",
+      "drill": "One session where you do the five-second pause every turn, including easy ones.",
+      "sources": []
+    },
+    {
+      "id": "hand-audit",
+      "cat": "Opening hand",
+      "title": "Three questions before you keep",
+      "rule": "1. Does this hand play on turns 1 to 3 without drawing a specific card? 2. What is its plan? 3. If the opponent has their fastest start, does it stop you losing before turn 4? Two or more \"no\" answers: put cards back. Watch for trap hands with strong late cards that do nothing early.",
+      "drill": "Mulligan trainer: 50 hands in one sitting. For each, say the three answers out loud before you decide.",
+      "sources": []
+    },
+    {
+      "id": "goldfish",
+      "cat": "Practice",
+      "title": "Practice alone with friction",
+      "rule": "Play your deck solo, but script setbacks: your best character is banished on turn 3, you lose a card on turn 4, the board is wiped on turn 5. Practice rebuilding. Also count missed ink drops over 20 solo hands: missing more than about 15% of the time points to too few inkable cards or loose mulligans.",
+      "drill": "Play 15 solo hands with one scripted setback each and note the turn you would reach 20 lore.",
+      "sources": []
+    },
+    {
+      "id": "two-handed",
+      "cat": "Practice",
+      "title": "Play both sides and replay the hard turns",
+      "rule": "Play two decks against each other, each as well as you can. When a turn has two good lines, take a photo of the board, play out one line, reset, and play out the other. Notice which turns feel awkward for the other deck: that is where to pressure it.",
+      "drill": "Pick your worst matchup and play it from both sides 5 times.",
+      "sources": []
+    },
+    {
+      "id": "scenario",
+      "cat": "Practice",
+      "title": "Drill the scenarios that keep going wrong",
+      "rule": "Stack the opponent's best opening and play your normal shuffled hands into it. Rebuild a mid-game board you keep losing and replay it, changing one decision at a time. Play out bad hands instead of conceding, and practice stretching the game one more turn to learn how long your deck can hold before it must race.",
+      "drill": "Pick the board state from your last tough loss and replay it 5 times with different lines.",
+      "sources": []
+    },
+    {
+      "id": "one-matchup",
+      "cat": "Practice",
+      "title": "One matchup per session, both seats",
+      "rule": "Spend a whole session (2 to 3 hours) on one matchup, half on the play and half on the draw. Start with your favored matchups: being favored on paper only converts at events if you know why. Play some games as the other deck to see where yours is weak. With a partner, play open-hand and stop to discuss disagreements.",
+      "drill": "Pick a matchup from the planner, set it as the session goal and play 10 games, 5 on the play and 5 on the draw.",
+      "sources": []
+    },
+    {
+      "id": "bait",
+      "cat": "Tempo",
+      "title": "Bait the answer, then play the threat",
+      "rule": "When you hold two threats, play the second-best one first. If they spend their removal on it, your best card lands safely next turn. (Open ink does not bluff anything in Lorcana: there is almost no interaction on the opponent's turn.)",
+      "drill": "In 5 games, note each time you led with a weaker threat and what the opponent did.",
+      "sources": []
+    },
+    {
+      "id": "fog-review",
+      "cat": "Review",
+      "title": "Review with the opponent's hand hidden",
+      "rule": "Spend about a third of practice time reviewing, not just playing. Review about a day later, when you no longer remember the game well. Stop at each turn where you had two real options, write what you would do now, then compare with what you did. Review wins as well: they hide mistakes a better opponent would punish.",
+      "drill": "Review one win and one loss this way after every practice session.",
+      "sources": []
+    },
+    {
+      "id": "deck-core",
+      "cat": "Before an event",
+      "title": "Keep the core, tune only the flex slots",
+      "rule": "About 48 of your 60 cards are the engine; do not cut them for narrow answers. Tune the last 10 to 12. A card that helps a little against a third of the field beats one that helps a lot against one deck. Cut cards that only help when you are already winning. Lorcana has no sideboard, so those flex slots are your plan for the field. Lock the deck 2 to 3 weeks before a big event and the exact list about 72 hours before. Check what beats last weekend's winners in Tournament mode.",
+      "drill": "Mark your 48 core cards. For each flex card, write which matchup it is for.",
+      "sources": []
     }
-   ],
-   "note": "Karsten (2023) suggests bottoming some uninkables when you have more than 2 and avoiding aggressive mulligans if your deck is over 25% uninkable. The Japanese guide treats 3 or more inkless cards as high risk and suggests running about 11 to 13 in 60."
-  },
-  {
-   "id": "mull-curve",
-   "cat": "Opening hand",
-   "title": "Have a real play by turn 3",
-   "rule": "Ask two questions: can I ink every turn, and do I have a meaningful play by turn 3? A hand whose cheapest card costs 5 is a likely mulligan. Aim for a curve: a 1-drop, a 2-drop, a 3-drop. Bottom duplicate costs.",
-   "drill": "Before you lock a keep, name your turn 1, 2 and 3 plays.",
-   "sources": [
-    {
-     "t": "Geeky Domain: Lorcana Mulligan Guide (May 2026)",
-     "u": "https://geekydomain.com/blogs/guides/lorcana-mulligan-guide"
-    },
-    {
-     "t": "The 3 Layers of Mulligan Decisions (note.com, Feb 2026; machine-translated from Japanese)",
-     "u": "https://note.com/lorcanajp_gg/n/n88f56b75782b?hl=en"
-    },
-    {
-     "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
-     "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
-    },
-    {
-     "t": "Deck Insider: 30-Day Plan to Your First Local Tournament (Mar 2026)",
-     "u": "https://deckinsider.com/lorcana-for-complete-beginners-a-30-day-plan-to-reach-your-first-local-tournament/"
-    }
-   ]
-  },
-  {
-   "id": "mull-seat",
-   "cat": "Opening hand",
-   "title": "Adjust the keep for play or draw, deck and matchup",
-   "rule": "On the play you skip a draw, so favour proactive, ink-rich hands. On the draw you can keep slightly greedier hands. Aggro decks mulligan hard for a low curve; control and midrange can keep slower hands with ink and early defence. In best of three, use what you learned in game 1 about the opponent; in best of one you cannot.",
-   "drill": "In the trainer, flip the seat and see if your keep changes.",
-   "sources": [
-    {
-     "t": "Geeky Domain: Lorcana Mulligan Guide (May 2026)",
-     "u": "https://geekydomain.com/blogs/guides/lorcana-mulligan-guide"
-    },
-    {
-     "t": "The 3 Layers of Mulligan Decisions (note.com, Feb 2026; machine-translated from Japanese)",
-     "u": "https://note.com/lorcanajp_gg/n/n88f56b75782b?hl=en"
-    }
-   ]
-  },
-  {
-   "id": "mull-plan",
-   "cat": "Opening hand",
-   "title": "Offensive or stable mulligan",
-   "rule": "Decide whether this deck should hunt for an ideal opener (low-power or key-card decks) or keep any hand that functions (high-power decks with many ways to win). Check every keep for a Plan B if the key card does not come.",
-   "drill": "Write down which style your deck is, once, and follow it.",
-   "sources": [
-    {
-     "t": "The 3 Layers of Mulligan Decisions (note.com, Feb 2026; machine-translated from Japanese)",
-     "u": "https://note.com/lorcanajp_gg/n/n88f56b75782b?hl=en"
-    }
-   ]
-  },
-  {
-   "id": "ink-curve",
-   "cat": "Tempo",
-   "title": "Ink early, then stop",
-   "rule": "Plan your first turns ahead of time. Ink for roughly the first five turns, then stop if you do not need more ink. Never skip a drop unless the hand cannot ink.",
-   "drill": "Replay coach: look at the turn-by-turn \"inked a card\" column.",
-   "sources": [
-    {
-     "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
-     "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
-    },
-    {
-     "t": "Geeky Domain: Lorcana Mulligan Guide (May 2026)",
-     "u": "https://geekydomain.com/blogs/guides/lorcana-mulligan-guide"
-    }
-   ]
-  },
-  {
-   "id": "tempo-curve",
-   "cat": "Tempo",
-   "title": "Play on curve",
-   "rule": "Use your ink every turn. Warning signs in deck and in play are no turn-2 or turn-3 play, too many 5+ cost cards, and too few cheap plays.",
-   "drill": "Audit your list for turn-2 and turn-3 plays; test against four archetypes.",
-   "sources": [
-    {
-     "t": "Deck Insider: 30-Day Plan to Your First Local Tournament (Mar 2026)",
-     "u": "https://deckinsider.com/lorcana-for-complete-beginners-a-30-day-plan-to-reach-your-first-local-tournament/"
-    },
-    {
-     "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
-     "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
-    }
-   ]
-  },
-  {
-   "id": "lore-race",
-   "cat": "The race",
-   "title": "Do the race math",
-   "rule": "The only win condition is 20 lore, and questing is the only way to gain it. Default to questing; challenge only when removing a threat advances your race more than the lore you give up. Compare turns-to-20 for both players and steer toward the smaller number. Be the beatdown when ahead and switch to removing their questers when behind.",
-   "drill": "Each turn from turn 4, say \"I need X turns, they need Y turns\" before you act.",
-   "sources": [
-    {
-     "t": "Geeky Domain: Lorcana Tempo Strategy, Winning the Lore Race (May 2026)",
-     "u": "https://geekydomain.com/blogs/guides/lorcana-tempo-lore-race"
-    },
-    {
-     "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
-     "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
-    }
-   ]
-  },
-  {
-   "id": "quest-safe",
-   "cat": "The race",
-   "title": "Quest when ahead or safe",
-   "rule": "Leave a character ready rather than quest when the opponent could challenge it with a favourable trade. Value evasion and bodyguards: do not waste them on challenges, mulligans or ink.",
-   "drill": "Before each quest, ask \"can this be challenged profitably?\"",
-   "sources": [
-    {
-     "t": "Frank Karsten for Ultimate Guard: Lorcana Beginner's Guide, 5 Tips (Aug 2023, early-set era)",
-     "u": "https://ultimateguard.com/en/blog/lorcana-beginners-guide-5-tips-become-better-frank-karsten/"
-    },
-    {
-     "t": "Geeky Domain: Lorcana Tempo Strategy, Winning the Lore Race (May 2026)",
-     "u": "https://geekydomain.com/blogs/guides/lorcana-tempo-lore-race"
-    }
-   ]
-  },
-  {
-   "id": "review-why",
-   "cat": "Review",
-   "title": "Review in the right order",
-   "rule": "After a game ask why, in this order: technical mistakes and judgment calls, then mental-game leaks, then sideboarding and deckbuilding, then whether the deck itself is wrong. Treat luck as the last explanation, not the first. Review wins too: most mistakes do not change results, but the ones that do are worth finding.",
-   "drill": "The journal asks these questions in this order.",
-   "sources": [
-    {
-     "t": "Reid Duke: Becoming a Better Player (Magic: The Gathering, Sep 2015)",
-     "u": "https://magic.wizards.com/en/news/feature/becoming-better-player-2015-09-28"
-    },
-    {
-     "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
-     "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
-    }
-   ]
-  },
-  {
-   "id": "turning-point",
-   "cat": "Review",
-   "title": "Three notes after every match",
-   "rule": "After every match, wins included, write: the turning-point decision, the opponent move you did not expect, and one thing to try next time. It takes one to two minutes. Before the next match, skim recent notes and test the \"try next\" idea on purpose. Look for repeated patterns across a few dozen games.",
-   "drill": "Fill the three note boxes in the journal for every entry.",
-   "sources": [
-    {
-     "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
-     "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
-    },
-    {
-     "t": "EvyOS: How to learn card games (Oct 2025; generic, vendor blog)",
-     "u": "https://evyos.com/blog/how-to-learn-card-games"
-    }
-   ]
-  },
-  {
-   "id": "one-focus",
-   "cat": "Practice",
-   "title": "One skill per session",
-   "rule": "Play deliberately, not just more. Pick one concept per practice session and execute it. No multi-queuing and no playing tired. Study strategy 30 to 60 minutes a week, separate from playing.",
-   "drill": "Pick the focus on the journal Insights tab and keep it for the whole session.",
-   "sources": [
-    {
-     "t": "Reid Duke: Becoming a Better Player (Magic: The Gathering, Sep 2015)",
-     "u": "https://magic.wizards.com/en/news/feature/becoming-better-player-2015-09-28"
-    },
-    {
-     "t": "EvyOS: How to learn card games (Oct 2025; generic, vendor blog)",
-     "u": "https://evyos.com/blog/how-to-learn-card-games"
-    }
-   ]
-  },
-  {
-   "id": "tilt",
-   "cat": "Mental game",
-   "title": "Separate games and judge decisions, not results",
-   "rule": "Keep each game separate from the next. Judge a decision by its reasoning, not the outcome. Step away after a losing streak, and stop when it stops being enjoyable. After a loss, reflect honestly and move on. A good rule: after two frustrating losses in a row, stop for at least 15 minutes.",
-   "drill": "Log your state (calm, tilted, tired) on each entry and compare win rates.",
-   "sources": [
-    {
-     "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
-     "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
-    },
-    {
-     "t": "Reid Duke: Becoming a Better Player (Magic: The Gathering, Sep 2015)",
-     "u": "https://magic.wizards.com/en/news/feature/becoming-better-player-2015-09-28"
-    }
-   ],
-   "note": "The advice to hide the outcome while practising and to grade rules followed rather than results comes from trading-education sites found by search; it is adapted here as a principle, not a Lorcana source."
-  },
-  {
-   "id": "pre-event",
-   "cat": "Before an event",
-   "title": "Event rehearsal",
-   "rule": "Aim for 20 to 30 focused games with notes before the event and keep 3 to 5 actionable corrections. Run a 3 to 4 round simulation in one sitting. Freeze the list (change only for cards that are consistently stranded or duplicated), write a one-page matchup guide, and drill five scenarios. Draw seven ten times and judge each keep. A deck you have played many deliberate games with usually beats a stronger deck picked up days before. Eat and drink steadily, and walk away from the table between rounds instead of replaying the loss.",
-   "drill": "Use the Match-day card page and the Mulligan trainer.",
-   "sources": [
-    {
-     "t": "Deck Insider: 30-Day Plan to Your First Local Tournament (Mar 2026)",
-     "u": "https://deckinsider.com/lorcana-for-complete-beginners-a-30-day-plan-to-reach-your-first-local-tournament/"
-    }
-   ]
-  },
-  {
-   "id": "study-others",
-   "cat": "Practice",
-   "title": "Learn from stronger players",
-   "rule": "Play stronger opponents, ask questions, and watch games. When watching, predict the play before it happens, then compare. Use decklists and coverage to fix misconceptions, then test them yourself.",
-   "drill": "Log one watched game a week as an entry of type \"research\".",
-   "sources": [
-    {
-     "t": "Reid Duke: Becoming a Better Player (Magic: The Gathering, Sep 2015)",
-     "u": "https://magic.wizards.com/en/news/feature/becoming-better-player-2015-09-28"
-    },
-    {
-     "t": "NARUTORECA: Improve Through Practice and Review (Jul 2026; fan site, game-independent parts only)",
-     "u": "https://narutoreca.com/en/news/2026-07-22-tcg-postgame-review-basics/"
-    }
-   ]
-  },
-  {
-   "id": "game-plan",
-   "cat": "Practice",
-   "title": "Know your deck's game plan",
-   "rule": "Start from a list that won an event and learn why each card is there. Know the engine your deck wins with and build your turns around it. Then make your own version and test why the winning list is better.",
-   "drill": "Write one line: how this deck wins, and the two cards it most wants by turn 4. Check it against 5 games.",
-   "sources": []
-  },
-  {
-   "id": "role",
-   "cat": "The race",
-   "title": "Decide if you are the beatdown or the control",
-   "rule": "Each turn, decide whether you win the faster race (quest and pressure) or the long game (remove their questers and build the board). Getting the role wrong is a common way to lose a game in the middle turns.",
-   "drill": "For one session, say \"race\" or \"control\" out loud at the start of each of your turns.",
-   "sources": []
-  },
-  {
-   "id": "sequence",
-   "cat": "Tempo",
-   "title": "Sequence: information first, commit last",
-   "rule": "Do the things that show you more cards first (draw, look at the top), then choose what to ink. Clear Bodyguards and threats with challenges and removal before you quest. Hold cards that do not change the board until after combat so the opponent has to guess.",
-   "drill": "Before acting, list the turn's actions, then order them: draw or look, ink, remove or challenge, play, quest.",
-   "sources": []
-  },
-  {
-   "id": "play-around",
-   "cat": "The race",
-   "title": "Know the field and play around the big cards",
-   "rule": "Learn what the top decks do and their punishing cards (board wipes, removal songs, bounce), and the turn they reach the ink for them. When ahead, do not overcommit into that turn; two threats on board is often enough. Do not banish a character whose \"when banished\" value helps them more than you. When behind, you cannot play around everything: make them have it.",
-   "drill": "For each top-5 deck, write the 3 cards that punish you and what you do differently against them.",
-   "sources": []
-  },
-  {
-   "id": "read-opp",
-   "cat": "The race",
-   "title": "Read the opponent's turn",
-   "rule": "At the start of their turn, ask what you would do with their ink and cards. When they skip a play or leave ink open, narrow what they could hold. When they pick a line, ask why they chose it.",
-   "drill": "In one session, predict each opponent turn before it happens and count how often you were right.",
-   "sources": []
-  },
-  {
-   "id": "board-vs-lore",
-   "cat": "The race",
-   "title": "Fight for the board when even, quest when ahead",
-   "rule": "Count cards in hand plus characters on board for both players. When that is about even, challenge their questers and win the board. When you are clearly ahead, ignore their board and quest to close the game. Before going for the win, ask whether you need to this turn.",
-   "drill": "At turn 5 of each game, count both sides and write \"board\" or \"lore\" before you act.",
-   "sources": []
-  },
-  {
-   "id": "outs",
-   "cat": "The race",
-   "title": "Play to your outs",
-   "rule": "When behind, a safe play that only delays losing gives the opponent more draws. Count the cards that win or save the game and make the play that gives them the best chance, even if it is a long shot.",
-   "drill": "When you are behind at turn 6, write the cards that still win and how many copies are left.",
-   "sources": []
-  },
-  {
-   "id": "mistake-type",
-   "cat": "Review",
-   "title": "Name the mistake, never blame the cards",
-   "rule": "Assume there was a way to win. Review wins as hard as losses. Put each mistake in one bucket: mulligan, sequencing, role, reading the opponent, or mental game. Do not change a card until the same problem has shown up at least three times.",
-   "drill": "After each game, tag one mistake type in the journal. Every 20 games, look at which bucket is biggest.",
-   "sources": []
-  },
-  {
-   "id": "process",
-   "cat": "Mental game",
-   "title": "Judge the process, not the result",
-   "rule": "A good play can lose to a topdeck and a bad play can win because the opponent stumbled. Ask what was most likely to work given what you knew, not what happened. Do not change a card or a line until the same situation has gone wrong at least three times. Keep the match log: after a bad streak, your long-term numbers stop you scrapping a deck that is still good.",
-   "drill": "For each loss this week, write one line: \"right play, bad result\" or \"wrong play\". Count both.",
-   "sources": []
-  },
-  {
-   "id": "pause",
-   "cat": "Practice",
-   "title": "Pause before you act",
-   "rule": "At the start of every turn, wait five seconds before touching a card. Look at the opponent's ink, hand size and discard, and ask what the worst card they could have is.",
-   "drill": "One session where you do the five-second pause every turn, including easy ones.",
-   "sources": []
-  },
-  {
-   "id": "hand-audit",
-   "cat": "Opening hand",
-   "title": "Three questions before you keep",
-   "rule": "1. Does this hand play on turns 1 to 3 without drawing a specific card? 2. What is its plan? 3. If the opponent has their fastest start, does it stop you losing before turn 4? Two or more \"no\" answers: put cards back. Watch for trap hands with strong late cards that do nothing early.",
-   "drill": "Mulligan trainer: 50 hands in one sitting. For each, say the three answers out loud before you decide.",
-   "sources": []
-  },
-  {
-   "id": "goldfish",
-   "cat": "Practice",
-   "title": "Practice alone with friction",
-   "rule": "Play your deck solo, but script setbacks: your best character is banished on turn 3, you lose a card on turn 4, the board is wiped on turn 5. Practice rebuilding. Also count missed ink drops over 20 solo hands: missing more than about 15% of the time points to too few inkable cards or loose mulligans.",
-   "drill": "Play 15 solo hands with one scripted setback each and note the turn you would reach 20 lore.",
-   "sources": []
-  },
-  {
-   "id": "two-handed",
-   "cat": "Practice",
-   "title": "Play both sides and replay the hard turns",
-   "rule": "Play two decks against each other, each as well as you can. When a turn has two good lines, take a photo of the board, play out one line, reset, and play out the other. Notice which turns feel awkward for the other deck: that is where to pressure it.",
-   "drill": "Pick your worst matchup and play it from both sides 5 times.",
-   "sources": []
-  },
-  {
-   "id": "scenario",
-   "cat": "Practice",
-   "title": "Drill the scenarios that keep going wrong",
-   "rule": "Stack the opponent's best opening and play your normal shuffled hands into it. Rebuild a mid-game board you keep losing and replay it, changing one decision at a time. Play out bad hands instead of conceding, and practice stretching the game one more turn to learn how long your deck can hold before it must race.",
-   "drill": "Pick the board state from your last tough loss and replay it 5 times with different lines.",
-   "sources": []
-  },
-  {
-   "id": "one-matchup",
-   "cat": "Practice",
-   "title": "One matchup per session, both seats",
-   "rule": "Spend a whole session (2 to 3 hours) on one matchup, half on the play and half on the draw. Start with your favored matchups: being favored on paper only converts at events if you know why. Play some games as the other deck to see where yours is weak. With a partner, play open-hand and stop to discuss disagreements.",
-   "drill": "Pick a matchup from the planner, set it as the session goal and play 10 games, 5 on the play and 5 on the draw.",
-   "sources": []
-  },
-  {
-   "id": "bait",
-   "cat": "Tempo",
-   "title": "Bait the answer, then play the threat",
-   "rule": "When you hold two threats, play the second-best one first. If they spend their removal on it, your best card lands safely next turn. (Open ink does not bluff anything in Lorcana: there is almost no interaction on the opponent's turn.)",
-   "drill": "In 5 games, note each time you led with a weaker threat and what the opponent did.",
-   "sources": []
-  },
-  {
-   "id": "fog-review",
-   "cat": "Review",
-   "title": "Review with the opponent's hand hidden",
-   "rule": "Spend about a third of practice time reviewing, not just playing. In a replay, stop at each turn where you had two real options, decide what you would do now, then compare with what you did. Review wins as well: they hide mistakes a better opponent would punish.",
-   "drill": "Review one win and one loss this way after every practice session.",
-   "sources": []
-  },
-  {
-   "id": "deck-core",
-   "cat": "Before an event",
-   "title": "Keep the core, tune only the flex slots",
-   "rule": "About 48 of your 60 cards are the engine; do not cut them for narrow answers. Tune the last 10 to 12. Cut cards that only help when you are already winning. Lorcana has no sideboard, so those flex slots are your plan for the field. Lock the deck 2 to 3 weeks before a big event and the exact list about 72 hours before and spend the rest on games with it. Check what beats last weekend's winners in Tournament mode.",
-   "drill": "Mark your 48 core cards. For each flex card, write which matchup it is for.",
-   "sources": []
-  }
- ]
+  ]
 }

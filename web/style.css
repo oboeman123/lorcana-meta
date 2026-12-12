@@ -147,3 +147,5 @@ body.deep .sm{display:none!important}
 body.simple .hero .m,body.simple #mtabs,body.simple .rank .seat small,body.simple .rank>*:nth-child(n+13){display:none}
 @media(min-width:821px){.nav{flex:1}}
 @media(max-width:820px){.dm{margin-left:auto}.dm button{padding:8px 10px;min-height:40px}}
+
+.slides .sr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 14px}.slides .sr a{flex:0 0 min(78%,340px);scroll-snap-align:start}.slides .sr img{width:100%;aspect-ratio:4/5;border-radius:14px;display:block;border:1px solid #ffffff1a}

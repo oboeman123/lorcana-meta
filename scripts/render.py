@@ -111,6 +111,40 @@ table.hmt{{border-collapse:separate;border-spacing:2px;width:100%}}.hmt th{{heig
 <div class="grid">{tiles}</div>
 <div class="foot">Expected win rate excludes the mirror and decks outside the top 12. Matchup win rates are ±3–7 points. Tech cards: flex cards ranked by win rate with the card minus the deck average, across all opponents; no mirror/opponent-specific card data exists. Play/draw rates are game-level and derived from the matchup table; in BO3 the previous loser usually chooses. The second week was still in progress when pulled. Source: duels.ink</div></body></html>"""
 open(f'info_{Q}.html','w').write(INFO)
+# ================= SLIDES (phone-size 1080x1350 cards)
+SC="""*{box-sizing:border-box;margin:0;padding:0}body{background:#05070d;font-family:'Helvetica Neue',Arial,sans-serif;color:#eef2f8}
+.sl{width:1080px;height:1350px;padding:64px 60px;margin-bottom:20px;position:relative;overflow:hidden;background:radial-gradient(900px 600px at 0% 0%,#123a33 0%,transparent 60%),radial-gradient(800px 700px at 100% 100%,#3a1c22 0%,transparent 60%),#0b1020}
+.k{font-size:24px;letter-spacing:3px;text-transform:uppercase;color:#7cf0c0;font-weight:700}h1{font-size:60px;letter-spacing:-1.5px;line-height:1.05;margin:10px 0 8px}.s{font-size:24px;color:#9aa6ba}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:2px solid #0006}
+.ft{position:absolute;left:60px;right:60px;bottom:40px;font-size:20px;color:#7d889c;display:flex;justify-content:space-between}
+.rr{display:grid;grid-template-columns:44px 1fr 150px;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff14}
+.rr .n{font-size:30px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr .i{font-size:26px;color:#7d889c;font-weight:700}
+.rr .v{text-align:right;font-size:36px;font-weight:800}.rr .sd{font-size:20px;color:#9aa6ba;margin-top:4px}.rr .sd b{color:#7cf0c0}.rr .sd em{font-style:normal;color:#ff8f7a;font-weight:700}
+.rr.top .v{color:#7cf0c0}.bar{height:8px;background:#ffffff12;border-radius:4px;margin-top:8px;overflow:hidden}.bar div{height:100%;background:#7cf0c0;border-radius:4px}
+table{border-collapse:separate;border-spacing:3px;margin-top:20px}th{height:190px;vertical-align:bottom;padding:0;font-size:21px;font-weight:600;color:#cfd6e2}th span{display:block;transform:rotate(-60deg);transform-origin:left bottom;white-space:nowrap;width:26px;margin-left:26px;font-size:19px}
+td.hn{font-size:21px;white-space:nowrap;padding-right:6px;max-width:190px;overflow:hidden;text-overflow:ellipsis}td.hc{width:52px;min-width:52px;height:60px;text-align:center;font-size:22px;font-weight:700;border-radius:8px;color:#17202e}td.ev{font-size:24px;font-weight:800;color:#7cf0c0;padding-left:8px}
+.lg{display:flex;gap:18px;font-size:20px;color:#9aa6ba;margin-top:14px}.lg i{display:inline-block;width:20px;height:20px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+.pc{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:22px;padding:20px 26px;margin-top:22px}.pc h3{font-size:30px;display:flex;justify-content:space-between;align-items:center}.pc h3 small{font-size:22px;color:#7cf0c0}
+.pr{display:grid;grid-template-columns:1fr 210px 70px 150px;gap:14px;align-items:center;font-size:23px;padding:8px 0;border-top:1px solid #ffffff10}.pr .bar{margin:0;height:14px}.pr .bar div{background:#8fb4ff}.pr b{text-align:right}.pr i{font-style:normal;font-size:20px;font-weight:700;text-align:right}"""
+def sdots(c):return ''.join(f'<i class="dot" style="background:{INK[x]}"></i>' for x in c)
+mx=max(x['ev'] for x in R);mn=min(x['ev'] for x in R)
+s1=''.join(f'<div class="rr{" top" if i==1 else ""}"><div class="i">{i}</div><div><div class="n">{sdots(x["colors"])}{e(x["n"])}</div><div class="sd">OTP <b>{x["otp"]:.0f}</b> · OTD <em>{x["otd"]:.0f}</em> · {x["share"]:.1f}% of field</div></div><div><div class="v">{x["ev"]:.1f}%</div><div class="bar"><div style="width:{20+80*(x["ev"]-mn)/max(.1,mx-mn):.0f}%"></div></div></div></div>' for i,x in enumerate(R[:12],1))
+th2=''.join(f'<th><span>{e(n)}</span></th>' for n in S['top12short'])
+s2=''.join(f'<tr><td class="hn">{sdots(x["colors"])}{e(x["short"])}</td>'+''.join(f'<td class="hc" style="background:{heat(v) if v is not None else "#ffffff10"}">{"" if v is None else f"{v:.0f}"}</td>' for v in rowv)+f'<td class="ev">{x["ev"]:.0f}</td></tr>' for x,rowv in zip(D,S['mat']))
+def pcol(m):
+    t=tag(m['wr']);return ('#9aa6ba','mirror') if m['mirror'] else (('#7cf0c0' if t=='Favored' else '#ff8f7a' if t=='Unfavored' else '#ffd479'),t)
+s3=''
+for x in R[:3]:
+    ms=sorted(x['mu'],key=lambda m:-m['prac'])[:5]
+    s3+=f'<div class="pc"><h3><span>{sdots(x["colors"])}{e(x["n"])}</span><small>{x["ev"]:.1f}% vs field</small></h3>'+''.join(f'<div class="pr"><span>{e(m["name"])}</span><div class="bar"><div style="width:{min(100,100*m["prac"]/25):.0f}%"></div></div><b>{m["prac"]:.0f}%</b><i style="color:{pcol(m)[0]}">{pcol(m)[1]}</i></div>' for m in ms)+'</div>'
+ft=f'<div class="ft"><span>duels.ink · {F["games"]:,} games · from {F["wk"][0]}</span><span>oboeman123.github.io/lorcana-meta</span></div>'
+SLIDES=f"""<html><head><meta charset=utf-8><style>{SC}</style></head><body>
+<div class="sl" id="s1"><div class="k">Core Set 14 · {FMT} · 1/3</div><h1>Which deck to play</h1><div class="s">Expected win rate vs the field · on the play / on the draw</div><div style="margin-top:26px">{s1}</div>{ft}</div>
+<div class="sl" id="s2"><div class="k">Core Set 14 · {FMT} · 2/3</div><h1>Matchup grid</h1><div class="s">Row deck's win rate vs the column deck · last column = vs field</div><table><tr><th></th>{th2}<th></th></tr>{s2}</table>
+<div class="lg"><span><i style="background:{heat(60)}"></i>favored</span><span><i style="background:{heat(50)}"></i>even</span><span><i style="background:{heat(40)}"></i>unfavored</span><span><i style="background:#ffffff10"></i>too few games</span></div>{ft}</div>
+<div class="sl" id="s3"><div class="k">Core Set 14 · {FMT} · 3/3</div><h1>Practice plan</h1><div class="s">Share of your practice time per matchup, top 3 decks</div>{s3}{ft}</div>
+</body></html>"""
+open(f'slides_{Q}.html','w').write(SLIDES)
 # ================= PDF
 PCSS=CSS+"""
 .vis{display:none}

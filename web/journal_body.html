@@ -59,7 +59,7 @@ textarea,input,select{font:inherit}input:not([type=checkbox]):not([type=file]){b
 const $=i=>document.getElementById(i);let PB=[],LAD={},CUR=null;const JK='journal-v1',GK='games-v1';
 const jl=()=>{try{return JSON.parse(localStorage.getItem(JK)||'{}')}catch(e){return{}}};const js=E=>localStorage.setItem(JK,JSON.stringify(E));
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const SELF=[['ink','ink-curve','Did you ink on every turn you could (first 5 turns)?'],['curve','tempo-curve','Did you use your mana on turns 2 and 3?'],['mull','mull-ink','Was your mulligan sound (3-4 inkable, a play by turn 3)?'],['race','lore-race','Did you do the race math from turn 4?'],['quest','quest-safe','Did you quest only when ahead or safe?']];
+const SELF=[['ink','ink-curve','Did you ink on every turn you could (first 5 turns)?'],['curve','tempo-curve','Did you use your ink on turns 2 and 3?'],['mull','mull-ink','Was your mulligan sound (3-4 inkable, a play by turn 3)?'],['race','lore-race','Did you do the race math from turn 4?'],['quest','quest-safe','Did you quest only when ahead or safe?']];
 const STATES=['calm','tired','tilted','rushed','focused'];
 // tabs
 document.querySelectorAll('#jt button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#jt button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.js').forEach(s=>s.style.display=s.id===b.dataset.s?'':'none');if(b.dataset.s==='s-log')list();if(b.dataset.s==='s-ins')insights()});

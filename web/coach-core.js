@@ -69,12 +69,12 @@ function reviewGame(g,opt){opt=opt||{};const LADs=opt.LAD||{};const arch=s=>(ARC
  const T=g.t||[];
  const miss=[];T.slice(0,5).forEach((t,i)=>{if(t.ink===0&&t.av<8)miss.push(i+1)});
  add('ink','ink-curve',miss.length?(miss.length>=2?'bad':'warn'):'good',miss.length?`Inking: skipped your ink drop on turn${miss.length>1?'s':''} ${miss.join(', ')}`:'Inking: you inked every turn through turn 5',
-  miss.length?'A skipped drop is sometimes forced (no inkable card). If it was not, it cost you a mana on every later turn. Guides suggest inking roughly the first five turns, then stopping once you have enough.':'Good: steady ink through the first five turns.');
+  miss.length?'A skipped drop is sometimes forced (no inkable card). If it was not, it cost you an ink on every later turn. Guides suggest inking roughly the first five turns, then stopping once you have enough.':'Good: steady ink through the first five turns.');
  // plays on curve
  const idle=[];[1,2,3].forEach(i=>{const t=T[i];if(t&&t.av>=i+1&&(!t.pl||t.pl.length===0))idle.push(i+1)});
  add('curve','tempo-curve',idle.length?'warn':'good',idle.length?`Tempo: no play on turn${idle.length>1?'s':''} ${idle.join(', ')} despite having ink`:'Tempo: you made a play on turns 2 to 4',idle.length?'The guides say a missed turn-2 or turn-3 play is the usual way games are lost early. Check whether the hand could not do it, or whether you held back.':'You used your early turns.');
- // mana use
- const mt=T.slice(2,7).filter(t=>t.av>=3);if(mt.length>=3){const e=mt.reduce((a,t)=>a+Math.min(1,t.sp/t.av),0)/mt.length;add('mana','tempo-curve',e<0.7?'warn':'good',`Mana use on turns 3 to 7: ${Math.round(100*e)}%`,e<0.7?'You left a lot of ink unspent. Songs and cost reducers lower this number, so judge it with the cards you played.':'You used most of your ink.')}
+ // ink use
+ const mt=T.slice(2,7).filter(t=>t.av>=3);if(mt.length>=3){const e=mt.reduce((a,t)=>a+Math.min(1,t.sp/t.av),0)/mt.length;add('inkuse','tempo-curve',e<0.7?'warn':'good',`Ink use on turns 3 to 7: ${Math.round(100*e)}%`,e<0.7?'You left a lot of ink unspent. Songs and cost reducers lower this number, so judge it with the cards you played.':'You used most of your ink.')}
  // lore race
  const t5=T[4];if(t5){const d=t5.lo-t5.ol;add('race','lore-race',d<=-3?'bad':d<0?'warn':'good',`Lore race at your turn 5: you ${t5.lo}, opponent ${t5.ol}`,d<0?'You were behind on the clock. The tempo guide says to switch to removing their questers when behind, and to race when ahead. Ask which of those you were doing.':'You were level or ahead, which is the position to keep questing from.')}
  let key=null;for(let i=0;i<T.length;i++){const d=T[i].lo-T[i].ol;if(d<=-3&&T.slice(i).every(t=>t.lo-t.ol<=-2)){key=i+1;break}}

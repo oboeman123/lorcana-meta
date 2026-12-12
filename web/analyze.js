@@ -72,18 +72,18 @@ function analyzeGame(raw,meta,opt){
    if(lad.length)add('warn','Opening hand',1,1,`You put back ${lad.length} card${lad.length>1?'s':''} the ladder rates as best openers`,`${names(lad).join('; ')} ${lad.length>1?'are':'is'} on duels.ink's list of best opening cards for ${aName(myA)||'your deck'}.`,'Check the matchup and your curve, but these cards are usually worth keeping.','mull-seat')}}
  // ===== inking
  {const miss=mine.filter(t=>t.k<=6&&t.inkAvoidable),forced=mine.filter(t=>t.k<=5&&t.ink.length===0&&!t.inkAvoidable);
-  if(miss.length)add('bad','Inking',3,miss[0].k,`You skipped ${miss.length>1?miss.length+' ink drops':'an ink drop'} you could have made (turn${miss.length>1?'s':''} ${miss.map(t=>t.k).join(', ')})`,miss.map(t=>`Turn ${t.k}: ${names(t.handStart.filter(inkable)).slice(0,3).join('; ')}${t.handStart.filter(inkable).length>3?'…':''} were inkable in your hand.`).join(' '),'Each skipped drop costs one mana on every later turn. Ink every turn through turn 5 unless your hand has no inkable card.','ink-curve');
+  if(miss.length)add('bad','Inking',3,miss[0].k,`You skipped ${miss.length>1?miss.length+' ink drops':'an ink drop'} you could have made (turn${miss.length>1?'s':''} ${miss.map(t=>t.k).join(', ')})`,miss.map(t=>`Turn ${t.k}: ${names(t.handStart.filter(inkable)).slice(0,3).join('; ')}${t.handStart.filter(inkable).length>3?'…':''} were inkable in your hand.`).join(' '),'Each skipped drop costs one ink on every later turn. Ink every turn through turn 5 unless your hand has no inkable card.','ink-curve');
   else if(forced.length)add('info','Inking',1,forced[0].k,`You missed ink on turn${forced.length>1?'s':''} ${forced.map(t=>t.k).join(', ')} because you had no inkable card`,'That was forced by your hand, not a decision.','','ink-curve');
-  else if(mine.length>=5)add('good','Inking',2,5,'You inked on every turn through turn 5','Steady ink gave you the mana to use each turn.','','ink-curve');
+  else if(mine.length>=5)add('good','Inking',2,5,'You inked on every turn through turn 5','Steady ink gave you the ink to use each turn.','','ink-curve');
   // key cards inked
   const bad=inkLog.filter(x=>x.k<=6&&keyNames.has(nm(x.id)));if(bad.length)add('warn','Inking',1,bad[0].k,`You inked ${names(bad.map(x=>x.id)).slice(0,2).join(' and ')}, a card the ladder rates highly in your deck`,`On turn ${bad[0].k} you had ${bad[0].alts.length} inkable cards to choose from.`,'Ink the card you will need least. Keep cards on the deck\'s best-opener list when you have another option.','ink-curve')}
- // ===== curve / unspent mana
+ // ===== curve / unspent ink
  {const ms=mine.filter(t=>t.missed.length&&t.left>=1&&t.k>=2);
   ms.slice(0,3).forEach(t=>add('bad','Tempo',t.k<=4?3:2,t.k,`Turn ${t.k}: ${t.left} ink unspent while holding ${names(t.missed).slice(0,2).join(' and ')}`,`You had ${t.avail} ink and spent ${t.spent}${t.plays.length?` on ${t.plays.map(p=>fullName(p.id)).join(', ')}`:' (no plays)'}. Holding: ${names(t.handEnd.map(h=>h.id)).join('; ')}.`,'Look for a play that uses all your ink, even a small one. If you were holding back on purpose, say why in your notes.','tempo-curve'));
   if(ms.length>3)add('info','Tempo',1,ms[3].k,`${ms.length-3} more turns also left castable cards in hand`,`Turns: ${ms.slice(3).map(t=>t.k).join(', ')}.`,'','tempo-curve');
   const eff=mine.filter(t=>t.k>=3&&t.k<=7&&t.avail>=3);if(eff.length>=3){const e=eff.reduce((a,t)=>a+Math.min(1,t.spent/t.avail),0)/eff.length;
-   if(e>=0.85)add('good','Tempo',2,3,`You used ${Math.round(100*e)}% of your ink on turns 3 to 7`,'High mana use is the main sign of a game played on curve.','','tempo-curve');
-   else if(e<0.65&&!ms.length)add('info','Tempo',1,3,`Mana use on turns 3 to 7 was ${Math.round(100*e)}%`,'Songs, shifts and cost reducers lower this number, so check whether they explain it.','','tempo-curve')}
+   if(e>=0.85)add('good','Tempo',2,3,`You used ${Math.round(100*e)}% of your ink on turns 3 to 7`,'High ink use is the main sign of a game played on curve.','','tempo-curve');
+   else if(e<0.65&&!ms.length)add('info','Tempo',1,3,`Ink use on turns 3 to 7 was ${Math.round(100*e)}%`,'Songs, shifts and cost reducers lower this number, so check whether they explain it.','','tempo-curve')}
   const e2=mine.find(t=>t.k===2),e3=mine.find(t=>t.k===3);if(e2&&e3&&e2.plays.length&&e3.plays.length&&!ms.some(t=>t.k<=3))add('good','Tempo',2,2,'You made a play on turn 2 and turn 3',`Turn 2: ${e2.plays.map(p=>fullName(p.id)).join(', ')}. Turn 3: ${e3.plays.map(p=>fullName(p.id)).join(', ')}.`,'','tempo-curve')}
  // ===== lore race
  const ser=[];turns.forEach(t=>{if(t.loreEnd)ser.push({g:t.g,p:t.p,me:t.loreEnd[me],op:t.loreEnd[op]})});

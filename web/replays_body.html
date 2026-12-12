@@ -64,11 +64,11 @@ function render(){const G=Object.values(load()).filter(g=>g.win!=null||true);con
  // no play turn 2/3
  const noPlay=g=>[1,2].some(i=>g.t[i]&&g.t[i].av>=2+i-1&&g.t[i].pl.length===0);
  s=split(A,noPlay);if(s.ny>=6)add(gap(s)||0,`In ${Math.round(100*s.ny/A.length)}% of games you made no play on turn 2 or 3 despite having ink for one. Win rate ${fmt(s.y)} vs ${fmt(s.n)} otherwise.`);
- // mana efficiency turns 3-7
+ // ink efficiency turns 3-7
  const eff=g=>{const ts=g.t.slice(2,7).filter(t=>t.av>=3);if(!ts.length)return null;return ts.reduce((a,t)=>a+Math.min(1,t.sp/t.av),0)/ts.length};
  const E=A.map(g=>({g,e:eff(g)})).filter(x=>x.e!=null);
  if(E.length>=10){const avg=E.reduce((a,x)=>a+x.e,0)/E.length;const lo=wrs(E.filter(x=>x.e<avg).map(x=>x.g)),hi=wrs(E.filter(x=>x.e>=avg).map(x=>x.g));
-  add(hi.n>=6&&lo.n>=6?hi.wr-lo.wr:0,`Your average mana use on turns 3–7 is ${Math.round(100*avg)}% of available ink (songs and cost reductions can make this look lower). Games above your average: ${fmt(hi)}; below: ${fmt(lo)}.`)}
+  add(hi.n>=6&&lo.n>=6?hi.wr-lo.wr:0,`Your average ink use on turns 3–7 is ${Math.round(100*avg)}% of available ink (songs and cost reductions can make this look lower). Games above your average: ${fmt(hi)}; below: ${fmt(lo)}.`)}
  // mulligan: the log's MULLIGAN event lists the cards you put back
  const MT=A.filter(g=>g.mull&&g.mull.n!=null);
  if(MT.length>=15){const avg=MT.reduce((x,g)=>x+g.mull.n,0)/MT.length;const lo=wrs(MT.filter(g=>g.mull.n<=3)),mid=wrs(MT.filter(g=>g.mull.n===4)),hi=wrs(MT.filter(g=>g.mull.n>=5));

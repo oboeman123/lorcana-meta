@@ -1,6 +1,6 @@
 # Coach lab report
 
-Generated 2026-12-12. Ladder: duels.ink Core, weeks 2026-10-04 to 2026-12-06.
+Generated 2026-12-13. Ladder: duels.ink Core, weeks 2026-10-04 to 2026-12-06.
 How to use: before giving advice, check whether the claim behind it is supported here. Numbers are win rates in %.
 
 ## 1. Ladder backtests

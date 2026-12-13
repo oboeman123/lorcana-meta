@@ -74,7 +74,11 @@ Keep vs bottom, on the play (kept win % − bottomed win %, by card cost). Confo
 
 ## 3. Forecast record
 
-- **Yes/no forecasts:** 0 resolved, 6 open. Brier score – (0.25 = always saying 50%; lower is better).
+- **Yes/no forecasts:** 6 resolved, 0 open. Brier score 0.233 (0.25 = always saying 50%; lower is better).
+  - Said 30%: happened 100% of 1
+  - Said 55%: happened 100% of 1
+  - Said 62%: happened 67% of 3
+  - Said 75%: happened 100% of 1
 - **Ladder win-rate forecasts:** 0 resolved, 45 open. Model RMSE – vs last-week-raw –.
 
 ## 4. Private

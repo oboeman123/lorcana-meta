@@ -10,12 +10,13 @@
    "2026-11-15",
    "2026-11-22",
    "2026-11-29",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-13"
   ],
   "first_player": {
-   "weeks": 10,
-   "games": 1289274,
-   "first_wr": 56.92,
+   "weeks": 11,
+   "games": 1356934,
+   "first_wr": 56.94,
    "by_week": [
     [
      "2026-10-04",
@@ -55,6 +56,10 @@
     ],
     [
      "2026-12-06",
+     57.2
+    ],
+    [
+     "2026-12-13",
      57.1
     ]
    ]
@@ -64,13 +69,13 @@
     {
      "cost": "1",
      "ink": "inkable",
-     "opener": 963582,
+     "opener": 1012095,
      "keep_rate": 72.4,
      "kept_wr": 60.2,
      "tossed_wr": 59.6,
      "inked_t3_wr": 60.7,
-     "inked_t3_n": 443105,
-     "played_t3_wr": 59.5,
+     "inked_t3_n": 464690,
+     "played_t3_wr": 59.6,
      "opener_wr": 60.0,
      "keep_minus_toss": 0.6,
      "inked_minus_opener": 0.7
@@ -78,26 +83,26 @@
     {
      "cost": "1",
      "ink": "uninkable",
-     "opener": 30166,
-     "keep_rate": 65.0,
+     "opener": 32285,
+     "keep_rate": 65.6,
      "kept_wr": 64.3,
      "tossed_wr": 62.2,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
      "played_t3_wr": 64.3,
-     "opener_wr": 63.5,
+     "opener_wr": 63.6,
      "keep_minus_toss": 2.1,
      "inked_minus_opener": null
     },
     {
      "cost": "2",
      "ink": "inkable",
-     "opener": 1120653,
+     "opener": 1178668,
      "keep_rate": 53.4,
      "kept_wr": 58.1,
      "tossed_wr": 59.0,
      "inked_t3_wr": 59.6,
-     "inked_t3_n": 582381,
+     "inked_t3_n": 611669,
      "played_t3_wr": 57.0,
      "opener_wr": 58.5,
      "keep_minus_toss": -0.9,
@@ -106,111 +111,111 @@
     {
      "cost": "2",
      "ink": "uninkable",
-     "opener": 314874,
+     "opener": 332664,
      "keep_rate": 63.4,
      "kept_wr": 62.8,
      "tossed_wr": 61.6,
      "inked_t3_wr": 0.0,
      "inked_t3_n": 1,
      "played_t3_wr": 63.0,
-     "opener_wr": 62.3,
+     "opener_wr": 62.4,
      "keep_minus_toss": 1.2,
-     "inked_minus_opener": -62.3
+     "inked_minus_opener": -62.4
     },
     {
      "cost": "3",
      "ink": "inkable",
-     "opener": 1245534,
+     "opener": 1305257,
      "keep_rate": 39.8,
      "kept_wr": 58.5,
-     "tossed_wr": 57.4,
-     "inked_t3_wr": 57.9,
-     "inked_t3_n": 557392,
+     "tossed_wr": 57.3,
+     "inked_t3_wr": 57.8,
+     "inked_t3_n": 583514,
      "played_t3_wr": 59.0,
      "opener_wr": 57.8,
-     "keep_minus_toss": 1.1,
-     "inked_minus_opener": 0.1
+     "keep_minus_toss": 1.2,
+     "inked_minus_opener": 0.0
     },
     {
      "cost": "3",
      "ink": "uninkable",
-     "opener": 192663,
-     "keep_rate": 55.4,
+     "opener": 202181,
+     "keep_rate": 55.5,
      "kept_wr": 59.0,
-     "tossed_wr": 57.0,
+     "tossed_wr": 56.9,
      "inked_t3_wr": 50.0,
      "inked_t3_n": 2,
-     "played_t3_wr": 61.7,
-     "opener_wr": 58.1,
-     "keep_minus_toss": 2.0,
-     "inked_minus_opener": -8.1
+     "played_t3_wr": 61.6,
+     "opener_wr": 58.0,
+     "keep_minus_toss": 2.1,
+     "inked_minus_opener": -8.0
     },
     {
      "cost": "4",
      "ink": "inkable",
-     "opener": 558918,
-     "keep_rate": 33.3,
-     "kept_wr": 59.7,
+     "opener": 591240,
+     "keep_rate": 33.2,
+     "kept_wr": 59.8,
      "tossed_wr": 58.4,
      "inked_t3_wr": 58.5,
-     "inked_t3_n": 234613,
+     "inked_t3_n": 247992,
      "played_t3_wr": 63.6,
      "opener_wr": 58.9,
-     "keep_minus_toss": 1.3,
+     "keep_minus_toss": 1.4,
      "inked_minus_opener": -0.4
     },
     {
      "cost": "4",
      "ink": "uninkable",
-     "opener": 366985,
+     "opener": 385135,
      "keep_rate": 43.3,
      "kept_wr": 61.8,
      "tossed_wr": 57.7,
      "inked_t3_wr": 50.0,
      "inked_t3_n": 2,
-     "played_t3_wr": 66.3,
-     "opener_wr": 59.5,
+     "played_t3_wr": 66.4,
+     "opener_wr": 59.4,
      "keep_minus_toss": 4.1,
-     "inked_minus_opener": -9.5
+     "inked_minus_opener": -9.4
     },
     {
      "cost": "5",
      "ink": "inkable",
-     "opener": 380954,
-     "keep_rate": 20.7,
+     "opener": 399301,
+     "keep_rate": 20.8,
      "kept_wr": 59.8,
-     "tossed_wr": 58.0,
+     "tossed_wr": 58.1,
      "inked_t3_wr": 58.0,
-     "inked_t3_n": 171608,
-     "played_t3_wr": 61.4,
+     "inked_t3_n": 179484,
+     "played_t3_wr": 61.5,
      "opener_wr": 58.4,
-     "keep_minus_toss": 1.8,
+     "keep_minus_toss": 1.7,
      "inked_minus_opener": -0.4
     },
     {
      "cost": "5",
      "ink": "uninkable",
-     "opener": 122415,
+     "opener": 128977,
      "keep_rate": 19.3,
-     "kept_wr": 59.0,
+     "kept_wr": 58.9,
      "tossed_wr": 56.3,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 69.9,
+     "played_t3_wr": 69.8,
      "opener_wr": 56.8,
-     "keep_minus_toss": 2.7,
+     "keep_minus_toss": 2.6,
      "inked_minus_opener": null
     },
     {
      "cost": "6+",
      "ink": "inkable",
-     "opener": 727015,
-     "keep_rate": 16.6,
+     "opener": 761379,
+     "keep_rate": 16.7,
      "kept_wr": 58.5,
      "tossed_wr": 56.4,
      "inked_t3_wr": 55.6,
-     "inked_t3_n": 328329,
-     "played_t3_wr": 73.9,
+     "inked_t3_n": 343440,
+     "played_t3_wr": 73.8,
      "opener_wr": 56.7,
      "keep_minus_toss": 2.1,
      "inked_minus_opener": -1.1
@@ -218,15 +223,15 @@
     {
      "cost": "6+",
      "ink": "uninkable",
-     "opener": 184144,
-     "keep_rate": 11.9,
+     "opener": 190945,
+     "keep_rate": 12.0,
      "kept_wr": 55.8,
-     "tossed_wr": 55.4,
+     "tossed_wr": 55.3,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 54.3,
+     "played_t3_wr": 54.5,
      "opener_wr": 55.4,
-     "keep_minus_toss": 0.4,
+     "keep_minus_toss": 0.5,
      "inked_minus_opener": null
     }
    ],
@@ -234,22 +239,22 @@
     {
      "cost": "1",
      "ink": "inkable",
-     "opener": 956262,
-     "keep_rate": 69.7,
-     "kept_wr": 44.7,
+     "opener": 1004978,
+     "keep_rate": 69.8,
+     "kept_wr": 44.6,
      "tossed_wr": 44.0,
      "inked_t3_wr": 45.1,
-     "inked_t3_n": 480632,
-     "played_t3_wr": 44.2,
-     "opener_wr": 44.5,
-     "keep_minus_toss": 0.7,
-     "inked_minus_opener": 0.6
+     "inked_t3_n": 503837,
+     "played_t3_wr": 44.1,
+     "opener_wr": 44.4,
+     "keep_minus_toss": 0.6,
+     "inked_minus_opener": 0.7
     },
     {
      "cost": "1",
      "ink": "uninkable",
-     "opener": 30249,
-     "keep_rate": 62.5,
+     "opener": 32294,
+     "keep_rate": 62.9,
      "kept_wr": 40.9,
      "tossed_wr": 41.3,
      "inked_t3_wr": null,
@@ -262,40 +267,40 @@
     {
      "cost": "2",
      "ink": "inkable",
-     "opener": 1122582,
+     "opener": 1180236,
      "keep_rate": 58.2,
      "kept_wr": 45.3,
-     "tossed_wr": 44.2,
+     "tossed_wr": 44.1,
      "inked_t3_wr": 45.3,
-     "inked_t3_n": 561934,
-     "played_t3_wr": 45.1,
+     "inked_t3_n": 590281,
+     "played_t3_wr": 45.0,
      "opener_wr": 44.8,
-     "keep_minus_toss": 1.1,
+     "keep_minus_toss": 1.2,
      "inked_minus_opener": 0.5
     },
     {
      "cost": "2",
      "ink": "uninkable",
-     "opener": 314008,
-     "keep_rate": 62.5,
-     "kept_wr": 45.4,
-     "tossed_wr": 43.8,
+     "opener": 331740,
+     "keep_rate": 62.4,
+     "kept_wr": 45.3,
+     "tossed_wr": 43.6,
      "inked_t3_wr": 0.0,
      "inked_t3_n": 3,
-     "played_t3_wr": 45.5,
-     "opener_wr": 44.8,
-     "keep_minus_toss": 1.6,
-     "inked_minus_opener": -44.8
+     "played_t3_wr": 45.4,
+     "opener_wr": 44.6,
+     "keep_minus_toss": 1.7,
+     "inked_minus_opener": -44.6
     },
     {
      "cost": "3",
      "ink": "inkable",
-     "opener": 1245454,
+     "opener": 1304931,
      "keep_rate": 39.1,
      "kept_wr": 45.0,
      "tossed_wr": 43.9,
      "inked_t3_wr": 44.4,
-     "inked_t3_n": 543182,
+     "inked_t3_n": 568741,
      "played_t3_wr": 45.8,
      "opener_wr": 44.4,
      "keep_minus_toss": 1.1,
@@ -304,97 +309,97 @@
     {
      "cost": "3",
      "ink": "uninkable",
-     "opener": 193792,
-     "keep_rate": 56.4,
+     "opener": 203348,
+     "keep_rate": 56.6,
      "kept_wr": 46.8,
-     "tossed_wr": 44.4,
+     "tossed_wr": 44.3,
      "inked_t3_wr": 100.0,
      "inked_t3_n": 1,
      "played_t3_wr": 49.2,
      "opener_wr": 45.7,
-     "keep_minus_toss": 2.4,
+     "keep_minus_toss": 2.5,
      "inked_minus_opener": 54.3
     },
     {
      "cost": "4",
      "ink": "inkable",
-     "opener": 555681,
+     "opener": 587700,
      "keep_rate": 33.6,
      "kept_wr": 44.8,
      "tossed_wr": 43.9,
-     "inked_t3_wr": 44.0,
-     "inked_t3_n": 221821,
+     "inked_t3_wr": 43.9,
+     "inked_t3_n": 234461,
      "played_t3_wr": 47.5,
      "opener_wr": 44.2,
      "keep_minus_toss": 0.9,
-     "inked_minus_opener": -0.2
+     "inked_minus_opener": -0.3
     },
     {
      "cost": "4",
      "ink": "uninkable",
-     "opener": 365235,
-     "keep_rate": 40.7,
-     "kept_wr": 45.1,
-     "tossed_wr": 43.9,
+     "opener": 383241,
+     "keep_rate": 40.6,
+     "kept_wr": 44.9,
+     "tossed_wr": 43.8,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 48.5,
-     "opener_wr": 44.4,
-     "keep_minus_toss": 1.2,
+     "played_t3_wr": 48.6,
+     "opener_wr": 44.3,
+     "keep_minus_toss": 1.1,
      "inked_minus_opener": null
     },
     {
      "cost": "5",
      "ink": "inkable",
-     "opener": 380033,
+     "opener": 397889,
      "keep_rate": 20.2,
-     "kept_wr": 43.8,
+     "kept_wr": 43.7,
      "tossed_wr": 42.8,
-     "inked_t3_wr": 42.6,
-     "inked_t3_n": 163079,
+     "inked_t3_wr": 42.5,
+     "inked_t3_n": 170546,
      "played_t3_wr": 46.3,
      "opener_wr": 43.0,
-     "keep_minus_toss": 1.0,
-     "inked_minus_opener": -0.4
+     "keep_minus_toss": 0.9,
+     "inked_minus_opener": -0.5
     },
     {
      "cost": "5",
      "ink": "uninkable",
-     "opener": 122846,
-     "keep_rate": 19.2,
-     "kept_wr": 48.4,
+     "opener": 129398,
+     "keep_rate": 19.1,
+     "kept_wr": 48.3,
      "tossed_wr": 44.5,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 60.7,
-     "opener_wr": 45.3,
-     "keep_minus_toss": 3.9,
+     "played_t3_wr": 60.8,
+     "opener_wr": 45.2,
+     "keep_minus_toss": 3.8,
      "inked_minus_opener": null
     },
     {
      "cost": "6+",
      "ink": "inkable",
-     "opener": 726681,
-     "keep_rate": 15.6,
-     "kept_wr": 44.9,
+     "opener": 761243,
+     "keep_rate": 15.7,
+     "kept_wr": 45.0,
      "tossed_wr": 43.7,
      "inked_t3_wr": 42.9,
-     "inked_t3_n": 331949,
-     "played_t3_wr": 55.4,
+     "inked_t3_n": 347071,
+     "played_t3_wr": 55.5,
      "opener_wr": 43.9,
-     "keep_minus_toss": 1.2,
+     "keep_minus_toss": 1.3,
      "inked_minus_opener": -1.0
     },
     {
      "cost": "6+",
      "ink": "uninkable",
-     "opener": 183193,
-     "keep_rate": 12.1,
+     "opener": 189999,
+     "keep_rate": 12.2,
      "kept_wr": 43.4,
      "tossed_wr": 42.5,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 48.0,
+     "played_t3_wr": 48.1,
      "opener_wr": 42.6,
      "keep_minus_toss": 0.9,
      "inked_minus_opener": null
@@ -405,59 +410,59 @@
    "best": {
     "half_life_weeks": null,
     "shrink_games": 400,
-    "rmse": 1.33
+    "rmse": 1.36
    },
-   "last_week_raw": 1.37,
+   "last_week_raw": 1.44,
    "table": [
     [
      null,
      400,
-     1.33
-    ],
-    [
-     null,
-     200,
-     1.34
+     1.36
     ],
     [
      1,
      400,
-     1.34
-    ],
-    [
-     null,
-     100,
-     1.35
+     1.36
     ],
     [
      1,
      200,
-     1.35
+     1.37
     ],
     [
      null,
-     25,
-     1.36
-    ],
-    [
-     null,
-     50,
-     1.36
-    ],
-    [
-     1,
-     50,
-     1.36
+     200,
+     1.38
     ],
     [
      1,
      100,
-     1.36
+     1.39
     ],
     [
      null,
-     0,
-     1.37
+     100,
+     1.4
+    ],
+    [
+     1,
+     25,
+     1.4
+    ],
+    [
+     1,
+     50,
+     1.4
+    ],
+    [
+     null,
+     50,
+     1.41
+    ],
+    [
+     1,
+     10,
+     1.41
     ]
    ]
   },
@@ -465,82 +470,82 @@
    "best": {
     "half_life_weeks": 1,
     "shrink_games": 25,
-    "rmse": 3.96
+    "rmse": 4.09
    },
-   "last_week_raw": 4.47,
+   "last_week_raw": 4.64,
    "table": [
     [
      1,
      25,
-     3.96
+     4.09
     ],
     [
      2,
      25,
-     3.96
+     4.09
     ],
     [
      2,
      50,
-     3.97
+     4.09
     ],
     [
      1,
      50,
-     3.98
-    ],
-    [
-     1,
-     10,
-     3.99
+     4.11
     ],
     [
      4,
      50,
-     3.99
+     4.11
     ],
     [
      4,
      25,
-     4.0
+     4.12
+    ],
+    [
+     1,
+     10,
+     4.13
     ],
     [
      2,
      10,
-     4.01
+     4.14
     ],
     [
      4,
      10,
-     4.05
+     4.17
     ],
     [
      2,
      100,
-     4.07
+     4.2
     ]
    ]
   },
   "share_momentum": {
-   "pairs": 123,
-   "corr": 0.129,
+   "pairs": 132,
+   "corr": 0.108,
    "after_jump_n": 17,
-   "after_jump_mean_next": -0.42,
-   "after_jump_kept_rising": 6
+   "after_jump_mean_next": -0.45,
+   "after_jump_kept_rising": 7
   },
   "field_ev_vs_raw": {
    "weeks": [
     {
      "week": "2026-10-18",
-     "decks": 26,
-     "raw_rho": 0.815,
-     "ev_rho": 0.711
+     "decks": 28,
+     "raw_rho": 0.721,
+     "ev_rho": 0.657
     },
     {
      "week": "2026-10-25",
-     "decks": 27,
-     "raw_rho": 0.804,
-     "ev_rho": 0.672
+     "decks": 28,
+     "raw_rho": 0.716,
+     "ev_rho": 0.583
     },
     {
      "week": "2026-11-01",
@@ -551,36 +556,42 @@
     {
      "week": "2026-11-08",
      "decks": 24,
-     "raw_rho": 0.804,
-     "ev_rho": 0.837
+     "raw_rho": 0.789,
+     "ev_rho": 0.811
     },
     {
      "week": "2026-11-15",
-     "decks": 25,
-     "raw_rho": 0.804,
-     "ev_rho": 0.741
+     "decks": 27,
+     "raw_rho": 0.803,
+     "ev_rho": 0.742
     },
     {
      "week": "2026-11-22",
-     "decks": 25,
-     "raw_rho": 0.776,
-     "ev_rho": 0.755
+     "decks": 27,
+     "raw_rho": 0.81,
+     "ev_rho": 0.772
     },
     {
      "week": "2026-11-29",
-     "decks": 25,
-     "raw_rho": 0.828,
-     "ev_rho": 0.833
+     "decks": 27,
+     "raw_rho": 0.744,
+     "ev_rho": 0.767
     },
     {
      "week": "2026-12-06",
+     "decks": 28,
+     "raw_rho": 0.797,
+     "ev_rho": 0.761
+    },
+    {
+     "week": "2026-12-13",
      "decks": 25,
-     "raw_rho": 0.749,
-     "ev_rho": 0.768
+     "raw_rho": 0.668,
+     "ev_rho": 0.688
     }
    ],
-   "mean_raw_rho": 0.801,
-   "mean_ev_rho": 0.761
+   "mean_raw_rho": 0.764,
+   "mean_ev_rho": 0.728
   }
  },
  "bo3": {
@@ -594,12 +605,13 @@
    "2026-11-15",
    "2026-11-22",
    "2026-11-29",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-13"
   ],
   "first_player": {
-   "weeks": 10,
-   "games": 756960,
-   "first_wr": 54.18,
+   "weeks": 11,
+   "games": 798253,
+   "first_wr": 54.22,
    "by_week": [
     [
      "2026-10-04",
@@ -639,7 +651,11 @@
     ],
     [
      "2026-12-06",
-     55.0
+     55.1
+    ],
+    [
+     "2026-12-13",
+     54.5
     ]
    ]
   },
@@ -648,27 +664,27 @@
     {
      "cost": "1",
      "ink": "inkable",
-     "opener": 535776,
-     "keep_rate": 70.7,
+     "opener": 563441,
+     "keep_rate": 70.6,
      "kept_wr": 56.9,
-     "tossed_wr": 57.6,
+     "tossed_wr": 57.7,
      "inked_t3_wr": 58.2,
-     "inked_t3_n": 241450,
+     "inked_t3_n": 253703,
      "played_t3_wr": 57.2,
      "opener_wr": 57.1,
-     "keep_minus_toss": -0.7,
+     "keep_minus_toss": -0.8,
      "inked_minus_opener": 1.1
     },
     {
      "cost": "1",
      "ink": "uninkable",
-     "opener": 16243,
-     "keep_rate": 66.2,
+     "opener": 17662,
+     "keep_rate": 66.8,
      "kept_wr": 62.1,
      "tossed_wr": 59.6,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 63.1,
+     "played_t3_wr": 63.0,
      "opener_wr": 61.3,
      "keep_minus_toss": 2.5,
      "inked_minus_opener": null
@@ -676,12 +692,12 @@
     {
      "cost": "2",
      "ink": "inkable",
-     "opener": 638901,
+     "opener": 672985,
      "keep_rate": 51.7,
      "kept_wr": 54.8,
      "tossed_wr": 56.8,
      "inked_t3_wr": 57.3,
-     "inked_t3_n": 322134,
+     "inked_t3_n": 338864,
      "played_t3_wr": 54.7,
      "opener_wr": 55.8,
      "keep_minus_toss": -2.0,
@@ -690,7 +706,7 @@
     {
      "cost": "2",
      "ink": "uninkable",
-     "opener": 171975,
+     "opener": 181678,
      "keep_rate": 62.0,
      "kept_wr": 59.7,
      "tossed_wr": 59.4,
@@ -704,13 +720,13 @@
     {
      "cost": "3",
      "ink": "inkable",
-     "opener": 728712,
-     "keep_rate": 39.2,
+     "opener": 765190,
+     "keep_rate": 39.1,
      "kept_wr": 55.1,
      "tossed_wr": 55.1,
      "inked_t3_wr": 55.7,
-     "inked_t3_n": 312326,
-     "played_t3_wr": 57.0,
+     "inked_t3_n": 327655,
+     "played_t3_wr": 56.9,
      "opener_wr": 55.1,
      "keep_minus_toss": 0.0,
      "inked_minus_opener": 0.6
@@ -718,41 +734,41 @@
     {
      "cost": "3",
      "ink": "uninkable",
-     "opener": 112167,
-     "keep_rate": 54.2,
-     "kept_wr": 56.3,
-     "tossed_wr": 54.6,
+     "opener": 118294,
+     "keep_rate": 54.4,
+     "kept_wr": 56.2,
+     "tossed_wr": 54.5,
      "inked_t3_wr": 50.0,
      "inked_t3_n": 2,
-     "played_t3_wr": 59.5,
-     "opener_wr": 55.5,
+     "played_t3_wr": 59.6,
+     "opener_wr": 55.4,
      "keep_minus_toss": 1.7,
-     "inked_minus_opener": -5.5
+     "inked_minus_opener": -5.4
     },
     {
      "cost": "4",
      "ink": "inkable",
-     "opener": 312012,
+     "opener": 331417,
      "keep_rate": 32.2,
-     "kept_wr": 56.5,
+     "kept_wr": 56.4,
      "tossed_wr": 56.1,
      "inked_t3_wr": 56.9,
-     "inked_t3_n": 125556,
+     "inked_t3_n": 133388,
      "played_t3_wr": 61.6,
      "opener_wr": 56.2,
-     "keep_minus_toss": 0.4,
+     "keep_minus_toss": 0.3,
      "inked_minus_opener": 0.7
     },
     {
      "cost": "4",
      "ink": "uninkable",
-     "opener": 209858,
-     "keep_rate": 43.4,
+     "opener": 220868,
+     "keep_rate": 43.3,
      "kept_wr": 58.9,
      "tossed_wr": 55.3,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 64.5,
+     "played_t3_wr": 64.7,
      "opener_wr": 56.9,
      "keep_minus_toss": 3.6,
      "inked_minus_opener": null
@@ -760,55 +776,55 @@
     {
      "cost": "5",
      "ink": "inkable",
-     "opener": 211738,
-     "keep_rate": 20.6,
-     "kept_wr": 53.5,
-     "tossed_wr": 55.4,
-     "inked_t3_wr": 55.3,
-     "inked_t3_n": 89786,
+     "opener": 222478,
+     "keep_rate": 20.5,
+     "kept_wr": 53.7,
+     "tossed_wr": 55.5,
+     "inked_t3_wr": 55.4,
+     "inked_t3_n": 94323,
      "played_t3_wr": 57.6,
-     "opener_wr": 55.0,
-     "keep_minus_toss": -1.9,
+     "opener_wr": 55.1,
+     "keep_minus_toss": -1.8,
      "inked_minus_opener": 0.3
     },
     {
      "cost": "5",
      "ink": "uninkable",
-     "opener": 67992,
+     "opener": 71594,
      "keep_rate": 20.6,
-     "kept_wr": 54.1,
-     "tossed_wr": 54.2,
+     "kept_wr": 54.4,
+     "tossed_wr": 54.3,
      "inked_t3_wr": 0.0,
      "inked_t3_n": 1,
-     "played_t3_wr": 67.9,
-     "opener_wr": 54.2,
-     "keep_minus_toss": -0.1,
-     "inked_minus_opener": -54.2
+     "played_t3_wr": 68.0,
+     "opener_wr": 54.3,
+     "keep_minus_toss": 0.1,
+     "inked_minus_opener": -54.3
     },
     {
      "cost": "6+",
      "ink": "inkable",
-     "opener": 416921,
-     "keep_rate": 16.5,
-     "kept_wr": 53.3,
-     "tossed_wr": 53.9,
-     "inked_t3_wr": 53.1,
-     "inked_t3_n": 179690,
-     "played_t3_wr": 71.4,
-     "opener_wr": 53.8,
+     "opener": 437700,
+     "keep_rate": 16.6,
+     "kept_wr": 53.4,
+     "tossed_wr": 54.0,
+     "inked_t3_wr": 53.2,
+     "inked_t3_n": 188500,
+     "played_t3_wr": 71.2,
+     "opener_wr": 53.9,
      "keep_minus_toss": -0.6,
      "inked_minus_opener": -0.7
     },
     {
      "cost": "6+",
      "ink": "uninkable",
-     "opener": 102234,
+     "opener": 106083,
      "keep_rate": 13.9,
-     "kept_wr": 49.2,
-     "tossed_wr": 53.2,
+     "kept_wr": 49.3,
+     "tossed_wr": 53.3,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 50.4,
+     "played_t3_wr": 50.7,
      "opener_wr": 52.7,
      "keep_minus_toss": -4.0,
      "inked_minus_opener": null
@@ -818,40 +834,40 @@
     {
      "cost": "1",
      "ink": "inkable",
-     "opener": 546890,
+     "opener": 574979,
      "keep_rate": 68.1,
-     "kept_wr": 47.5,
-     "tossed_wr": 46.4,
-     "inked_t3_wr": 47.1,
-     "inked_t3_n": 270004,
-     "played_t3_wr": 46.2,
+     "kept_wr": 47.4,
+     "tossed_wr": 46.3,
+     "inked_t3_wr": 47.0,
+     "inked_t3_n": 283154,
+     "played_t3_wr": 46.1,
      "opener_wr": 47.1,
      "keep_minus_toss": 1.1,
-     "inked_minus_opener": 0.0
+     "inked_minus_opener": -0.1
     },
     {
      "cost": "1",
      "ink": "uninkable",
-     "opener": 17304,
-     "keep_rate": 63.4,
+     "opener": 18793,
+     "keep_rate": 63.9,
      "kept_wr": 44.2,
-     "tossed_wr": 43.8,
+     "tossed_wr": 43.9,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
      "played_t3_wr": 44.0,
-     "opener_wr": 44.0,
-     "keep_minus_toss": 0.4,
+     "opener_wr": 44.1,
+     "keep_minus_toss": 0.3,
      "inked_minus_opener": null
     },
     {
      "cost": "2",
      "ink": "inkable",
-     "opener": 656248,
-     "keep_rate": 57.1,
+     "opener": 690920,
+     "keep_rate": 57.0,
      "kept_wr": 48.4,
      "tossed_wr": 46.1,
      "inked_t3_wr": 47.3,
-     "inked_t3_n": 322547,
+     "inked_t3_n": 339329,
      "played_t3_wr": 47.0,
      "opener_wr": 47.4,
      "keep_minus_toss": 2.3,
@@ -860,38 +876,38 @@
     {
      "cost": "2",
      "ink": "uninkable",
-     "opener": 180182,
-     "keep_rate": 61.7,
-     "kept_wr": 48.7,
-     "tossed_wr": 46.3,
+     "opener": 190116,
+     "keep_rate": 61.8,
+     "kept_wr": 48.6,
+     "tossed_wr": 46.2,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
-     "played_t3_wr": 48.0,
-     "opener_wr": 47.8,
+     "played_t3_wr": 47.9,
+     "opener_wr": 47.7,
      "keep_minus_toss": 2.4,
      "inked_minus_opener": null
     },
     {
      "cost": "3",
      "ink": "inkable",
-     "opener": 749260,
+     "opener": 787014,
      "keep_rate": 39.0,
-     "kept_wr": 48.4,
+     "kept_wr": 48.3,
      "tossed_wr": 45.9,
-     "inked_t3_wr": 46.5,
-     "inked_t3_n": 311162,
+     "inked_t3_wr": 46.4,
+     "inked_t3_n": 326676,
      "played_t3_wr": 47.7,
-     "opener_wr": 46.9,
-     "keep_minus_toss": 2.5,
+     "opener_wr": 46.8,
+     "keep_minus_toss": 2.4,
      "inked_minus_opener": -0.4
     },
     {
      "cost": "3",
      "ink": "uninkable",
-     "opener": 115835,
-     "keep_rate": 55.7,
-     "kept_wr": 49.9,
-     "tossed_wr": 46.1,
+     "opener": 122089,
+     "keep_rate": 56.0,
+     "kept_wr": 49.8,
+     "tossed_wr": 46.0,
      "inked_t3_wr": 0.0,
      "inked_t3_n": 1,
      "played_t3_wr": 51.4,
@@ -902,52 +918,52 @@
     {
      "cost": "4",
      "ink": "inkable",
-     "opener": 323348,
+     "opener": 343094,
      "keep_rate": 33.2,
-     "kept_wr": 48.8,
-     "tossed_wr": 46.0,
-     "inked_t3_wr": 46.1,
-     "inked_t3_n": 123478,
-     "played_t3_wr": 49.7,
-     "opener_wr": 46.9,
+     "kept_wr": 48.7,
+     "tossed_wr": 45.9,
+     "inked_t3_wr": 46.0,
+     "inked_t3_n": 131094,
+     "played_t3_wr": 49.8,
+     "opener_wr": 46.8,
      "keep_minus_toss": 2.8,
      "inked_minus_opener": -0.8
     },
     {
      "cost": "4",
      "ink": "uninkable",
-     "opener": 215610,
+     "opener": 226952,
      "keep_rate": 41.1,
      "kept_wr": 48.8,
-     "tossed_wr": 45.8,
+     "tossed_wr": 45.7,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
      "played_t3_wr": 50.7,
      "opener_wr": 47.0,
-     "keep_minus_toss": 3.0,
+     "keep_minus_toss": 3.1,
      "inked_minus_opener": null
     },
     {
      "cost": "5",
      "ink": "inkable",
-     "opener": 215748,
+     "opener": 226665,
      "keep_rate": 20.3,
      "kept_wr": 48.3,
-     "tossed_wr": 44.7,
-     "inked_t3_wr": 44.3,
-     "inked_t3_n": 87049,
-     "played_t3_wr": 48.3,
-     "opener_wr": 45.4,
-     "keep_minus_toss": 3.6,
+     "tossed_wr": 44.6,
+     "inked_t3_wr": 44.2,
+     "inked_t3_n": 91392,
+     "played_t3_wr": 48.4,
+     "opener_wr": 45.3,
+     "keep_minus_toss": 3.7,
      "inked_minus_opener": -1.1
     },
     {
      "cost": "5",
      "ink": "uninkable",
-     "opener": 68694,
-     "keep_rate": 21.3,
-     "kept_wr": 52.9,
-     "tossed_wr": 46.9,
+     "opener": 72261,
+     "keep_rate": 21.4,
+     "kept_wr": 52.8,
+     "tossed_wr": 46.8,
      "inked_t3_wr": null,
      "inked_t3_n": 0,
      "played_t3_wr": 62.1,
@@ -958,29 +974,29 @@
     {
      "cost": "6+",
      "ink": "inkable",
-     "opener": 421958,
-     "keep_rate": 15.7,
+     "opener": 443190,
+     "keep_rate": 15.8,
      "kept_wr": 50.3,
-     "tossed_wr": 45.5,
-     "inked_t3_wr": 44.7,
-     "inked_t3_n": 183328,
-     "played_t3_wr": 57.2,
+     "tossed_wr": 45.4,
+     "inked_t3_wr": 44.6,
+     "inked_t3_n": 192102,
+     "played_t3_wr": 57.1,
      "opener_wr": 46.2,
-     "keep_minus_toss": 4.8,
-     "inked_minus_opener": -1.5
+     "keep_minus_toss": 4.9,
+     "inked_minus_opener": -1.6
     },
     {
      "cost": "6+",
      "ink": "uninkable",
-     "opener": 101042,
-     "keep_rate": 13.4,
-     "kept_wr": 50.2,
+     "opener": 104921,
+     "keep_rate": 13.5,
+     "kept_wr": 50.0,
      "tossed_wr": 44.2,
      "inked_t3_wr": 50.0,
      "inked_t3_n": 2,
-     "played_t3_wr": 51.7,
+     "played_t3_wr": 51.8,
      "opener_wr": 45.0,
-     "keep_minus_toss": 6.0,
+     "keep_minus_toss": 5.8,
      "inked_minus_opener": 5.0
     }
    ]
@@ -989,34 +1005,29 @@
    "best": {
     "half_life_weeks": null,
     "shrink_games": 400,
-    "rmse": 2.11
+    "rmse": 2.15
    },
-   "last_week_raw": 2.31,
+   "last_week_raw": 2.33,
    "table": [
     [
      null,
      400,
-     2.11
+     2.15
     ],
     [
      1,
      400,
-     2.15
+     2.17
     ],
     [
      null,
      200,
-     2.16
+     2.19
     ],
     [
      1,
      200,
-     2.18
-    ],
-    [
-     null,
-     100,
-     2.21
+     2.2
     ],
     [
      1,
@@ -1024,9 +1035,9 @@
      2.22
     ],
     [
-     2,
-     400,
-     2.23
+     null,
+     100,
+     2.24
     ],
     [
      1,
@@ -1034,14 +1045,19 @@
      2.24
     ],
     [
-     null,
-     50,
+     2,
+     400,
      2.25
     ],
     [
      1,
      25,
      2.26
+    ],
+    [
+     1,
+     10,
+     2.27
     ]
    ]
   },
@@ -1049,122 +1065,128 @@
    "best": {
     "half_life_weeks": 2,
     "shrink_games": 50,
-    "rmse": 4.39
+    "rmse": 4.43
    },
-   "last_week_raw": 5.2,
+   "last_week_raw": 5.24,
    "table": [
     [
      2,
      50,
-     4.39
-    ],
-    [
-     4,
-     50,
-     4.41
-    ],
-    [
-     1,
-     50,
-     4.42
-    ],
-    [
-     2,
-     25,
-     4.42
-    ],
-    [
-     1,
-     25,
      4.43
     ],
     [
      4,
-     25,
+     50,
      4.45
     ],
     [
      2,
-     100,
-     4.47
+     25,
+     4.46
     ],
     [
-     4,
-     100,
+     1,
+     25,
      4.47
     ],
     [
      1,
-     10,
+     50,
+     4.47
+    ],
+    [
+     4,
+     25,
+     4.48
+    ],
+    [
+     4,
+     100,
      4.51
     ],
     [
      2,
+     100,
+     4.52
+    ],
+    [
+     2,
      10,
-     4.51
+     4.55
+    ],
+    [
+     1,
+     10,
+     4.56
     ]
    ]
   },
   "share_momentum": {
-   "pairs": 115,
-   "corr": 0.044,
-   "after_jump_n": 17,
-   "after_jump_mean_next": -0.2,
-   "after_jump_kept_rising": 8
+   "pairs": 125,
+   "corr": 0.059,
+   "after_jump_n": 18,
+   "after_jump_mean_next": -0.07,
+   "after_jump_kept_rising": 11
   },
   "field_ev_vs_raw": {
    "weeks": [
     {
      "week": "2026-10-18",
-     "decks": 22,
-     "raw_rho": 0.724,
-     "ev_rho": 0.694
+     "decks": 21,
+     "raw_rho": 0.701,
+     "ev_rho": 0.739
     },
     {
      "week": "2026-10-25",
      "decks": 22,
-     "raw_rho": 0.616,
-     "ev_rho": 0.452
+     "raw_rho": 0.609,
+     "ev_rho": 0.462
     },
     {
      "week": "2026-11-01",
      "decks": 21,
-     "raw_rho": 0.716,
-     "ev_rho": 0.661
+     "raw_rho": 0.717,
+     "ev_rho": 0.648
     },
     {
      "week": "2026-11-08",
-     "decks": 20,
-     "raw_rho": 0.741,
-     "ev_rho": 0.665
+     "decks": 21,
+     "raw_rho": 0.766,
+     "ev_rho": 0.694
     },
     {
      "week": "2026-11-15",
-     "decks": 19,
-     "raw_rho": 0.905,
-     "ev_rho": 0.898
+     "decks": 20,
+     "raw_rho": 0.898,
+     "ev_rho": 0.889
     },
     {
      "week": "2026-11-22",
-     "decks": 20,
-     "raw_rho": 0.711,
-     "ev_rho": 0.741
+     "decks": 22,
+     "raw_rho": 0.704,
+     "ev_rho": 0.661
     },
     {
      "week": "2026-11-29",
-     "decks": 23,
-     "raw_rho": 0.638,
-     "ev_rho": 0.596
+     "decks": 25,
+     "raw_rho": 0.632,
+     "ev_rho": 0.585
     },
     {
      "week": "2026-12-06",
-     "decks": 22,
-     "raw_rho": 0.829,
-     "ev_rho": 0.722
+     "decks": 21,
+     "raw_rho": 0.765,
+     "ev_rho": 0.662
+    },
+    {
+     "week": "2026-12-13",
+     "decks": 15,
+     "raw_rho": 0.725,
+     "ev_rho": 0.707
     }
    ],
-   "mean_raw_rho": 0.735,
-   "mean_ev_rho": 0.679
+   "mean_raw_rho": 0.724,
+   "mean_ev_rho": 0.672
   }
  }
 }

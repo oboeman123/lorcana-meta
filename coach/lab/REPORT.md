@@ -1,64 +1,64 @@
 # Coach lab report
 
-Generated 2026-12-13. Ladder: duels.ink Core, weeks 2026-10-04 to 2026-12-06.
+Generated 2026-12-16. Ladder: duels.ink Core, weeks 2026-10-04 to 2026-12-13.
 How to use: before giving advice, check whether the claim behind it is supported here. Numbers are win rates in %.
 
 ## 1. Ladder backtests
 
 ### BO3
 
-- **Going first:** 54.18% over 756,960 games. Supports "about 55/45".
-- **Trusting a deck's win rate:** last week's raw number misses next week by 2.31 points (RMSE). Best rule: last week only, shrunk toward 50% as if adding 400 even games (RMSE 2.11).
-- **Trusting a matchup:** last week's raw matchup misses by 5.2 points. Best rule: half-life 2 week(s), shrink with 50 even games (RMSE 4.39). A matchup with fewer than about 50 games is mostly noise.
-- **Share jumps:** week-to-week share changes correlate 0.044 with the next week's change. After a jump of 1.5+ points, the next week moved -0.2 points on average and only 8 of 17 kept rising. Supports "a jump is hype until the win rate shows up".
-- **Ranking decks for next week:** raw win rate ranks next week's decks with Spearman 0.735; field-weighted matchup EV gets 0.679. Raw win rate is the better ladder predictor; use matchup EV only when the expected field differs from the ladder (an event field).
+- **Going first:** 54.22% over 798,253 games. Supports "about 55/45".
+- **Trusting a deck's win rate:** last week's raw number misses next week by 2.33 points (RMSE). Best rule: last week only, shrunk toward 50% as if adding 400 even games (RMSE 2.15).
+- **Trusting a matchup:** last week's raw matchup misses by 5.24 points. Best rule: half-life 2 week(s), shrink with 50 even games (RMSE 4.43). A matchup with fewer than about 50 games is mostly noise.
+- **Share jumps:** week-to-week share changes correlate 0.059 with the next week's change. After a jump of 1.5+ points, the next week moved -0.07 points on average and only 11 of 18 kept rising. Supports "a jump is hype until the win rate shows up".
+- **Ranking decks for next week:** raw win rate ranks next week's decks with Spearman 0.724; field-weighted matchup EV gets 0.672. Raw win rate is the better ladder predictor; use matchup EV only when the expected field differs from the ladder (an event field).
 
 Keep vs bottom, on the play (kept win % − bottomed win %, by card cost). Confounded: players keep expensive cards only in otherwise good hands, so this cannot test "bottom expensive cards first".
 
 | Cost | Inkable | Keep rate | Kept − bottomed | Inked by T3 − in opener |
 |---|---|---|---|---|
-| 1 | yes | 70.7% | -0.7 | +1.1 |
+| 1 | yes | 70.6% | -0.8 | +1.1 |
 | 2 | yes | 51.7% | -2.0 | +1.5 |
 | 2 | no | 62.0% | +0.3 |  |
-| 3 | yes | 39.2% | +0.0 | +0.6 |
-| 3 | no | 54.2% | +1.7 |  |
-| 4 | yes | 32.2% | +0.4 | +0.7 |
-| 4 | no | 43.4% | +3.6 |  |
-| 5 | yes | 20.6% | -1.9 | +0.3 |
-| 5 | no | 20.6% | -0.1 |  |
-| 6+ | yes | 16.5% | -0.6 | -0.7 |
+| 3 | yes | 39.1% | +0.0 | +0.6 |
+| 3 | no | 54.4% | +1.7 |  |
+| 4 | yes | 32.2% | +0.3 | +0.7 |
+| 4 | no | 43.3% | +3.6 |  |
+| 5 | yes | 20.5% | -1.8 | +0.3 |
+| 5 | no | 20.6% | +0.1 |  |
+| 6+ | yes | 16.6% | -0.6 | -0.7 |
 | 6+ | no | 13.9% | -4.0 |  |
 
 ### BO1
 
-- **Going first:** 56.92% over 1,289,274 games. Supports "about 55/45".
-- **Trusting a deck's win rate:** last week's raw number misses next week by 1.37 points (RMSE). Best rule: last week only, shrunk toward 50% as if adding 400 even games (RMSE 1.33).
-- **Trusting a matchup:** last week's raw matchup misses by 4.47 points. Best rule: half-life 1 week(s), shrink with 25 even games (RMSE 3.96). A matchup with fewer than about 25 games is mostly noise.
-- **Share jumps:** week-to-week share changes correlate 0.129 with the next week's change. After a jump of 1.5+ points, the next week moved -0.42 points on average and only 6 of 17 kept rising. Supports "a jump is hype until the win rate shows up".
-- **Ranking decks for next week:** raw win rate ranks next week's decks with Spearman 0.801; field-weighted matchup EV gets 0.761. Raw win rate is the better ladder predictor; use matchup EV only when the expected field differs from the ladder (an event field).
+- **Going first:** 56.94% over 1,356,934 games. Supports "about 55/45".
+- **Trusting a deck's win rate:** last week's raw number misses next week by 1.44 points (RMSE). Best rule: last week only, shrunk toward 50% as if adding 400 even games (RMSE 1.36).
+- **Trusting a matchup:** last week's raw matchup misses by 4.64 points. Best rule: half-life 1 week(s), shrink with 25 even games (RMSE 4.09). A matchup with fewer than about 25 games is mostly noise.
+- **Share jumps:** week-to-week share changes correlate 0.108 with the next week's change. After a jump of 1.5+ points, the next week moved -0.45 points on average and only 7 of 17 kept rising. Supports "a jump is hype until the win rate shows up".
+- **Ranking decks for next week:** raw win rate ranks next week's decks with Spearman 0.764; field-weighted matchup EV gets 0.728. Raw win rate is the better ladder predictor; use matchup EV only when the expected field differs from the ladder (an event field).
 
 Keep vs bottom, on the play (kept win % − bottomed win %, by card cost). Confounded: players keep expensive cards only in otherwise good hands, so this cannot test "bottom expensive cards first".
 
 | Cost | Inkable | Keep rate | Kept − bottomed | Inked by T3 − in opener |
 |---|---|---|---|---|
 | 1 | yes | 72.4% | +0.6 | +0.7 |
-| 1 | no | 65.0% | +2.1 |  |
+| 1 | no | 65.6% | +2.1 |  |
 | 2 | yes | 53.4% | -0.9 | +1.1 |
 | 2 | no | 63.4% | +1.2 |  |
-| 3 | yes | 39.8% | +1.1 | +0.1 |
-| 3 | no | 55.4% | +2.0 |  |
-| 4 | yes | 33.3% | +1.3 | -0.4 |
+| 3 | yes | 39.8% | +1.2 | +0.0 |
+| 3 | no | 55.5% | +2.1 |  |
+| 4 | yes | 33.2% | +1.4 | -0.4 |
 | 4 | no | 43.3% | +4.1 |  |
-| 5 | yes | 20.7% | +1.8 | -0.4 |
-| 5 | no | 19.3% | +2.7 |  |
-| 6+ | yes | 16.6% | +2.1 | -1.1 |
-| 6+ | no | 11.9% | +0.4 |  |
+| 5 | yes | 20.8% | +1.7 | -0.4 |
+| 5 | no | 19.3% | +2.6 |  |
+| 6+ | yes | 16.7% | +2.1 | -1.1 |
+| 6+ | no | 12.0% | +0.5 |  |
 
 ## 2. Claim status
 
 | Claim (principles / playbook) | Evidence | Status |
 |---|---|---|
-| Going first is worth about 10 points | Ladder 54.18% (Bo3), 56.92% (Bo1) | Supported |
+| Going first is worth about 10 points | Ladder 54.22% (Bo3), 56.94% (Bo1) | Supported |
 | Small samples are noise; shrink matchups toward 50% | Shrinking beats raw numbers for next-week prediction in both formats | Supported |
 | A share jump after one good week is hype | Weak momentum; most jumping decks did not keep rising | Supported (weak effect) |
 | Choose decks by field-weighted matchup EV | For the ladder itself, raw win rate predicts better | Revised: EV only for a different field |
@@ -79,7 +79,7 @@ Keep vs bottom, on the play (kept win % − bottomed win %, by card cost). Confo
   - Said 55%: happened 100% of 1
   - Said 62%: happened 67% of 3
   - Said 75%: happened 100% of 1
-- **Ladder win-rate forecasts:** 0 resolved, 45 open. Model RMSE – vs last-week-raw –.
+- **Ladder win-rate forecasts:** 0 resolved, 84 open. Model RMSE – vs last-week-raw –.
 
 ## 4. Private
 
